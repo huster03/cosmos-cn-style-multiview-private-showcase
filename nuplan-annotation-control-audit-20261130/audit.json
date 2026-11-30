@@ -1,0 +1,78 @@
+{
+  "title": "NuPlan annotation and control audit",
+  "date": "2026-11-30",
+  "scope": [
+    "RGB road/lane evidence is incomplete or visually weak",
+    "projected 3D box corners can be misaligned with vehicle appearance",
+    "2D control reverse-motion symptom",
+    "3D control extra-vehicle symptom"
+  ],
+  "demos": [
+    {
+      "id": "2d-case01-step2000",
+      "sample_id": "nuplan_2021.05.12.19.36.12_veh-35_00416_00557_f000000__s000000_n000029",
+      "checkpoint_step": 2000,
+      "frames": 29,
+      "fps": 10,
+      "media": "media/2d/2d-case01-step2000.mp4",
+      "purpose": "2D HDMap plus projected 3D box comparison"
+    },
+    {
+      "id": "2d-case02-step2000",
+      "sample_id": "nuplan_2021.05.12.19.36.12_veh-35_01305_01389_f000000__s000000_n000029",
+      "checkpoint_step": 2000,
+      "frames": 29,
+      "fps": 10,
+      "media": "media/2d/2d-case02-step2000.mp4",
+      "purpose": "Straight-road motion-direction comparison"
+    },
+    {
+      "id": "3d-case01-step6000",
+      "sample_id": "nuplan_2021.05.12.19.36.12_veh-35_00416_00557_f000000__s000000_n000029",
+      "checkpoint_step": 6000,
+      "frames": 29,
+      "fps": 10,
+      "media": "media/3d/3d-case01-step6000.mp4",
+      "purpose": "Output, GT, 2D map and 3D boxes/ego comparison"
+    },
+    {
+      "id": "3d-case02-step6000",
+      "sample_id": "nuplan_2021.05.12.19.36.12_veh-35_01305_01389_f000000__s000000_n000029",
+      "checkpoint_step": 6000,
+      "frames": 29,
+      "fps": 10,
+      "media": "media/3d/3d-case02-step6000.mp4",
+      "purpose": "Straight-road vehicle-count comparison"
+    }
+  ],
+  "evidence": {
+    "cross_camera_timestamp_gap_ms": "8-30 in inspected clips",
+    "near_plane_threshold_m": 0.2,
+    "near_plane_case": {
+      "object": "white van",
+      "approx_distance_to_ego_m": 3.71,
+      "dimensions_m": [6.92, 2.38, 2.55],
+      "corner_depth_range_m": [-0.38, 5.599],
+      "old_behavior": "delete the whole cuboid if any corner was too near"
+    },
+    "geometry_contract": {
+      "bbox_geometry": "[V,T,N,10]",
+      "bbox_classes": "[V,T,N]",
+      "bbox_mask": "[V,T,N]",
+      "mask_semantics": "padding and per-view visibility"
+    }
+  },
+  "most_likely_extra_vehicle_causes": [
+    "RGB, map and box timestamp mismatch",
+    "corner order, axis convention, yaw, extrinsic or intrinsic error",
+    "invalid per-view visibility mask or stale object slots",
+    "raster/VAE compression removes object identity and cardinality",
+    "text vehicle prior fills uncertain geometry",
+    "no explicit object-count or visibility supervision"
+  ],
+  "source_documents": [
+    "docs/nuplan_multiview_hdmap_render_analysis.md",
+    "docs/nuplan_per_view_control_v3_480p_frozen.md",
+    "docs/twr_structured_3d_injection_audit_20261024.md"
+  ]
+}
