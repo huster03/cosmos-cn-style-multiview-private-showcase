@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T3 前视参考 · 57 帧 rollout</title>
+  <style>
+    :root { color-scheme: light; --ink:#172438; --muted:#5d6b7d; --line:#d9e1ea; --card:#fff; --accent:#176e69; --bg:#f3f6fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { max-width:1280px; margin:auto; padding:32px 22px 60px; }
+    header { background:linear-gradient(135deg,#102d45,#176e69); color:#fff; border-radius:18px; padding:30px clamp(22px,5vw,54px); box-shadow:0 12px 30px #183b4b22; }
+    h1 { margin:0 0 8px; font-size:clamp(28px,4vw,46px); line-height:1.15; }
+    header p { margin:8px 0 0; max-width:900px; color:#e3f0f2; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin:22px 0 30px; }
+    .stat { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+    .stat strong { display:block; font-size:24px; color:var(--accent); }
+    .stat span { color:var(--muted); font-size:14px; }
+    .run { background:var(--card); border:1px solid var(--line); border-radius:16px; margin:22px 0; padding:22px; box-shadow:0 3px 12px #183b4b0b; }
+    .run h2 { margin:0; font-size:22px; }
+    .run .sub { color:var(--muted); margin:4px 0 16px; font-size:14px; word-break:break-word; }
+    .meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 20px; margin:0 0 18px; }
+    .meta div { color:var(--muted); font-size:14px; }
+    .meta b { color:var(--ink); font-weight:600; }
+    .videos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr)); gap:18px; }
+    figure { margin:0; }
+    figure video { display:block; width:100%; background:#08131d; border-radius:10px; border:1px solid #cbd6e1; }
+    figcaption { margin:8px 2px 0; font-weight:600; }
+    figcaption small { display:block; color:var(--muted); font-weight:400; margin-top:2px; }
+    details { margin-top:12px; color:var(--muted); }
+    summary { cursor:pointer; color:var(--accent); }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.9em; }
+    footer { color:var(--muted); font-size:13px; margin-top:30px; }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>T3 前视参考 · 57 帧 rollout</h1>
+    <p>来自 <code>t3_front_reference_single_ppu</code> 的最新五组完整结果。每组视频均为 57 帧、10 FPS。页面按时间倒序排列，便于查看同一推理配置下的近期结果。</p>
+  </header>
+
+  <section class="summary" aria-label="汇总">
+    <div class="stat"><strong>5</strong><span>最新完整结果</span></div>
+    <div class="stat"><strong>57</strong><span>每组 rollout 帧数</span></div>
+    <div class="stat"><strong>10 FPS</strong><span>视频帧率</span></div>
+    <div class="stat"><strong>35</strong><span>采样步数（有推理元数据的四组）</span></div>
+    <div class="stat"><strong>6500</strong><span>checkpoint step（有推理元数据的四组）</span></div>
+  </section>
+
+  <article class="run">
+    <h2>2026-11-21 18:28:12 · 最新</h2>
+    <p class="sub">目录：20261121_182812_547753_front_reference · sample 16921/2026_04_01_16_08_38_dlp_pilotGtParser__test__000116</p>
+    <div class="meta">
+      <div>checkpoint <b>iter_000006500</b></div><div>seed <b>1</b></div><div>采样步数 <b>35</b></div><div>帧数 <b>57</b></div><div>参考视角 <b>camera_front_wide_120fov</b></div><div>目标 RGB 条件 <b>zeros</b></div>
+    </div>
+    <div class="videos">
+      <figure><video controls preload="metadata" playsinline src="media/20261121_182812_547753/front_reference.mp4"></video><figcaption>前视参考输入<small>57 帧 · 832×480</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_182812_547753/seven_view_grid.mp4"></video><figcaption>生成七视角 rollout<small>57 帧 · 3×3 网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_182812_547753/hdmap_seven_view_grid.mp4"></video><figcaption>HDMap 控制条件<small>57 帧 · 对应七视角网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_182812_547753/hdmap_vs_generated.mp4"></video><figcaption>控制 / 生成拼接对照<small>上：HDMap 控制 · 下：生成</small></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="run">
+    <h2>2026-11-21 17:45:59</h2>
+    <p class="sub">目录：20261121_174559_578130_front_reference · sample 16921/2026_04_01_16_08_38_dlp_pilotGtParser__test__000261</p>
+    <div class="meta"><div>checkpoint <b>iter_000006500</b></div><div>seed <b>1</b></div><div>采样步数 <b>35</b></div><div>帧数 <b>57</b></div><div>参考视角 <b>camera_front_wide_120fov</b></div><div>目标 RGB 条件 <b>zeros</b></div></div>
+    <div class="videos">
+      <figure><video controls preload="metadata" playsinline src="media/20261121_174559_578130/front_reference.mp4"></video><figcaption>前视参考输入<small>57 帧 · 832×480</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_174559_578130/seven_view_grid.mp4"></video><figcaption>生成七视角 rollout<small>57 帧 · 3×3 网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_174559_578130/hdmap_seven_view_grid.mp4"></video><figcaption>HDMap 控制条件<small>57 帧 · 对应七视角网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_174559_578130/hdmap_vs_generated.mp4"></video><figcaption>控制 / 生成拼接对照<small>上：HDMap 控制 · 下：生成</small></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="run">
+    <h2>2026-11-21 17:08:55</h2>
+    <p class="sub">目录：20261121_170855_544509_front_reference · sample 16921/2026_04_01_16_03_38_dlp_pilotGtParser__test__000522</p>
+    <div class="meta"><div>checkpoint <b>iter_000006500</b></div><div>seed <b>1</b></div><div>采样步数 <b>35</b></div><div>帧数 <b>57</b></div><div>参考视角 <b>camera_front_wide_120fov</b></div><div>目标 RGB 条件 <b>zeros</b></div></div>
+    <div class="videos">
+      <figure><video controls preload="metadata" playsinline src="media/20261121_170855_544509/front_reference.mp4"></video><figcaption>前视参考输入<small>57 帧 · 832×480</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_170855_544509/seven_view_grid.mp4"></video><figcaption>生成七视角 rollout<small>57 帧 · 3×3 网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_170855_544509/hdmap_seven_view_grid.mp4"></video><figcaption>HDMap 控制条件<small>57 帧 · 对应七视角网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_170855_544509/hdmap_vs_generated.mp4"></video><figcaption>控制 / 生成拼接对照<small>上：HDMap 控制 · 下：生成</small></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="run">
+    <h2>2026-11-21 16:13:17</h2>
+    <p class="sub">目录：20261121_161317_698181_front_reference · sample 16921/2026_04_01_16_03_38_dlp_pilotGtParser__test__000377</p>
+    <div class="meta"><div>checkpoint <b>iter_000006500</b></div><div>seed <b>1</b></div><div>采样步数 <b>35</b></div><div>帧数 <b>57</b></div><div>参考视角 <b>camera_front_wide_120fov</b></div><div>目标 RGB 条件 <b>zeros</b></div></div>
+    <div class="videos">
+      <figure><video controls preload="metadata" playsinline src="media/20261121_161317_698181/front_reference.mp4"></video><figcaption>前视参考输入<small>57 帧 · 832×480</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_161317_698181/seven_view_grid.mp4"></video><figcaption>生成七视角 rollout<small>57 帧 · 3×3 网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_161317_698181/hdmap_seven_view_grid.mp4"></video><figcaption>HDMap 控制条件<small>57 帧 · 对应七视角网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_161317_698181/hdmap_vs_generated.mp4"></video><figcaption>控制 / 生成拼接对照<small>上：HDMap 控制 · 下：生成</small></figcaption></figure>
+    </div>
+  </article>
+
+  <article class="run">
+    <h2>2026-11-21 15:29:06</h2>
+    <p class="sub">目录：20261121_152906_362206_front_reference · 该目录没有 inference.json，以下 57 帧信息来自 visualization.json。</p>
+    <div class="meta"><div>checkpoint <b>未记录</b></div><div>seed <b>未记录</b></div><div>采样步数 <b>未记录</b></div><div>帧数 <b>57</b></div><div>参考视角 <b>未记录</b></div><div>媒体状态 <b>四类视频均完整</b></div></div>
+    <div class="videos">
+      <figure><video controls preload="metadata" playsinline src="media/20261121_152906_362206/front_reference.mp4"></video><figcaption>前视参考输入<small>57 帧 · 832×480</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_152906_362206/seven_view_grid.mp4"></video><figcaption>生成七视角 rollout<small>57 帧 · 3×3 网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_152906_362206/hdmap_seven_view_grid.mp4"></video><figcaption>HDMap 控制条件<small>57 帧 · 对应七视角网格</small></figcaption></figure>
+      <figure><video controls preload="metadata" playsinline src="media/20261121_152906_362206/hdmap_vs_generated.mp4"></video><figcaption>控制 / 生成拼接对照<small>上：HDMap 控制 · 下：生成</small></figcaption></figure>
+    </div>
+  </article>
+
+  <footer>媒体来自本地推理输出，页面只包含展示所需视频和元信息，没有上传 checkpoint、训练日志或原始数据集。</footer>
+</main>
+</body>
+</html>
