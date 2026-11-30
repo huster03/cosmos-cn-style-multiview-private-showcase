@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NuPlan 标注与控制误差审计</title>
+<style>
+:root{--ink:#172638;--muted:#5f6d7c;--line:#d7e0e8;--bg:#f4f7fa;--card:#fff;--accent:#176e69;--warn:#9a5b12;--bad:#a33b32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:28px 20px 60px}header,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 5px 18px #183b4b0a}header{padding:30px clamp(20px,4vw,48px);background:linear-gradient(135deg,#123248,#176e69);color:#fff}h1{margin:0 0 8px;font-size:clamp(28px,4vw,46px);line-height:1.18}header p{margin:8px 0;color:#e6f1f3;max-width:1050px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:18px;margin-top:20px}.card{padding:22px}.card h2{margin:0 0 10px;font-size:22px}.card h3{font-size:17px;margin:20px 0 6px}.muted{color:var(--muted)}.status{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:650;background:#fff1d9;color:var(--warn)}.status.bad{background:#fde5e3;color:var(--bad)}.status.good{background:#ddf3ed;color:#176e69}ul{padding-left:22px}li{margin:5px 0}.evidence{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}.evidence div{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:12px}.evidence b{display:block;color:var(--accent);font-size:21px}.video-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px}.video-card h2{margin:0;font-size:20px}.video-card p{margin:4px 0 12px;color:var(--muted);font-size:14px}.video-card video{width:100%;display:block;background:#0d1720;border-radius:9px;max-height:70vh}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:8px}.links a,a{color:#0d6b68;text-underline-offset:3px}.rank{display:grid;grid-template-columns:46px 1fr;gap:10px;align-items:start;margin:10px 0}.rank strong{font-size:25px;color:var(--bad)}.note{border-left:4px solid var(--accent);padding:10px 14px;background:#edf8f5}.small{font-size:13px;color:var(--muted)}code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}
+</style>
+</head>
+<body><main>
+<header>
+<h1>NuPlan 原始标注与控制误差审计</h1>
+<p>目标是解释两类现象。2D 控制中车辆会出现后退或运动方向不稳定，3D 控制中经常生成额外车辆。页面使用已有固定样例做现象复核，并结合 NuPlan 渲染链、时序选择和模型输入契约判断最可能的根因。</p>
+<p>媒体只用于展示，不代表重新计算了全量数据集指标。样例视频均为 29 帧、10 FPS 的既有推理或对照产物。</p>
+</header>
+
+<section class="grid">
+<article class="card"><h2>审计结论</h2>
+<div class="rank"><strong>1</strong><div><b>控制栅格和 RGB 的时空配对不稳定</b><br>这是最可能同时造成 2D 后退和 3D 车辆重复的共同因素。六路相机曝光时间不同，历史渲染记录显示跨相机通常有约 8–30 ms 的帧差。动态车辆在这段时间内已经移动，错误的索引或外参会把真实车辆位置变成相邻位置的监督。</div></div>
+<div class="rank"><strong>2</strong><div><b>3D 框角点与车辆外观存在系统性几何误差</b><br>中心、尺寸、yaw、角点顺序或相机变换只要有一项错，投影框就会落在车旁边。扩散模型会把这些框当成合法车辆证据，常见结果是错位车辆、重复车辆或凭空补车。</div></div>
+<div class="rank"><strong>3</strong><div><b>路线和车道监督缺少可见性约束</b><br>RGB 中道路线本身不清晰或被车辆遮挡时，单纯的像素回归无法区分“没有标注”和“该帧不可见”。训练仍会把弱路线、错误地图高度和动态框共同压进一个 raster，车辆位置就更容易由主干先验补全。</div></div>
+<div class="rank"><strong>4</strong><div><b>目标数量没有逐视角、逐帧身份约束</b><br>如果 mask 只表示 padding，未表达该车辆在当前相机是否可见，跨视角复制或相邻帧残留会被模型理解为新的车辆。现有结构化契约要求 <code>bbox_mask[V,T,N]</code> 同时表达 padding 和逐视角可见性，错 mask 的影响高于小幅坐标噪声。</div></div>
+</article>
+<article class="card"><h2>已核对的数据链证据</h2>
+<ul>
+<li>NuPlan RGB 是相机像素，路线与车道来自外部地图投影。RGB 本身没有完整、逐像素的路线真值。</li>
+<li>旧版 2D control 使用 HDMap 与投影 3D 框 raster，结构化 BiCross 训练本身读取的是 clean HDMap、结构化框和 ego，页面中的历史 2D 行是可视化对照。</li>
+<li>已有渲染审计记录发现近距离车辆会跨相机 near plane。旧逻辑只要一个角点深度过近就删除整个 cuboid，曾造成白色货车整车框缺失。</li>
+<li>地图高度由 ego z 与车辆框底部平滑估计，坡道、立交和上下层道路可能出现悬浮、穿车或道路层混合。</li>
+<li>六路 RGB、地图和动态框不能用同一个 frame index 代替逐路 timestamp 选择。前后视角复用 F0 标定也会改变消失点和左右方向。</li>
+</ul>
+<div class="evidence"><div><b>8–30 ms</b><span class="muted">常见跨相机曝光时间差</span></div><div><b>29 帧</b><span class="muted">本页每个推理样例</span></div><div><b>6 视角</b><span class="muted">F0、L0、R0、L2、R2、B0</span></div><div><b>0.2 m</b><span class="muted">旧 near-plane 删除阈值</span></div></div>
+</article>
+</section>
+
+<section class="card" style="margin-top:20px"><h2>问题一 · RGB 道路线不清与缺失</h2>
+<p>这不是“RGB 里存在一份完整路线标签但模型没有学到”的简单问题。道路中心线、边界线和可行驶区域主要来自地图 API 投影，RGB 只是观测。车辆遮挡、阴影、反光、低对比度、地图几何缺失和错误 map-z 会让控制输入与画面都无法提供稳定的路线监督。</p>
+<p class="note">判断标准应拆成三项。路线是否存在于地图源，是否投影到当前相机，投影后是否在 RGB 中可见。只检查控制 PNG 非空会把“地图存在但落在视野外”和“路线标注缺失”混为一类。</p>
+</section>
+
+<section class="card" style="margin-top:20px"><h2>问题二 · 3D 框角点与车辆对齐误差</h2>
+<p>当前链路同时依赖 DB 中的 box 中心、尺寸、旋转、lidar 时间、ego pose、camera 外参和内参。任一环节的时间或坐标系错误都会造成角点偏移。角点顺序、车辆坐标轴约定和 <code>WHL / forward-Z</code> 与渲染器 <code>LWH / forward-X</code> 的转换也必须逐项回读，不能只比较框中心。</p>
+<p>已有修复记录说明近场框确实出现过可见性错误。一个距离 ego 约 3.71 m、尺寸约 6.92×2.38×2.55 m 的白色货车，其角点深度跨越相机 near plane，旧逻辑删除整个对象。这个案例属于框被删，不是模型幻觉，但会直接制造缺失目标监督。</p>
+</section>
+
+<section class="video-card"><h2>Demo A · 2D 控制，固定样例 01，第 2000 步</h2><p><code>nuplan_2021.05.12.19.36.12_veh-35_00416_00557</code> · 上排为已有生成/视频对照，下排为历史 HDMap + 投影 3D 框控制。检查车辆框是否与真实车体同帧、道路线是否落在正确车道。</p><video controls playsinline preload="metadata" poster="posters/2d-case01.jpg" src="media/2d/2d-case01-step2000.mp4"></video><div class="links"><a href="media/2d/2d-case01-step2000.mp4" download>下载 Demo A</a></div></section>
+<section class="video-card"><h2>Demo B · 2D 控制，固定样例 02，第 2000 步</h2><p><code>nuplan_2021.05.12.19.36.12_veh-35_01305_01389</code> · 这是直路场景，适合观察车辆前后运动方向、车道线连续性和侧视框的相邻帧偏移。</p><video controls playsinline preload="metadata" poster="posters/2d-case02.jpg" src="media/2d/2d-case02-step2000.mp4"></video><div class="links"><a href="media/2d/2d-case02-step2000.mp4" download>下载 Demo B</a></div></section>
+<section class="video-card"><h2>Demo C · 3D 控制，第 6000 步，样例 01</h2><p><code>nuplan_2021.05.12.19.36.12_veh-35_00416_00557</code> · 四行依次是模型输出、GT、2D HDMap 和 3D boxes/ego。重点观察输出车辆数量与 GT、几何行的对应关系。</p><video controls playsinline preload="metadata" poster="posters/3d-case01.jpg" src="media/3d/3d-case01-step6000.mp4"></video><div class="links"><a href="media/3d/3d-case01-step6000.mp4" download>下载 Demo C</a></div></section>
+<section class="video-card"><h2>Demo D · 3D 控制，第 6000 步，样例 02</h2><p><code>nuplan_2021.05.12.19.36.12_veh-35_01305_01389</code> · 直路场景，用来观察多出车辆是否与框数量、相邻视角或文本中的车辆先验相关。</p><video controls playsinline preload="metadata" poster="posters/3d-case02.jpg" src="media/3d/3d-case02-step6000.mp4"></video><div class="links"><a href="media/3d/3d-case02-step6000.mp4" download>下载 Demo D</a></div></section>
+
+<section class="grid">
+<article class="card"><h2>为什么会多出车辆</h2>
+<p>最可能是错误或不完整的几何监督与冻结主干的车辆先验叠加。模型看到一个位置不稳定、数量不稳定的框 raster 时，会用道路场景中常见的车辆模式填补不确定区域。这个现象不等同于单纯的 loss 太小。</p>
+<ul><li><b>框与 RGB 不同帧</b>会把真实车辆的运动变成位置噪声，模型更容易生成一辆新车而不是移动原车。</li><li><b>角点/尺寸/yaw 错位</b>会让同一辆车的投影覆盖旁边区域，跨视角训练后表现成重复车辆。</li><li><b>mask 错误</b>会把不可见或 padding object 当成有效条件。尤其是不同视角共用 object slot 时，模型会在不该出现的视角补车。</li><li><b>路线和车辆共用 raster</b>时，粗线、地图边界和框颜色经过 VAE 压缩，细粒度身份信息消失，主干先验接管目标数量。</li><li><b>文本先验过强</b>时，提示词中的“cars、sedans、SUVs、taxis”等数量语义会在几何不确定时诱导额外车辆。</li><li><b>无显式 cardinality 或可见性损失</b>时，像素损失允许一辆车拆成两辆近似覆盖的对象，只要局部画面仍然合理。</li></ul>
+</article>
+<article class="card"><h2>建议的最小验证矩阵</h2>
+<ol><li>固定同一个 RGB 和文本，只替换准确投影框、整体平移框、打乱角点顺序和清空 mask。</li><li>逐视角计算框投影与车体可见区域的 IoU、中心误差、角点像素误差和深度范围，按帧统计 P50/P90。</li><li>用同一 clip 做 RGB、纯 HDMap、HDMap+框、纯框四组推理，比较生成车辆数量与 GT 的误差。</li><li>把文本中的车辆描述替换成中性文本，观察多车现象是否下降。</li><li>对跨 near plane、遮挡、出画和相邻相机时间差样例单独成桶，避免把这些帧混进普通平均 loss。</li></ol>
+<p class="note">在这组问题被量化前，继续增加训练步数会把错误几何重复优化，不能作为修复数据监督的替代方案。</p>
+</article>
+</section>
+
+<section class="card" style="margin-top:20px"><h2>证据来源</h2><p class="small">本页引用仓库内的 <code>docs/nuplan_multiview_hdmap_render_analysis.md</code>、<code>docs/nuplan_per_view_control_v3_480p_frozen.md</code>、<code>docs/twr_structured_3d_injection_audit_20261024.md</code>，以及既有的 2D/3D 固定推理展示产物。Demo C/D 的 3D 控制结果是无首帧第 6000 步五例页面中的现有媒体。页面不上传原始 DB、完整 RGB 数据集或 checkpoint。</p></section>
+</main></body></html>
