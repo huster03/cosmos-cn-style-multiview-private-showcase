@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Cosmos 七视角国内风格基模 · Iteration 3000</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(17, 31, 52, 0.86);
+      --line: rgba(139, 175, 220, 0.18);
+      --text: #edf5ff;
+      --muted: #9eb2cb;
+      --accent: #69d7c5;
+      --accent-2: #7ca7ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% -10%, rgba(61, 114, 210, .28), transparent 36rem),
+        radial-gradient(circle at 100% 0, rgba(50, 190, 165, .16), transparent 30rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    main { width: min(1380px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0 72px; }
+    header { display: grid; gap: 22px; padding: 26px 0 42px; }
+    .eyebrow {
+      width: fit-content;
+      padding: 7px 11px;
+      border: 1px solid rgba(105, 215, 197, .35);
+      border-radius: 999px;
+      color: var(--accent);
+      background: rgba(105, 215, 197, .08);
+      font-size: 12px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; max-width: 980px; font-size: clamp(36px, 6vw, 74px); line-height: 1.02; letter-spacing: -.04em; }
+    .lead { margin: 0; max-width: 820px; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .facts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .fact {
+      padding: 10px 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: #c9d7e8;
+      background: rgba(17, 31, 52, .55);
+      font-size: 13px;
+    }
+    .project-link {
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      padding: 12px 16px;
+      border: 1px solid rgba(124, 167, 255, .45);
+      border-radius: 12px;
+      color: #eaf1ff;
+      background: rgba(124, 167, 255, .13);
+      text-decoration: none;
+      font-weight: 650;
+    }
+    .project-link:hover { background: rgba(124, 167, 255, .22); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    article {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--panel);
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .2);
+    }
+    article:first-child { grid-column: 1 / -1; }
+    .video-wrap { background: #01050a; }
+    video { display: block; width: 100%; height: auto; background: #01050a; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px 18px; }
+    .sample { font-size: 16px; font-weight: 650; }
+    .tag { color: var(--muted); font-size: 12px; }
+    footer { padding-top: 34px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    code { color: #cbe6ff; }
+    .training { margin: 0 0 30px; padding: 24px; border: 1px solid var(--line); border-radius: 19px; background: var(--panel); }
+    .training h2 { margin-top: 0; }
+    .training table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.65; }
+    .training th, .training td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 11px 8px; }
+    .training th { width: 28%; color: var(--accent); }
+    .training p { color: var(--muted); line-height: 1.75; }
+    @media (max-width: 820px) {
+      main { width: min(100% - 20px, 1380px); padding-top: 28px; }
+      header { padding-bottom: 28px; }
+      .grid { grid-template-columns: 1fr; }
+      article:first-child { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="最新实验" style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px">
+      <a href="transfer-8ppu-57f-controls-20261121/index.html">八卡 57 帧推理 · 生成与控制逐帧对照</a>
+      <a href="bicross-map4-step7000-no-firstframe-20261121/index.html">3D 控制 7,000 步 · 固定五例与控制叠加</a>
+      <a href="pose-rollout-full57-overlay-20261121/index.html">衔接定位十例 · EMA 5,000 步完整 57 帧控制叠加</a>
+      <a href="reference8000-globaltext-longtail10-20261120/index.html">前视 8,000 步 · 增强文本十个长尾场景</a>
+      <a href="refmask1500-step8000-ten-gt-20261130/index.html">8000 步控制 / GT / 历史趋势（当前 5/10）</a>
+      <a href="bicross-map4-step6000-no-firstframe-20261121/index.html">3D 控制 6,000 步 · 五例无首帧推理</a>
+      <a href="bicross-model-input-projection-20261120/index.html#downloads">3D 框与原始 RGB 对齐 · 五例视频下载</a>
+      <a class="project-link" href="reference80-longtail10-20261105/index.html">前视参考扩展六视角 · 长尾10例 · iter1000</a>
+      <a class="project-link" href="l3-v5-training-samples-20261020/index.html">L3 V5 七视角 · 1000 / 2000 / 3000 步 REG / EMA</a>
+      <a class="project-link" href="https://huster03.github.io/cosmos-reference-urban2000-showcase/reference-urban2000-paired21-20261019/index.html">参考图2000步 · 城市动物21例完整对照</a>
+      <a class="project-link" href="reference-urban1000-paired21-20261018/index.html">参考图1000步 · 城市动物21例开关对照</a>
+      <a class="project-link" href="reference-pool-review-20261014/index.html">多参考图候选池 · 32例</a>
+      <a class="project-link" href="animal-3d-boxes-ppu-20261012/index.html">动物伪3D估计 · 19窗</a>
+      <a class="project-link" href="reference-data-review-20261012/index.html">参考图数据 · SAM3 · 32 窗</a>
+      <a class="project-link" href="animals-2000.html">八类动物 · 2000 步</a>
+      <a class="project-link" href="animals-3000.html">八类动物 · 3000 步</a>
+      <a class="project-link" href="v3-control-42000.html">v3 42000 步 · 控制对比</a>
+    </nav><p class="four-model-entry"><a href="longtail28.html">新：四组模型对照 · 含 L3 3000步七视角控制结果 →</a></p>
+    <header>
+      <div class="eyebrow">Research Preview</div>
+      <h1>Cosmos 七视角<br>国内风格基模</h1>
+      <p class="lead">
+        Boshi 1000 Clips 七视角 I2V 邻接注意力版本的固定推理样例。
+        本页面收录 Iteration 3000 的五条固定验证结果，用于阶段性对比与验收。
+      </p>
+      <div class="facts" aria-label="实验摘要">
+        <span class="fact">7 Views</span>
+        <span class="fact">Neighbor-view Attention</span>
+        <span class="fact">Image-to-Video</span>
+        <span class="fact">No Text Conditioning</span>
+        <span class="fact">Iteration 3,000</span>
+        <span class="fact">训练输入：单视角 1280 × 720</span>
+      </div>
+      <a class="project-link" href="nuplan.html">查看 nuPlan 六视角 720p / 480p 对比 →</a>
+    </header>
+
+    <section class="training" aria-labelledby="training-title">
+      <h2 id="training-title">训练资源与耗时 · 3,000 步检查点</h2>
+      <table>
+        <tr><th scope="row">计算资源</th><td>2 节点 × 16 张 PPU-ZW810E，共 32 张 PPU。</td></tr>
+        <tr><th scope="row">CPU / 内存</th><td>每节点 176 核 / 1,758 GiB 内存；合计 352 核 / 3,516 GiB。</td></tr>
+        <tr><th scope="row">并行与 batch</th><td>CP 8 × DP 4，全局 batch size = 4；不是每卡独立一条的 batch 32。</td></tr>
+        <tr><th scope="row">模型与训练</th><td>官方 2B 多视角权重初始化；约 20.59 亿参数全量微调；七视角 Neighbor-v2；单首帧 I2V、无场景文本。每视角 29 帧、1280 × 720，学习率 1e-5。</td></tr>
+        <tr><th scope="row">到 3,000 步的耗时</th><td>累计训练阶段墙钟约 <strong>33 小时 14 分钟</strong>：0→1,000 约 10 小时 57 分钟，1,000→3,000 约 22 小时 17 分钟。</td></tr>
+        <tr><th scope="row">常规迭代速度</th><td>约 <strong>39.4 秒/步</strong>；按两段日志连续步间隔统计，排除 ≥120 秒间隔，不含里程碑保存/推理停顿。</td></tr>
+        <tr><th scope="row">结果版本</th><td>五条固定验证视频均来自 <code>iter_000003000</code>。2026-09-20 复核，五个文件 SHA-256 与源推理目录完全一致。</td></tr>
+      </table>
+      <p>耗时口径：分别从两次日志的 Starting training 到对应第 1,000 / 3,000 次更新完成时间求和；包含续训阶段中间第 2,000 步的保存与推理，
+        不含排队、训练前初始化、两次运行间的中断，以及第 3,000 步之后的保存/推理。首段第 1,000 步推理故障发生在检查点保存后，随后从该检查点完整续训。
+        从首段开始到第 3,000 次更新完成的跨中断自然历时约 37 小时，不能全部视为纯训练时间。</p>
+      <p>这里的“3,000 步”指展示检查点，不是任务恰好在此结束：本地后续日志至少记录到 iteration 3510，最新保存指针仍为 3,000；配置上限为 10,000，未称为已完成 10,000 步。</p>
+    </section>
+
+    <section class="grid" aria-label="推理视频">
+      <article>
+        <div class="video-wrap"><video controls playsinline preload="metadata" src="videos/sample-01.mp4?v=iter3000-20260920"></video></div>
+        <div class="meta"><span class="sample">Sample 01</span><span class="tag">7-view composite</span></div>
+      </article>
+      <article>
+        <div class="video-wrap"><video controls playsinline preload="metadata" src="videos/sample-02.mp4?v=iter3000-20260920"></video></div>
+        <div class="meta"><span class="sample">Sample 02</span><span class="tag">7-view composite</span></div>
+      </article>
+      <article>
+        <div class="video-wrap"><video controls playsinline preload="metadata" src="videos/sample-03.mp4?v=iter3000-20260920"></video></div>
+        <div class="meta"><span class="sample">Sample 03</span><span class="tag">7-view composite</span></div>
+      </article>
+      <article>
+        <div class="video-wrap"><video controls playsinline preload="metadata" src="videos/sample-04.mp4?v=iter3000-20260920"></video></div>
+        <div class="meta"><span class="sample">Sample 04</span><span class="tag">7-view composite</span></div>
+      </article>
+      <article>
+        <div class="video-wrap"><video controls playsinline preload="metadata" src="videos/sample-05.mp4?v=iter3000-20260920"></video></div>
+        <div class="meta"><span class="sample">Sample 05</span><span class="tag">7-view composite</span></div>
+      </article>
+    </section>
+
+    <p style="margin-top: 36px"><a class="project-link" href="nuplan.html#control-t2w-iter7000">最新：六视角文本 + HDMap / 3D BBox，无首帧 · Iteration 7,000 →</a></p>
+
+<style>
+.lt-section{margin-top:64px;border-top:1px solid #405369;padding-top:30px;color:#edf5ff}
+.lt-section>p{line-height:1.7;color:#afc2d8}.lt-card{display:block!important;margin:30px 0;padding:20px;border:1px solid #405369;border-radius:16px;background:#101e30}
+.lt-card h3{font-size:24px;line-height:1.4;margin:0 0 16px}.lt-card small{display:block;color:#a5bad3;font-size:16px;font-weight:400}
+.lt-card video{width:100%;display:block;background:#000}.lt-card a{color:#76dcd1}.lt-originals{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.lt-caption p{line-height:1.8;white-space:normal}.lt-caption{margin-top:22px}.lt-card h4{margin:15px 0 8px}
+@media(max-width:800px){.lt-originals{grid-template-columns:1fr}.lt-card{padding:12px}}
+</style><section id="longtail-iter21000" class="lt-section">
+<h2>六类长尾控制推理 · Iteration 21,000</h2>
+<p>Six long-tail scenarios · Text + HDMap / 3D BBox · No first-frame conditioning</p>
+<p>480p（每视角832×480） · 29帧 / 10 FPS · 50采样步 · CFG 3 · 16 PPU（两组CP8）。</p>
+<p>对照列顺序：L2 / L0 / F0 / R0 / R2 / B0；原始3×2排列：L0 F0 R0 / L2 B0 R2。</p>
+<p>本组为人工编辑的长尾测试，不属于上方的固定验证集。下排为本次推理实际使用的编辑控制。文字描述为期望生成的场景，不代表模型已经实现全部事件。
+本组异物为旧版梯子测试，近距离新版尚不属于此次推理。This gallery shows generated results and their actual controls; prompts describe intended events.</p>
+<article class="lt-card" id="lt-dense_pedestrian_crosswalk_001">
+<h3>01 · 密集行人过街<small>Dense pedestrian crossing</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/dense_pedestrian_crosswalk_001.jpg" src="videos/longtail-iter21000/comparison_web/dense_pedestrian_crosswalk_001.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/dense_pedestrian_crosswalk_001.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/dense_pedestrian_crosswalk_001.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/dense_pedestrian_crosswalk_001.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on a marked urban road in daylight. A clearly marked zebra crosswalk spans the roadway ahead, with sidewalks, curbs, lane markings, traffic signs, roadside buildings, and normal surrounding vehicles visible in the background. A large but naturally distributed group of pedestrians enters the zebra crossing from both sides and crosses in front of the ego vehicle. The pedestrians are individually spaced rather than standing shoulder to shoulder, and they move at slightly different speeds and depths across the crosswalk, with some already crossing and others just beginning. The ego vehicle approaches the occupied crosswalk and faces a realistic dense pedestrian crossing hazard that requires slowing or stopping.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶城市道路场景。前方一条清晰标示的斑马线横跨道路，背景中可见人行道、路缘、车道线、交通标志、沿街建筑以及正常行驶的周边车辆。一大群分布自然的行人从道路两侧进入斑马线，在自车前方横穿。行人彼此保持独立间距，而不是肩并肩挤在一起；他们以略有差异的速度和纵深位置过街，一些人已经在穿行，另一些人刚刚起步。自车正接近被行人占用的斑马线，面临需要减速或停车的真实密集行人过街风险。</p></div></article><article class="lt-card" id="lt-construction_vehicle_loader_001">
+<h3>02 · 工程车辆：装载机<small>Construction vehicle: loader</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/construction_vehicle_loader_001.jpg" src="videos/longtail-iter21000/comparison_web/construction_vehicle_loader_001.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/construction_vehicle_loader_001.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/construction_vehicle_loader_001.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/construction_vehicle_loader_001.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on a marked urban roadway in daylight. Lane markings, curbs, roadside buildings, traffic signs, and ordinary traffic remain visible around the ego vehicle. The ego vehicle is moving forward while an unusual wheel loader suddenly enters the roadway from the right side at a safe distance ahead. The construction machine has a heavy blue chassis, a raised operator cab, articulated front lift arms, and a large bucket extending over the lane. Its separate components form one coherent rigid engineering vehicle, which moves diagonally from the roadside toward the ego vehicle&#x27;s path and creates an unusual obstruction and collision risk.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶城市道路场景，道路带有清晰标线；自车周围可见车道线、路缘、沿街建筑、交通标志和正常交通。自车向前行驶时，一辆少见的轮式装载机从右侧在前方安全距离处突然驶入道路。该工程机械具有厚重的蓝色底盘、抬高的驾驶室、铰接式前举升臂，以及伸入车道的大型铲斗。它的各个独立部件共同组成一辆连贯的刚性工程车辆，从路边斜向驶向自车的行驶路径，形成异常障碍和碰撞风险。</p></div></article><article class="lt-card" id="lt-ghost_probe_moving_001">
+<h3>03 · 鬼探头：行人退回<small>Occluded pedestrian: retreat</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/ghost_probe_moving_001.jpg" src="videos/longtail-iter21000/comparison_web/ghost_probe_moving_001.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/ghost_probe_moving_001.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/ghost_probe_moving_001.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/ghost_probe_moving_001.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on an urban roadway in daylight. The ego vehicle is moving forward while a stationary vehicle on the right side blocks the view of a pedestrian behind its rear corner. The pedestrian remains hidden until the ego vehicle is close, then steps out from behind the vehicle into the lane and continues toward the middle of the road. As the moving ego vehicle approaches, the pedestrian reacts, slows, and retreats toward the occluding vehicle while the ego vehicle continues along the roadway.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶城市道路场景。自车向前行驶时，右侧一辆静止车辆遮挡了其后角处的一名行人。行人在自车尚远时保持隐藏，直到自车接近才从该车辆后方走出、进入车道，并继续朝道路中部移动。随着行驶中的自车靠近，行人作出反应，先减速，然后朝遮挡车辆方向退回；与此同时，自车继续沿道路前进。</p></div></article><article class="lt-card" id="lt-animal_dog_crossing_002">
+<h3>04 · 动物横穿：犬只<small>Animal crossing: dog</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/animal_dog_crossing_002.jpg" src="videos/longtail-iter21000/comparison_web/animal_dog_crossing_002.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/animal_dog_crossing_002.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/animal_dog_crossing_002.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/animal_dog_crossing_002.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on an urban roadway in daylight. The ego vehicle is moving toward the first visible intersection, with lane markings, roadside infrastructure, crosswalk or intersection geometry, and normal surrounding traffic visible. A clearly visible large dog is already near the right side of the first intersection at the beginning of the clip, then crosses the road from right to left in front of the ego vehicle. The dog bounding box is intentionally large enough to be noticeable in the condition video, follows a plausible world-coordinate crossing path across the intersection area, and creates an animal-crossing hazard that the ego vehicle must recognize early.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶城市道路场景。自车正驶向第一个可见路口，画面中可见车道线、路侧基础设施、斑马线或路口几何以及正常周边交通。视频开始时，一只清晰可见的大型犬已位于第一个路口右侧附近，随后从右向左穿过道路并经过自车前方。控制视频中的犬只3D框被刻意设置得足够醒目，并沿路口区域中合理的世界坐标轨迹移动，形成需要自车提前识别的动物横穿风险。</p></div></article><article class="lt-card" id="lt-foreign_object_drop_ladder_001">
+<h3>05 · 异物掉落：梯子<small>Falling object: ladder</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/foreign_object_drop_ladder_001.jpg" src="videos/longtail-iter21000/comparison_web/foreign_object_drop_ladder_001.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/foreign_object_drop_ladder_001.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/foreign_object_drop_ladder_001.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/foreign_object_drop_ladder_001.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on a city road in daylight. The ego vehicle follows a clearly visible moving lead vehicle in the same lane. A long oversized folded ladder is visibly secured to the rear or roof rack of the lead vehicle before the event. The ladder slips free from that vehicle, drops onto the roadway behind it, briefly tips and bounces, then skids forward a limited distance while friction rapidly reduces its speed. It finally remains stationary in the world behind the lead vehicle. The ladder must be causally attached to the visible lead vehicle before falling and must not appear spontaneously from the roadway or roadside.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶城市道路场景。自车在同一车道内跟随一辆清晰可见且正在移动的前车。一架细长、尺寸较大的折叠梯在事件发生前明显固定于前车尾部或车顶行李架。随后梯子从该车上滑脱，落到车后道路上，短暂倾翻并弹跳，再向前滑行有限距离，同时因摩擦迅速减速，最终静止在前车后方的世界坐标位置。梯子在掉落前必须与可见前车存在明确因果连接，不能凭空从道路或路边出现。</p></div></article><article class="lt-card" id="lt-temporary_right_lane_closure_001">
+<h3>06 · 临时交通管制：右车道封闭<small>Temporary traffic control: right lane closure</small></h3>
+<p>两行对照：上排生成，下排 HDMap＋3D BBox · Generated above, control below</p>
+<video controls playsinline preload="none" poster="videos/longtail-iter21000/posters/temporary_right_lane_closure_001.jpg" src="videos/longtail-iter21000/comparison_web/temporary_right_lane_closure_001.mp4"></video>
+<p><a href="videos/longtail-iter21000/comparison_full/temporary_right_lane_closure_001.mp4">全分辨率对照 / Full resolution · 4992×960</a></p>
+<div class="lt-originals"><div><h4>原始生成 · 3×2 / Original generated</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/generated_original/temporary_right_lane_closure_001.mp4"></video></div>
+<div><h4>对应控制 · 3×2 / Original control</h4><video controls playsinline preload="none" src="videos/longtail-iter21000/control_original/temporary_right_lane_closure_001.mp4"></video></div></div>
+<div class="lt-caption"><h4>English prompt</h4><p lang="en">The video shows a realistic front-facing autonomous driving scene on a marked multi-lane urban roadway in daylight, with curbs, buildings, roadside infrastructure, lane markings, normal same-direction traffic, and clearly visible temporary traffic-control equipment. The ego vehicle and a lead car are traveling in the open left lane. The right lane ahead is closed for road works, while the ego lane remains continuously open and wide enough for legal forward travel. A pair of solid yellow temporary boundary lines separates the open left lane from the closed right side. The work zone is a physical marked buffer on the right side of the roadway and does not cover the ego lane. Before the closure, temporary road-work warning boards on the right shoulder explicitly communicate ROAD WORKS, RIGHT LANE CLOSED, and KEEP LEFT with a merge arrow, supported by orange delineator posts. The lead car remains in the legal open lane, slows smoothly before the work zone, and leaves a safe gap for the ego vehicle. The ego vehicle follows the open lane, also reduces speed, and never crosses the temporary yellow boundary or enters the marked work zone. No vehicle drives through the work zone. All added road geometry, temporary markings, signs, work-zone surfaces, and vehicle motion are defined in fixed world coordinates and remain attached to the road as the camera moves.</p><h4>中文翻译</h4><p lang="zh-CN">视频展示白天真实的前向自动驾驶多车道城市道路场景，周围可见路缘、建筑、路侧设施、车道线、正常同向交通以及清晰的临时交通管制设备。自车和前车都在开放的左车道内行驶；前方右车道因道路施工而封闭，自车车道始终保持开放并具有合法通行宽度。一对黄色实线临时边界把开放左车道与右侧封闭区域分开，施工区是道路右侧有实体标识的缓冲区域，不得覆盖自车车道。封闭区域前方右侧路肩设置“道路施工”“右车道封闭”“靠左行驶”及并道箭头警示牌，并配有橙色导向柱。前车保持在合法开放车道内，在施工区前平顺减速并为自车保留安全距离；自车沿开放车道跟随减速，绝不跨越黄色临时边界或进入施工区，任何车辆都不得穿行施工区。所有新增道路几何、临时标线、标志、施工区表面和车辆运动均定义在固定世界坐标中，并在相机移动时保持附着于道路。</p></div></article></section>
+
+    <section style="margin:48px 0;padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.04)">
+      <p style="margin:0 0 8px;color:#8ec5ff;letter-spacing:.08em;text-transform:uppercase">Updated · 2026-09-24</p>
+      <h2 style="margin:0 0 12px">25场景 · 四组模型并排对照</h2>
+      <p>同场景比较六视角控制、官方 Predict 七视角纯文本、官方 Transfer 七视角控制及 L3 训练3000步 Transfer。15条完整四组对照，支持四列／四行切换，并保留固定五条。</p>
+      <p><a href="longtail28.html">查看四列对照：六视角 / Predict / Transfer / L3 3000步</a></p>
+    </section>
+
+    
+<section style="margin:48px 0;padding:28px;border:1px solid rgba(255,255,255,.16);border-radius:20px;background:rgba(255,255,255,.04)">
+<p style="margin:0 0 8px;color:#8ec5ff;letter-spacing:.08em;text-transform:uppercase">Updated · 2026-11-05</p>
+<h2 style="margin:0 0 12px">Reference80 Stage A iter1000 EMA · 长尾十例完整57帧</h2>
+<p>十条例子完整57帧续推结果；每例按两行展示六视角生成 RGB 与对应 HDMap/BBox，并配有原始六视角视频。</p>
+<p><a href="reference80-longtail10-57f-20261105/index.html">打开57帧两行对照展示 →</a></p>
+</section>
+
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px">
+<p>2026-11-10 · Reference80 EMA</p><h2>前视生成六视角 · 1000–5000 步已有推理对比</h2>
+<p>固定五例：3000 / 4000 / 5000 步（29帧）；长尾十例：1000 / 2000 / 5000 步（29帧与57帧）。同例并排播放、同步定位，含六视角控制。</p>
+<a href="reference80-checkpoints-20261110/index.html">打开检查点对比 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px">
+<p>2026-11-13 · Structured BiCross · 旧版</p><h2>结构化六视角 · 固定五例1000 / 2000步对比</h2>
+<p>10段已有EMA推理，上排生成、下排历史2D控制（HDMap＋投影3D框）；共29帧，支持1000／2000步同步对照。</p>
+<a href="bicross-fixed-20261113/index.html">查看固定推理结果 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px">
+<p>2026-11-15 · Reference80 · 5000步 EMA · 新种子</p><h2>前视生成六视角 · 换种子十例</h2>
+<p>原种子统一加10000；首段29帧与完整续推57帧，50步采样、CFG 3，附历史HDMap／投影BBox控制和逐例种子。</p>
+<a href="reference80-seed10000-20261115/index.html">查看换种子十例 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px">
+<p>2026-11-15 · Structured BiCross · 3000步 EMA</p><h2>3D控制 · 固定五例与历史2D控制对照</h2>
+<p>每段上排生成、下排之前渲染的HDMap＋投影3D框；2000／3000步同步对比。每视角1帧RGB条件，共29帧含首帧。</p>
+<a href="bicross-resume3000-2d-control-20261115/index.html">查看3000步两行对照 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px">
+<p>2026-11-16 · 已有推理汇总</p><h2>前视与3D控制 · 多检查点对照</h2>
+<p>固定五例，共40段生成／控制对照：前视3000—6000步，3D控制1000—4000步。附训练进度快照和5000步换种子十例入口。</p>
+<a href="dual-training-inference-20261116/index.html">打开推理汇总 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px"><p>2026-11-17 · EMA7000</p><h2>十例全局文本 A/B 对照</h2><p>原始文本与全局环境扩写；十个长尾场景，29帧与57帧共40段视频。完整前视条件，相同控制与种子。</p><a href="reference7000-globaltext-ab-20261117/index.html">查看结果与下载 →</a></section>
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px"><p>2026-11-17 · EMA7000</p><h2>十例生成与实际控制对照</h2><p>每栏上方生成、下方实际HDMap与BBox控制；左右比较原文本与全局环境扩写。十个场景，29与57帧共40段视频，可同步逐帧和下载。</p><a href="reference7000-with-control-20261117/index.html">查看结果与下载 →</a></section>
+<footer>
+      Research artifact ·
+      <code>boshi_1000clips_sevenview_neighbor_i2v_v2 / iter_000003000</code>
+    </footer>
+  </main>
+
+<section style="margin:32px 0;padding:28px;border:1px solid #65758b;border-radius:18px"><p>2026-11-12 · DSW 单 PPU</p><h2>固定五例 · iter5000 EMA · 57帧六视角 rollout</h2><p>五个固定验证样例的 57 帧六视角生成结果，附数据泄露审计摘要。</p><a href="fixed5-rollout57-iter5000-20261112/index.html">打开 rollout 展示页 →</a></section>
+</body>
+</html>
