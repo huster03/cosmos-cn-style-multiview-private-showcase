@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>TWR 六视角 · 修复控制推理</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <a class="back" href="../index.html">← 展示首页</a>
+    <p class="eyebrow">TWR / MULTIVIEW STUDY · 2026.12.03</p>
+    <div class="heading"><h1>六个视角，同一段行驶。</h1><span class="badge">原生 BBox 已补齐</span></div>
+    <p class="intro">前视使用 TWR 参考视频，其余五路由模型生成。用相同 seed 对照侧后视角的增强文本与空文本，观察修复控制后的结果。</p>
+    <div class="stats" aria-live="polite"><strong id="count">加载已完成结果…</strong><span>57 帧 · 8 fps · 7.125 秒</span><span>NuPlan EMA 8000 · 50 步 / 段 · CFG 3</span></div>
+    <p id="snapshot" class="muted"></p>
+  </header>
+  <section class="workspace" aria-label="推理结果对照">
+    <div class="selectors">
+      <label class="scene-field">场景<select id="scene"></select></label>
+      <label>Seed<select id="seed"></select></label>
+      <button id="previous" type="button" aria-label="上一个场景">← 上一个</button>
+      <button id="next" type="button" aria-label="下一个场景">下一个 →</button>
+    </div>
+    <div class="scene-title"><h2 id="scene-title">正在读取结果</h2><span id="position" class="muted"></span></div>
+    <div class="toolbar">
+      <button id="play" class="primary" type="button">同步播放</button><button id="pause" type="button">暂停</button>
+      <button id="prev-frame" type="button" aria-label="上一帧">−1 帧</button><button id="next-frame" type="button" aria-label="下一帧">+1 帧</button>
+      <label class="seek-label">帧 <input id="seek" type="range" min="0" max="56" value="0" aria-label="视频帧"><output id="frame">1 / 57</output></label>
+    </div>
+    <p id="status" role="status" class="status">选择场景后可同步播放、逐帧查看。</p>
+    <div class="players">
+      <article class="player enhanced"><div class="player-title"><h3>增强文本</h3><span>前视 + 五路环境描述</span></div>
+        <div class="video-wrap"><video id="enhanced" muted playsinline preload="metadata" aria-label="增强文本六视角结果"></video><p class="unavailable" hidden>此结果尚未包含在本次发布中</p></div>
+        <div class="camera-labels"><span>左侧 L0</span><span>前视 F0 · 参考视频</span><span>右侧 R0</span><span>左后 L2</span><span>后视 B0</span><span>右后 R2</span></div>
+        <div class="player-footer"><a id="download-enhanced" download>下载原始拼图 MP4</a><button type="button" data-fullscreen="enhanced">放大</button></div>
+      </article>
+      <article class="player empty"><div class="player-title"><h3>空侧视文本</h3><span>保留前视文本 · 其余五路为空</span></div>
+        <div class="video-wrap"><video id="empty" muted playsinline preload="metadata" aria-label="空侧视文本六视角结果"></video><p class="unavailable" hidden>此结果尚未包含在本次发布中</p></div>
+        <div class="camera-labels"><span>左侧 L0</span><span>前视 F0 · 参考视频</span><span>右侧 R0</span><span>左后 L2</span><span>后视 B0</span><span>右后 R2</span></div>
+        <div class="player-footer"><a id="download-empty" download>下载原始拼图 MP4</a><button type="button" data-fullscreen="empty">放大</button></div>
+      </article>
+    </div>
+    <details id="control-panel" class="control-panel"><summary>查看同步控制 · HDMap + TWR 目标框 + NuPlan 原生框</summary>
+      <div class="control-inner"><video id="control" muted playsinline preload="none" aria-label="修复后的六视角控制"></video>
+      <div class="player-footer"><p>与上方相同相机布局和帧序；打开后参与同步播放。</p><a id="download-control" download>下载控制 MP4</a></div></div>
+    </details>
+    <details class="prompts"><summary>查看完整输入文本</summary><div class="prompt-columns"><section><h3>前视文本 · 两组相同</h3><p id="front-caption" lang="en"></p></section><section><h3>侧后五路 · 增强文本组</h3><p id="side-caption" lang="en"></p><p class="muted">空侧视文本组的五路输入均为空字符串。</p></section></div></details>
+  </section>
+  <section class="browse"><div class="section-heading"><h2>已完成场景</h2><span class="muted">点击切换查看</span></div><div id="scene-list" class="scene-list"></div></section>
+  <footer><p>首段 29 帧，续段使用各视角第 29 帧作为起点，去掉重叠帧后合成 57 帧。第一行：左侧 / 前视 / 右侧；第二行：左后 / 后视 / 右后。</p><a href="manifest.json" download>下载结果清单</a></footer>
+  <noscript>请启用 JavaScript 查看播放器，也可下载<a href="manifest.json">结果清单</a>中的视频。</noscript>
+</main>
+</body>
+</html>
