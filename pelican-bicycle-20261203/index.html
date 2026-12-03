@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海风骑行 · 鹈鹕动画</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#101c2d;color:#f7f5eb;font:16px/1.5 system-ui,sans-serif}.frame{width:min(1100px,100%);overflow:hidden;border:1px solid #ffffff26;border-radius:24px;background:#192b40;box-shadow:0 24px 80px #0007}svg{display:block;width:100%;height:auto}.caption{padding:18px 24px 22px;display:flex;justify-content:space-between;align-items:center;gap:16px}.caption h1{margin:0;font-size:clamp(21px,4vw,32px)}.caption p{margin:4px 0 0;color:#c1d5d1}.sun{animation:sunset 8s ease-in-out infinite alternate}.cloud{animation:drift 12s ease-in-out infinite alternate}.wheel{transform-box:fill-box;transform-origin:center;animation:spin 2.4s linear infinite}.bike{animation:ride 1.2s ease-in-out infinite}.pedal{transform-box:fill-box;transform-origin:center;animation:spin 1.2s linear infinite}.bird{transform-box:fill-box;transform-origin:center bottom;animation:bob 1.2s ease-in-out infinite}.scarf{animation:flap .45s ease-in-out infinite alternate;transform-origin:390px 300px}.ground{animation:ground 1.4s linear infinite}.wave{animation:wave 2.8s ease-in-out infinite alternate}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ride{50%{transform:translateY(-4px)}}@keyframes bob{50%{transform:translateY(-7px) rotate(-1deg)}}@keyframes flap{to{transform:skewX(-8deg) translateY(3px)}}@keyframes drift{to{transform:translateX(38px)}}@keyframes sunset{to{transform:translateY(24px);opacity:.78}}@keyframes ground{to{stroke-dashoffset:-120}}@keyframes wave{to{transform:translateX(-32px);opacity:.55}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.001ms!important;animation-iteration-count:1!important}}
+</style></head>
+<body><main class="frame">
+<svg viewBox="0 0 1000 560" role="img" aria-labelledby="title desc" xmlns="http://www.w3.org/2000/svg">
+<title id="title">鹈鹕骑自行车</title><desc id="desc">戴着头盔的鹈鹕在海边夕阳下骑车，车轮转动，鹈鹕上下颠簸，围巾随风飘扬。</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79bad0"/><stop offset=".62" stop-color="#f4c17b"/><stop offset="1" stop-color="#f28c69"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#318b9a"/><stop offset="1" stop-color="#18566f"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1000v360H0z"/><circle class="sun" cx="780" cy="190" r="72" fill="#ffe39a" opacity=".94"/>
+<g class="cloud" fill="#f8f1df" opacity=".7"><path d="M131 124c3-19 28-26 42-12 13-29 54-24 61 6 23-5 36 22 17 36H147c-22-2-28-19-16-30z"/></g>
+<path fill="url(#sea)" d="M0 313q120-16 240 1t240 0 240 0 280 0v247H0z"/><g class="wave" fill="none" stroke="#a9e0d4" stroke-width="4" opacity=".55"><path d="M20 355q30-10 60 0t60 0 60 0 60 0M540 385q30-10 60 0t60 0 60 0 60 0M-20 442q30-10 60 0t60 0 60 0"/></g>
+<path fill="#f4c978" d="M0 420q140-40 270-4t250 0 240 0 240 0v144H0z" opacity=".75"/>
+<!-- ground line and skimming flecks -->
+<path d="M0 480h1000" stroke="#f8e4b1" stroke-width="4" stroke-dasharray="22 30" class="ground" opacity=".7"/>
+<g class="bike" fill="none" stroke="#174c58" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+ <circle class="wheel" cx="370" cy="412" r="66"/><circle class="wheel" cx="635" cy="412" r="66"/>
+ <path d="M370 412l96-112 70 112H370l81-88h104l80 88M466 300h-35m-18 0h-48m246 0h-42"/>
+ <path d="M449 317l34 95m-17-4 15 10m-34-16-14 11" stroke-width="8"/>
+ <path d="M610 278h36m-17 0 8 24m-12-22h-41" stroke-width="8"/>
+ <circle cx="466" cy="412" r="10" fill="#f4c978" stroke-width="5"/>
+</g>
+<g class="bird" stroke="#25394a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+ <!-- body and tail --> <path d="M435 204q46-46 111-15 51 25 40 88-7 42-70 52-57 9-91-31z" fill="#f8f4e9"/>
+ <path d="M432 274l-50 18 43 18" fill="#e7dfca"/>
+ <!-- neck and head --> <path d="M515 238q-5-78 44-112 38-26 75-3 28 18 15 49-12 28-58 21-18 7-21 63" fill="#fffaf0"/>
+ <!-- helmet --> <path d="M548 136q8-49 52-53 43 0 55 42l-13 7-93 7z" fill="#287f9b"/><path d="M550 138l101-8" fill="none" stroke="#124f69" stroke-width="8"/>
+ <!-- beak --> <path d="M629 164q84 5 138 30-37 38-101 27l-40-13z" fill="#f2a53b"/><path d="M666 194q50 7 92 0-23 31-83 25" fill="#df713c"/>
+ <circle cx="620" cy="150" r="5" fill="#193242" stroke="none"/><circle cx="621" cy="149" r="1.7" fill="white" stroke="none"/>
+ <!-- windblown scarf --> <path class="scarf" d="M509 230q39 18 72-1l-8 22q-35 19-72 1z" fill="#e65848"/><path class="scarf" d="M519 248q-31 11-68 2 22 29 60 23z" fill="#f07850"/>
+ <!-- wing --> <path d="M453 221q48-28 85 4-20 54-68 64-33-24-17-68z" fill="#ddd7c7"/><path d="M462 234q19 15 48 14m-52 3q17 15 42 18" fill="none" stroke="#b3ad9e" stroke-width="4"/>
+ <!-- legs --> <path d="M492 306l-24 38 23 23m53-30 20 35-35 14" fill="none" stroke="#db8b42" stroke-width="9"/><path d="M491 367l-22 4m80 15 27-7" fill="none" stroke="#e8a34e" stroke-width="8"/>
+</g>
+<g fill="#f8efcf" opacity=".8"><path d="M240 205l13 5-13 5-5 13-5-13-13-5 13-5 5-13z"/><path d="M862 292l9 4-9 4-4 9-4-9-9-4 9-4 4-9z"/></g>
+</svg>
+<section class="caption"><div><h1>海风中的骑行鹈鹕</h1><p>踩踏前行，围巾迎风轻扬。</p></div></section>
+</main></body></html>
