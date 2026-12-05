@@ -1,0 +1,919 @@
+{
+  "checked_utc": "2026-12-05T02:26:47.184272+00:00",
+  "job_id": "dlc8994wbwjjvld8",
+  "planned_tasks": 36,
+  "completed_tasks": 36,
+  "completed_scenes": 18,
+  "planned_scenes": 18,
+  "task_ids": [
+    "step500__00__01_taxi__original_nuplan_all_views__seed2026111901",
+    "step500__00__01_taxi__original_nuplan_all_views__seed2026111902",
+    "step500__04__05_ambulance__original_nuplan_all_views__seed2026111905",
+    "step500__04__05_ambulance__original_nuplan_all_views__seed2026111906",
+    "step500__05__06_police_car__original_nuplan_all_views__seed2026111906",
+    "step500__05__06_police_car__original_nuplan_all_views__seed2026111907",
+    "step500__07__08_van__original_nuplan_all_views__seed2026111908",
+    "step500__07__08_van__original_nuplan_all_views__seed2026111909",
+    "step500__08__09_firefighter__original_nuplan_all_views__seed2026111909",
+    "step500__08__09_firefighter__original_nuplan_all_views__seed2026111910",
+    "step500__13__14_elephant__original_nuplan_all_views__seed2026111914",
+    "step500__13__14_elephant__original_nuplan_all_views__seed2026111915",
+    "step500__14__15_zebra__original_nuplan_all_views__seed2026111915",
+    "step500__14__15_zebra__original_nuplan_all_views__seed2026111916",
+    "step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921",
+    "step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922",
+    "step500__31__reference_construction_region_1__original_nuplan_all_views__seed73",
+    "step500__31__reference_construction_region_1__original_nuplan_all_views__seed74",
+    "step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912",
+    "step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913",
+    "dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000",
+    "dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001",
+    "dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001",
+    "dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002",
+    "dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002",
+    "dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003",
+    "dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003",
+    "dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004",
+    "dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004",
+    "dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005",
+    "dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013",
+    "dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014",
+    "dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018",
+    "dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019",
+    "dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023",
+    "dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024"
+  ],
+  "missing_task_ids": [],
+  "plan_sha256": "6e9b0e7cfd140e1387faa6cbd7dd539615fbeb9896f86365934433e22d0af0b1",
+  "checkpoint": "Reference8020 EMA8000",
+  "frames": 57,
+  "fps": 8,
+  "steps_per_segment": 50,
+  "guidance": 3,
+  "cases": [
+    {
+      "clip_id": "step500__00__01_taxi",
+      "label": "黄色出租车：完整侧身驶过路口",
+      "status": "COMPLETE",
+      "caption": "In this scene, we observe a busy urban intersection with multiple lanes of traffic converging under a partly cloudy sky. Tall palm trees line the roadside, adding a热带风情 to the setting. Dominating the skyline is a large white hotel or resort building, suggesting a resort-town environment. Vehicles of various sizes are seen queued at the intersection, including sedans, SUVs, and minivans. Some cars appear to be waiting patiently for their turn to proceed.\n\nPedestrians are actively crossing the street, indicating a bustling area with foot traffic. Two individuals—a man pushing a stroller and a woman walking alongside him—are crossing from left to right. The man is dressed casually in a light-colored hoodie and jeans, while the woman wears a gray top and blue jeans. They navigate the crosswalk carefully, ensuring they do not impede the flow of traffic. Interestingly, the man and woman seem unaware of the vehicle that is approaching them from the right side of the frame, continuing their stroll without hesitation.\n\nInterestingly, the vehicle in question is moving at a high velocity, disregarding the pedestrians and ignoring the traffic regulations. It is not uncommon for drivers to disregard the signals, especially when impatient or distracted. Despite the clear indication of the vehicle's speed and disregard for pedestrian safety, the pedestrians continue their journey unhindered, oblivious to the impending danger. Meanwhile, the vehicles queued at the intersection remain stationary, seemingly unaware of the chaos unfolding around them. The overall atmosphere reflects a typical day in a lively urban setting, where the hustle and bustle of daily life intertwines with moments of unpredictability and disregard for safety norms.",
+      "caption_sha256": "b2c7f1c79d320e113aa45754a8d7ba1432154a8569c2474a838d813072039080",
+      "control": "controls/step500__00__01_taxi-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111901,
+          "task_id": "step500__00__01_taxi__original_nuplan_all_views__seed2026111901",
+          "artifacts": {
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_F0.mp4": "3fa54445f10ad3452b05b5f59e0ac5bc7d8face2faecf2c0ce5c912ba34cf8f4",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_R0.mp4": "9e5128dbc4746d9eb1095fee8498918943403f5ec21c09bafdc4a5a82cc672d9",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_R2.mp4": "822f2aca305ad94936609afdc5fbe851709ee50be454d79d22b793856953c10e",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_B0.mp4": "0072d48e484e73ba4277ff82648f004a00a49fd9bd8a12659d33ea78017edf32",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_L2.mp4": "0b5890baa667546afc639adcd6fde5e23f7836a1fc391efecbd7879468d69c2e",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/first29/CAM_L0.mp4": "1a819a06ceecb2a694cb4fc9e071ad67eb908c2f476650fa47d2e80bcc5829b4",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_F0.mp4": "53790fad36fffabe403fc1cb115c455e597d1cbbcd41a0a45281c70181641e6f",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_R0.mp4": "b806ba6377aa6bdb2ca9e2f7ab726c9877fdf36d53bbd69fd9da6cd855e485d8",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_R2.mp4": "e303c4c02422bd53dbe03f2065aec4ce5c37c365318170d023c99172d7848cf1",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_B0.mp4": "b78bec6687d96b3d38bd787cada0027ff03cfc857d6779eb7f74fddcd50eaa7f",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_L2.mp4": "7968041ff82c1dc46f1be82a05940976116f23593c17b03a54e2f95a6dcef064",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_L0.mp4": "75638b8fa9c33fc443b7e361e3eb20cd86bebfc57ef909267309bb19eb921862",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/sixview_grid.mp4": "b8fbc04a9866d2389d2a0d48e2a1382566421382f8b402461ec3d69e8f62cb80"
+          }
+        },
+        {
+          "seed": 2026111902,
+          "task_id": "step500__00__01_taxi__original_nuplan_all_views__seed2026111902",
+          "artifacts": {
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_F0.mp4": "3fa54445f10ad3452b05b5f59e0ac5bc7d8face2faecf2c0ce5c912ba34cf8f4",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_R0.mp4": "dad64fbe437fbfdb03a0e0d37eb18362d42c1f64c9da327eb09393377f8febec",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_R2.mp4": "e5a5fdebc781c149fdca3a60b40d576d2f5331348262adf596b19b7cc3cdfc38",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_B0.mp4": "8d17cb3ef9db17a40dc75f004dc3097178a31fd313e8de78bb6428c4ac81d2f0",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_L2.mp4": "38a3c3d1e9fc0317408c28670f0f6a163256f92f2fcd39d8a983eba791cc4a4a",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/first29/CAM_L0.mp4": "a83099f04c2e53b8fb33c6b7effd623145371d2ee0e65e8d4161da313c7525f5",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_F0.mp4": "53790fad36fffabe403fc1cb115c455e597d1cbbcd41a0a45281c70181641e6f",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_R0.mp4": "52ea63a7cf88c15b72bc1d72a95c15ced5a938c0858c2445c4733695c1e04c60",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_R2.mp4": "74961dd19e52bbc15aba107431543f9eafea825ecd8d0ffb538c4375b3e5bad9",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_B0.mp4": "be8f25660b84907638deb7c2e87fad5a3ac2aa1c0496fa4bba6556fa092c156d",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_L2.mp4": "1cdd26bf3b657688798399bcac29fb12c04798cecf603ab5d09a5275a121f9bb",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_L0.mp4": "a6657213c8e9eb97c7373abd8ad4547e319bc30635a6f3e7c13c01f59c237e7a",
+            "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/sixview_grid.mp4": "9276ebc0edb9b48459b0bd161a0c3b123e668527a6d8549eaa50bcb8e042fec9"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__04__05_ambulance",
+      "label": "救护车：侧面条纹完整可见",
+      "status": "COMPLETE",
+      "caption": "In this scene, we observe a busy urban intersection with multiple lanes of traffic converging under a partly cloudy sky. Tall palm trees line the roadside, adding a热带风情 to the setting. Dominating the skyline is a large white hotel or resort building, suggesting a resort-town environment. Vehicles of various sizes are seen queued at the intersection, including sedans, SUVs, and minivans. Some cars appear to be waiting patiently for their turn to proceed.\n\nPedestrians are actively crossing the street, indicating a bustling area with foot traffic. Two individuals—a man pushing a stroller and a woman walking alongside him—are crossing from left to right. The man is dressed casually in a light-colored hoodie and jeans, while the woman wears a gray top and blue jeans. They navigate the crosswalk carefully, ensuring they do not impede the flow of traffic. Interestingly, the man and woman seem unaware of the vehicle that is approaching them from the right side of the frame, continuing their stroll without hesitation.\n\nInterestingly, the vehicle in question is moving at a high velocity, disregarding the pedestrians and ignoring the traffic regulations. It is not uncommon for drivers to disregard the signals, especially when impatient or distracted. Despite the clear indication of the vehicle's speed and disregard for pedestrian safety, the pedestrians continue their journey unhindered, oblivious to the impending danger. Meanwhile, the vehicles queued at the intersection remain stationary, seemingly unaware of the chaos unfolding around them. The overall atmosphere reflects a typical day in a lively urban setting, where the hustle and bustle of daily life intertwines with moments of unpredictability and disregard for safety norms.",
+      "caption_sha256": "b2c7f1c79d320e113aa45754a8d7ba1432154a8569c2474a838d813072039080",
+      "control": "controls/step500__04__05_ambulance-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111905,
+          "task_id": "step500__04__05_ambulance__original_nuplan_all_views__seed2026111905",
+          "artifacts": {
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_F0.mp4": "604138f3ae3767eb6428da4846daa8c2180b1544b82a8f30e4a1e05737fdda44",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_R0.mp4": "a8ef1844abf9286fe2180bfa593938f1c0521f176f64c2143624ecf00dec4494",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_R2.mp4": "c725121dcd9f3d666384f4f6e789b1eeae3a32d6bffce4db1e941a4ca13b5ce6",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_B0.mp4": "df26229cb3813ab1bef7889bd542c290d5dcecc19a64cb94f491d25921fd0850",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_L2.mp4": "242fac0a85c60e340aa59dd73233afac9e782dc62e07331059fd3c2c705fa991",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/first29/CAM_L0.mp4": "723b5ffb3ff54d0ac9e8fdfd064d47e8d3aa049c8d28102bd635e3355515995b",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_F0.mp4": "7315e1546ed48c303010b9066c9ea169add23d2d7fbd1423c1209bfa72f4baea",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_R0.mp4": "4d0b869f88ecf84d486525f1ce0955d1e64f6d4f95df57cd79d483ae6f687aa6",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_R2.mp4": "358489f2e6eaeaa2ab22da6f50762181a57c686c93e575ed4300148c9c7cec6c",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_B0.mp4": "6143e0d3aec450564a26e6bf6340cc45fecc6dd08ad00287b418304392701184",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_L2.mp4": "50d596106b04b00db95c82f04e350843982d5a3c83147c57cce60ff7de1aae09",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_L0.mp4": "4f92a4a50d7f9b48d5585bc6d6745d5738c72e7b5d1b14946246e25a3c54f860",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/sixview_grid.mp4": "bf8792338e7e3d16570bf32d2140fd38c69363f2c20eea792f0c7914d04aa873"
+          }
+        },
+        {
+          "seed": 2026111906,
+          "task_id": "step500__04__05_ambulance__original_nuplan_all_views__seed2026111906",
+          "artifacts": {
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_F0.mp4": "604138f3ae3767eb6428da4846daa8c2180b1544b82a8f30e4a1e05737fdda44",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_R0.mp4": "ad1a4aae1f795317d3685c002465770740491a1793813059ba55f7969e5b3f33",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_R2.mp4": "98a989f8954d53bff7b3b470ae6c724e7d3d559db79f5e67748d16e57f9da345",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_B0.mp4": "c777099492eeca2f891443288708a1d06899e242e5c3eef837a5f7b695a11679",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_L2.mp4": "10a56b6b3d136daa254bcdba5399368b44d0024b8b712937f35c5f49ce9fed55",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/first29/CAM_L0.mp4": "a67aaaac56940b5472b7e54e78576573298d445fff0ee42f29c69a48c0e524da",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_F0.mp4": "7315e1546ed48c303010b9066c9ea169add23d2d7fbd1423c1209bfa72f4baea",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_R0.mp4": "ba08c5bf2ea6f811b6d60a968110acea2ee5adb8b2288a445ad431e206cef874",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_R2.mp4": "647b5a1077c2c01cd6d5f2b739b651a2895c6708b2267229264160ecb325c3ce",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_B0.mp4": "a4fc54a284dcf13a3a0c491d37626953ff36be350f0d182c81a7483322845bfe",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_L2.mp4": "90839254e25a881392c8590d4e5e46e8de9708465791fb0881b3a2fbaf8f35dd",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_L0.mp4": "4eef260fd15c912d48ee4b01f5349f7f9aff23982c39998124ff3a7cbbd5c602",
+            "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/sixview_grid.mp4": "6666a21873ae6b68b0180dc89191e53c760fad55c07eb056eee453d88e4c3538"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__05__06_police_car",
+      "label": "警车：路边前侧三分之四视角",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene from a vehicle's perspective, traveling along a multi-laned urban road. The road is divided into three lanes, with the leftmost lane designated for left turns and the rightmost lane reserved for right turns. The middle lane appears to be a through lane for straight-moving traffic.\n\nOn the left side of the road, there is a large building with a classical architectural style, featuring columns and ornate detailing. Adjacent to this building, there is a sidewalk bordered by small shrubbery and a few trees, providing a contrast to the urban environment. \n\nOpposite the building, on the right side of the road, there is a multi-story parking garage with numerous levels, housing many parked cars. Beyond the parking garage, there are additional buildings and trees, contributing to the cityscape.\n\nAs the vehicle progresses, it approaches an intersection where a pedestrian crossing is visible. Several cars are seen waiting at the crosswalk, indicating that pedestrians may be crossing or about to cross. The traffic lights are not clearly visible, but the presence of cars suggests regulated traffic flow.\n\nFurther ahead, the road splits into two lanes, each marked with a dashed yellow line. This division allows for clearer traffic management and separation of directions of travel. Cars continue to move through the intersection, adhering to the designated lanes and signals.\n\nOverall, the video portrays a typical urban setting with well-defined lanes, pedestrian crossings, and regulated traffic flow, reflecting a structured and organized city environment.",
+      "caption_sha256": "47c3a5ea3be2ef23e99de4231d42a2085d1eebfae07dcf279eeea66cd8e9bd30",
+      "control": "controls/step500__05__06_police_car-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111906,
+          "task_id": "step500__05__06_police_car__original_nuplan_all_views__seed2026111906",
+          "artifacts": {
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_F0.mp4": "b844b078f5ae11f133bf18533e2f9e3dac50bde338394d322a510e72301d47fe",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_R0.mp4": "de80f6ceadfe51ddbbfe9fc6f8721f94c3d47976fdb2a5fdf539634858418026",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_R2.mp4": "00bedb94200e1c6508e6d37ffec3e27518ae81b8e8f76a4e8ae097777795b071",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_B0.mp4": "84ca7ea683945fe5a1d876963245be9c9587eabeddcc172d300931d2fdbdbc46",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_L2.mp4": "52e527bb8896a9e7072a462737e832aff3d99220bca5b0ab9916ee2750284b07",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/first29/CAM_L0.mp4": "877513874ddf498410dadcd4f4285fd75e2bc8d122868a1bbd8e3538c61e324a",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_F0.mp4": "eda1e3a5248a495800873bd89c38fb4a34b2c5e3c2041483c5b1304e0aabe364",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_R0.mp4": "747017ca6f757f34fc262d3b57c71e611bc5414f6f9e9d8c11639c65cbef5bb9",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_R2.mp4": "13a2e789d94cfabe350ba63d15319cf2794d771d0b55bda1f9301faa51b91f1b",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_B0.mp4": "3af56c945cb52ad44f9c748c8fe43d040db1bf590c79b49f8c1b07622c47355f",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_L2.mp4": "f5e4c2a59c10bbfd9cce5cfbc2590be91ece98958b31c38be67504716951e0fb",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_L0.mp4": "ad427c8b36cf9f3dce9148f4b7dc9f9cc73e1fce1646ba60b243afcb3f8c0dcb",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/sixview_grid.mp4": "8c401b627e193708011915bf7d1b9d5d70d739099663f521c007a91d8ab806ac"
+          }
+        },
+        {
+          "seed": 2026111907,
+          "task_id": "step500__05__06_police_car__original_nuplan_all_views__seed2026111907",
+          "artifacts": {
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_F0.mp4": "b844b078f5ae11f133bf18533e2f9e3dac50bde338394d322a510e72301d47fe",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_R0.mp4": "74f443143274e911c53b1c0c9502e6a48bfec4c3f238eea795760f4473905a38",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_R2.mp4": "42d5126490842fe556eeb6cabe71259d03ee2a1607176d5f324c342cb327b78e",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_B0.mp4": "b26cfea9c7862271c9b4027a03be3e698cb50dbb5667cb64c05d4e4548842639",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_L2.mp4": "40178fd236c873c5249ab46519d94a7041eabb1570f806ae7c5beb977f5f4815",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/first29/CAM_L0.mp4": "42bdcefa8b6b2564ba4a7c4c7f8787bf4019031420845a6c1303d3574dda90f8",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_F0.mp4": "eda1e3a5248a495800873bd89c38fb4a34b2c5e3c2041483c5b1304e0aabe364",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_R0.mp4": "3317e4e1610ebb28e3d1457cf0802d780678e1e7a6ad2cbab706d65f9867011d",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_R2.mp4": "793dca42a1d97478f83d52e249884515f77dbda47d6b7f5d642b5c8ea92b6504",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_B0.mp4": "43600e7c9f269dc80333db12ace684ed58e36378eb3095a63dae535691cb84f1",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_L2.mp4": "511943ccd4f5e56a663b717960a9950da78587ba5208d91e75411ecc26de7908",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_L0.mp4": "285395d29ca564f9bf942b83999642975ca97673158700bf8815d478da52df4a",
+            "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/sixview_grid.mp4": "c64cf77322060b4e0ef3c4e1c5d1d784f781054078421943efa6ab6c63121ebd"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__07__08_van",
+      "label": "厢式车：侧身缓行通过街角",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene of an urban intersection on a cloudy day. The sky is overcast, suggesting that it might rain soon. The intersection is lined with traffic lights and street signs, indicating a regulated traffic flow. On the left side of the frame, there is a large building with a modern architectural style, featuring large windows and a flat roof. Adjacent to this building is a smaller structure with a sign that reads \"THE SHOPPING CENTER.\"\n\nAcross the street, there is another building with a similar architectural style, characterized by its brick facade and multiple floors. Trees are planted along the sidewalks, providing some greenery amidst the urban environment. Pedestrian crossings are visible at the corners of the intersection, with crosswalk markings painted on the road.\n\nSeveral cars are parked along the sides of the street, including a white sedan on the right side of the frame. The traffic lights are initially red, but they soon turn green, allowing vehicles to proceed through the intersection. A few cars are seen moving forward, navigating the intersection smoothly. In the distance, more vehicles can be observed approaching the intersection, though they are not yet in motion.\n\nThe overall atmosphere of the video suggests a calm and orderly urban setting, with no apparent rush or congestion. The presence of pedestrians and parked cars adds to the liveliness of the scene, although no people are clearly visible in the immediate vicinity of the camera. The combination of architectural elements, traffic infrastructure, and natural features creates a balanced and aesthetically pleasing urban landscape.",
+      "caption_sha256": "0dba9c0c0ca330f7249869b13b93762c93642f92bfbb969dbf6cf26b82cef736",
+      "control": "controls/step500__07__08_van-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111908,
+          "task_id": "step500__07__08_van__original_nuplan_all_views__seed2026111908",
+          "artifacts": {
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_F0.mp4": "c131a8b0210302515cfdc76160145264ac31d4da0779eaeb2dc0d29b899eae75",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_R0.mp4": "d2836f9ed8e39cd645466ab388fb4129799d22072a1df0acda732cbf91a64f15",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_R2.mp4": "29459f5a77345a5991eb7a0a6d4c4897ae5d742b763ff61e5f01abefd997dd1b",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_B0.mp4": "d038edad5fbe041d447fb4553a204dca4731025c87fca329c56701b7d1a8b352",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_L2.mp4": "02ca0f9ded73082b7ead59fc899f280fd0dbe2277a0243ccca72656d49d943e4",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/first29/CAM_L0.mp4": "8c9f2f2f20a74c67ab155b85e53fad55f5b34dba9b8d87bed8e2212c21fd7373",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_F0.mp4": "19692a42cd62e54d692f3b780082a46757e080b3a88516ef67a377ec2f2849d4",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_R0.mp4": "ce6b5270c963f89fef570946409ff5bf0a556d049999dc007680b71cbd8d2e48",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_R2.mp4": "868093409042d4529a9e67188765233f88ff5acb58f277d5f08ecc9682a3f7dd",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_B0.mp4": "0cc7a5a3e85f2f3cf6e1cbcf226663c24661fb765097a4b959c3d999ad500824",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_L2.mp4": "70678714a9afcf5efafda39f6a65a2f32e9075314c44a2c6513fb0bf6448301f",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_L0.mp4": "22290b4f597709893033251471c9075098e4dfd116d9c66eea9e71f715b8aced",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/sixview_grid.mp4": "803caf4ec154ed98a59b73520bcbf033a06aa80e428854cf12d9c7fa9627f0f3"
+          }
+        },
+        {
+          "seed": 2026111909,
+          "task_id": "step500__07__08_van__original_nuplan_all_views__seed2026111909",
+          "artifacts": {
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_F0.mp4": "c131a8b0210302515cfdc76160145264ac31d4da0779eaeb2dc0d29b899eae75",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_R0.mp4": "ad602099395d2d07ea40b0c7ea02122507c86ae897300f489ce656931c5a8a13",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_R2.mp4": "9c73b67a78bed586e6d81259f42102dd2da01416b93b46def31f1cff86d7f8f3",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_B0.mp4": "0d3b3ba53776848d181a14fbf43eb51dc165b8c98ea3cdee02fd2918fbb6424a",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_L2.mp4": "f05d275d952be4c04ee73ee26e52d2c574efce87b1258692b79c6bd1ccc1c919",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/first29/CAM_L0.mp4": "2c77fb08b8697253d87e81271a5bd36053e891eeef9bbe63cd21037a1e918ecc",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_F0.mp4": "19692a42cd62e54d692f3b780082a46757e080b3a88516ef67a377ec2f2849d4",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_R0.mp4": "27d6358f364aaa67a1c490432469f73d395aecab1a71165551b117a0b86dfe6d",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_R2.mp4": "be4305c1027f17cd9e8131b891d1e3ec3c5f594b3b747c5f38ebde4a02387d47",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_B0.mp4": "28c5b76c5f906f014fa558c5a04f345c6ecf8df1619c68e95e30af7239ba9f55",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_L2.mp4": "5bed01c1f6ba5303286b406b42734e38fd6318bc94b2822ffeb6a87c24ef31c7",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_L0.mp4": "94a309a10ec9c464e70351eb052d28d1cf44e795daa8d9db1a4e1867931c2f91",
+            "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/sixview_grid.mp4": "407cc1f4bf0d9503fc93295b9321faa7742d31423c1182e415a11b5b82719a85"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__08__09_firefighter",
+      "label": "近景消防员：正面全身挥手",
+      "status": "COMPLETE",
+      "caption": "In this scene, we observe a busy urban intersection with multiple lanes of traffic converging under a partly cloudy sky. Tall palm trees line the roadside, adding a热带风情 to the setting. Dominating the skyline is a large white hotel or resort building, suggesting a resort-town environment. Vehicles of various sizes are seen queued at the intersection, including sedans, SUVs, and minivans. Some cars appear to be waiting patiently for their turn to proceed.\n\nPedestrians are actively crossing the street, indicating a bustling area with foot traffic. Two individuals—a man pushing a stroller and a woman walking alongside him—are crossing from left to right. The man is dressed casually in a light-colored hoodie and jeans, while the woman wears a gray top and blue jeans. They navigate the crosswalk carefully, ensuring they do not impede the flow of traffic. Interestingly, the man and woman seem unaware of the vehicle that is approaching them from the right side of the frame, continuing their stroll without hesitation.\n\nInterestingly, the vehicle in question is moving at a high velocity, disregarding the pedestrians and ignoring the traffic regulations. It is not uncommon for drivers to disregard the signals, especially when impatient or distracted. Despite the clear indication of the vehicle's speed and disregard for pedestrian safety, the pedestrians continue their journey unhindered, oblivious to the impending danger. Meanwhile, the vehicles queued at the intersection remain stationary, seemingly unaware of the chaos unfolding around them. The overall atmosphere reflects a typical day in a lively urban setting, where the hustle and bustle of daily life intertwines with moments of unpredictability and disregard for safety norms.",
+      "caption_sha256": "b2c7f1c79d320e113aa45754a8d7ba1432154a8569c2474a838d813072039080",
+      "control": "controls/step500__08__09_firefighter-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111909,
+          "task_id": "step500__08__09_firefighter__original_nuplan_all_views__seed2026111909",
+          "artifacts": {
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_F0.mp4": "72be7de42fa6ef6838ad343a9eda87d735553ef65a5b53e585c0f6589dd40884",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_R0.mp4": "f75cae3c3af42e86db058c6fca84140f1e4c8e2381a337da1919b4ee8da5d649",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_R2.mp4": "0e1887b607ada3eef160a4b25e2b879cd70c8d25d214fdef93068a26f553123f",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_B0.mp4": "4c580b147c4430165b2f40429f8da2b26b7222ce604857adc1d2ccc01289ebdc",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_L2.mp4": "7fa9a2a85929154e2c5f979765ac2f90de0a7525af6a9e81f19659f98d8acffd",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/first29/CAM_L0.mp4": "8399e29b9b7f7cbed2c009fbeba2e2e37e6fd65cb13d81a4da2c9956ba9fa4b8",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_F0.mp4": "60796086c1ee438573f2dc94d4851349c5112f054b332c5506ff8d381f0bb47f",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_R0.mp4": "05c52751dce2b6c3cf35311169baa89a77b203db70183f5ca99a881c39f5c45f",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_R2.mp4": "3340c3f19ad31a7a306a3560782132b0ebaddd07c2f48c972349996fc2a8e260",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_B0.mp4": "a4168eeda2b7443cb7a69ddd4768bed47b6e07be4880cf82ea517b13d4d4d9cd",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_L2.mp4": "d400355ee76362ca4a6e6bbaab5d3539313f4809b5fae578643c49f7872b3069",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_L0.mp4": "2997070c33e1c01fbd5b8345b0fc4d0041339e55d1267e39ad52cb1211bc8b41",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/sixview_grid.mp4": "9219f06e39f481d567a32d3b2eaa7ab2c83c00d527c4541fe2350594c03cafdf"
+          }
+        },
+        {
+          "seed": 2026111910,
+          "task_id": "step500__08__09_firefighter__original_nuplan_all_views__seed2026111910",
+          "artifacts": {
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_F0.mp4": "72be7de42fa6ef6838ad343a9eda87d735553ef65a5b53e585c0f6589dd40884",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_R0.mp4": "56d84b1b3b23a15244093f334251d6a350cc9e2f83fe186ea876f9cdf9eba444",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_R2.mp4": "7f0772608a15d6fbd56fdc7cd13f97f28cc49a49dae06a2645a624db5f9f0e18",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_B0.mp4": "95afaaba40fa6139e0b0445de1b49102d6acba04c444ca13d066588e2d8f6625",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_L2.mp4": "85252fdd0d2d83b69a96448f9b65b51335a210073624e7e14d898b3bac021907",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/first29/CAM_L0.mp4": "cd5170200c9d50b1963f0544475bd2118d60d44cb71a3d36fabdd7b901e28e4f",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_F0.mp4": "60796086c1ee438573f2dc94d4851349c5112f054b332c5506ff8d381f0bb47f",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_R0.mp4": "5f0281bbf6d5e82154f0d1e2f55b9a27e6e075fdc2e5738ea7d1aec9dcb05e0b",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_R2.mp4": "11bd178fb21040e6838c8172f1645d6a6d16b542464c7bcd138f0cfba83d2054",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_B0.mp4": "90b38aeeea3621ae1b98258c58fcefe5765da5c530c1f4be5a889b5a6712ff68",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_L2.mp4": "e5c40746f51c7ddfd9a25a530d05610193a0c71a26d3d8343108b90f7b404ae2",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_L0.mp4": "8ecdf9a9f5e829c60c7e1d5283be8276f45d12b9a8c32bc67acea88bc9b36d2c",
+            "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/sixview_grid.mp4": "fe57f90c718f024908a45fb9c54c7924e49b1b4a19537706d59f993349fed8d9"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__13__14_elephant",
+      "label": "大象：近景侧身过街",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene of an urban intersection on a cloudy day. The sky is overcast, suggesting that it might rain soon. The intersection is lined with traffic lights and street signs, indicating a regulated traffic flow. On the left side of the frame, there is a large building with a modern architectural style, featuring large windows and a flat roof. Adjacent to this building is a smaller structure with a sign that reads \"THE SHOPPING CENTER.\"\n\nAcross the street, there is another building with a similar architectural style, characterized by its brick facade and multiple floors. Trees are planted along the sidewalks, providing some greenery amidst the urban environment. Pedestrian crossings are visible at the corners of the intersection, with crosswalk markings painted on the road.\n\nSeveral cars are parked along the sides of the street, including a white sedan on the right side of the frame. The traffic lights are initially red, but they soon turn green, allowing vehicles to proceed through the intersection. A few cars are seen moving forward, navigating the intersection smoothly. In the distance, more vehicles can be observed approaching the intersection, though they are not yet in motion.\n\nThe overall atmosphere of the video suggests a calm and orderly urban setting, with no apparent rush or congestion. The presence of pedestrians and parked cars adds to the liveliness of the scene, although no people are clearly visible in the immediate vicinity of the camera. The combination of architectural elements, traffic infrastructure, and natural features creates a balanced and aesthetically pleasing urban landscape.",
+      "caption_sha256": "0dba9c0c0ca330f7249869b13b93762c93642f92bfbb969dbf6cf26b82cef736",
+      "control": "controls/step500__13__14_elephant-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111914,
+          "task_id": "step500__13__14_elephant__original_nuplan_all_views__seed2026111914",
+          "artifacts": {
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_F0.mp4": "6690f562eebc4083cf926fd54cd6b072ff45328f01fbeb0ef51beebeda6e107d",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_R0.mp4": "6caa92a869d27236913b39a77ae9da78b01616f86ee9fec57d74a0925cc9b59b",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_R2.mp4": "4f634f149ea51f168ca262f86ec8800f7255c6a235488798fe16a649422ceb6d",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_B0.mp4": "6796ef69a5e8ff21d9fb3c65d005cc4929c340cee769fde9547a9af29e4ef876",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_L2.mp4": "65ff1b8bbdf762179a8c73c62a7d0209eccffc24bad046df3e3ccc07fc5dbc69",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/first29/CAM_L0.mp4": "31edca9ea9a2e98a282f3eb31ef0eaf4209f608268646dee0287b5e058879642",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_F0.mp4": "33e0dfce8e4ab63277a2d79f5ff6085ad5b543f056b4619e1a236c5a9cf1420a",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_R0.mp4": "d7e25c49687e703f46d167808586e8bd5c8c99b5f9ee1c5c386d7ac16c9df01b",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_R2.mp4": "46be5a652b238c0c6a4b3d00a0ed8f9e0e95d5f0d1f69c94a984bcef78275867",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_B0.mp4": "1017720c8a478159584ef844642115bc428f40fbd100b7d81db17ad473489bed",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_L2.mp4": "daa864dbd69a76f5d0045118e24ed314223dc4711e014ab16e518f9c2a6455b4",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_L0.mp4": "5cca1a99fe33eafc3d9e8122fcc8c0e103282e7fcf9b4fb899b4398d026e361c",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/sixview_grid.mp4": "75923ccc46dab7774c521952315b1b00b5fed320b1f520ca1f855818e5c88a12"
+          }
+        },
+        {
+          "seed": 2026111915,
+          "task_id": "step500__13__14_elephant__original_nuplan_all_views__seed2026111915",
+          "artifacts": {
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_F0.mp4": "6690f562eebc4083cf926fd54cd6b072ff45328f01fbeb0ef51beebeda6e107d",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_R0.mp4": "5e680010de12c69d88233ef9a5f1993ee766dbe55ed2603c96786b3b309111b7",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_R2.mp4": "2ae3ead22282512dcc85bc0162f0efd2dfa524cc0da6abdeca609fe46449dc03",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_B0.mp4": "76794a1043c1bb53d7cf86d21ea4d2d3b799dce3749c55207474831b1e8611e4",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_L2.mp4": "8d5426378587d900fecf455dbdc4b23de5496752d7587bb969184a216d064854",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/first29/CAM_L0.mp4": "e5251b4bf57df95650f45967dc2a1084c655319c7f543a74d1914cae6c5863bf",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_F0.mp4": "33e0dfce8e4ab63277a2d79f5ff6085ad5b543f056b4619e1a236c5a9cf1420a",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_R0.mp4": "3807982cacf03ff4d459e702ad3a873bcec2f87dbd1fb726f3a7d27c337222bc",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_R2.mp4": "5d19bd1f7d2627589dd57c634f0bc96e93954ea37835cee621e74a619ae22661",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_B0.mp4": "277f642506fe15026c849a49a045683ba193af0c6698e05a47b0cc6f8be06dd2",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_L2.mp4": "a99027ee49099682b988debdee51be8fa17fe600fd9365a81b49b239f7cfcb60",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_L0.mp4": "6afd47bc807a295db29a39879ec0424e34e99565f4759be14de757cdb394c38a",
+            "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/sixview_grid.mp4": "3c4de78fbe422070aa7ca496f13a9b50e809728060340ff9aebeed8b2f07bc7f"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__14__15_zebra",
+      "label": "斑马：近景完整侧面",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene on a city street, viewed from the perspective of a vehicle following another car. The road is divided by double yellow lines, indicating a no-passing zone. Ahead, there is a gray sedan with its brake lights illuminated, suggesting it is either slowing down or stopped. The license plate is visible, but the exact details are not discernible.\n\nFurther down the road, the traffic begins to move, and the gray sedan accelerates slightly. Soon after, a silver sedan enters the frame from the left side, traveling parallel to the gray sedan. The silver sedan continues straight ahead, maintaining a steady pace. Meanwhile, a few other vehicles can be seen further down the road, including a white car and what appears to be a bus or large vehicle heading in the same direction.\n\nOn either side of the road, there are buildings with large windows, possibly offices or commercial establishments. Trees line the sidewalks, adding a touch of greenery to the urban setting. Street signs and traffic signals are visible, providing guidance for drivers. The sky is overcast, casting a soft light over the entire scene, which enhances the muted colors of the vehicles and surroundings. The overall atmosphere suggests a calm, routine day in an urban environment.",
+      "caption_sha256": "cb13a266fb93b9c561e66b47306f22ca668a2c3ee4357fc77da23564a5626aad",
+      "control": "controls/step500__14__15_zebra-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111915,
+          "task_id": "step500__14__15_zebra__original_nuplan_all_views__seed2026111915",
+          "artifacts": {
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_F0.mp4": "c8dd91577ef997876787f25c6de84969ed865f89971b7430a68698713ed5ba26",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_R0.mp4": "fb71a09209bae0acb6f2969557c1132316e33f68bf20b967626282ec06de786a",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_R2.mp4": "ca420cead75aca58cf61b81ed58a02f71107da744dcefebdb5a196b853bf0895",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_B0.mp4": "aedcc7a48579c56a536dfadc7ca3652ca7d8984276f04cddbfb2a99927c55ac8",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_L2.mp4": "914e95c98f4a49e7fef8ac50f376fb4aff0fe3f7c5c301900e10c3d6fab2fa68",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/first29/CAM_L0.mp4": "ac234a0bf89f2431af3104e7f60f0b71d44e20528a5d67aa9ffb97f2dd87d3f6",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_F0.mp4": "4ed64420a38bfae63f304a0bfbf9d97d3536a48fb3e0a036dcb3452d3b0162c4",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_R0.mp4": "3de4d6ce626e1a15fc723a5e4b7f98018360808a7bd84a30bc354cf9779bdfde",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_R2.mp4": "2d6e9730014a53f09636332263eff76db1cd9600a7c6b112394975f835c6fcca",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_B0.mp4": "0df668eb2b7a47afbbea1e2aae5f3b63e1c3a118bc8c5e031ea686efdaddc0c0",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_L2.mp4": "2ff62dbd24b196d6db3ab8de275b8c747b8893e8d63fe72ce65e5055befb63a2",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_L0.mp4": "e77abc28427c924c74e1c87e4492299121a2c3fabb425b629edcada1f90e777c",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/sixview_grid.mp4": "91f87feef31ec44716c3fda34214d1f513b09ee7fae80dd9cd4c61fa8e029922"
+          }
+        },
+        {
+          "seed": 2026111916,
+          "task_id": "step500__14__15_zebra__original_nuplan_all_views__seed2026111916",
+          "artifacts": {
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_F0.mp4": "c8dd91577ef997876787f25c6de84969ed865f89971b7430a68698713ed5ba26",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_R0.mp4": "99bde649a705ca2b074075e0663326de1abd2758304a9af00fef50a2aa985c80",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_R2.mp4": "ab797bf466912067c7e3b920c6ae5c50abe7357ec1f563d4ffcc33a4f72cf622",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_B0.mp4": "e7159b83bb986cc819b53a8a32ac294c97acfe10e80f81d56a4ffb5405beb57d",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_L2.mp4": "eaeff96dc47b3ddb117b7f1fea2d445e7aaf6fdee953f1e3936ebb62e1bbb417",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/first29/CAM_L0.mp4": "2a982673677327d88b7ee1131b1f883305ea37959628d68fe39e6c2f21b8ac99",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_F0.mp4": "4ed64420a38bfae63f304a0bfbf9d97d3536a48fb3e0a036dcb3452d3b0162c4",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_R0.mp4": "609b095e494aa45ea43faf66db233a2866c6c80a941cd2e8e2de6460988d02f6",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_R2.mp4": "7e3c9d83ea8899f243427aa6816ca7b01da7b620d352dea9772c098042f8cc60",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_B0.mp4": "43acab0f575b591230ef3a266b1987c3488fbb60e8a6f2f1c5f409693ff28037",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_L2.mp4": "2c2886877e257026652b918d5aed4101bc6b7a4e9166d0f9f7221e6d55179bce",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_L0.mp4": "03fe594f92e462d325b9922df152065964815f61133c1d3543d98b6c24529c89",
+            "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/sixview_grid.mp4": "accf5d8c7d50b8a3723b1f59be103873610af947cdc1dd17b95459faa4421d35"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__20__21_street_sweeper",
+      "label": "道路清扫车：侧面刷盘与车体",
+      "status": "COMPLETE",
+      "caption": "The video captures a city street scene at an intersection, viewed from the perspective of a stationary vehicle. The sky is overcast, suggesting cloudy weather conditions. In the foreground, there is a dark-colored Honda Civic parked on the left side of the road, positioned behind another car. To the right, a black SUV is parked along the curb. Both vehicles appear to be stationary, waiting for the traffic light to change.\n\nBeyond these two vehicles, the intersection is bustling with activity. Several cars are visible moving through the intersection, including a white sedan and a silver SUV. Traffic lights are present, with the one controlling the flow of vehicles showing green for the cars approaching from the left. Pedestrian crossings are also visible, indicating that the area is frequented by pedestrians.\n\nIn the background, there are buildings that suggest a commercial district. One building prominently displays signage for a grocery store named \"FOOD MARKET.\" Adjacent to this, there are other structures that appear to be offices or retail establishments. Trees and lampposts line the streets, adding to the urban landscape.\n\nAs the video progresses, the Honda Civic begins to move forward, following the white sedan. The black SUV remains stationary throughout the sequence. The movement of the Honda Civic indicates that the traffic light has changed, allowing it to proceed through the intersection. The overall atmosphere of the video portrays a typical day in a busy city, with vehicles navigating the intersection amidst the backdrop of commercial buildings and urban infrastructure.",
+      "caption_sha256": "281bfb414d80036510b063cba6187fc5ccaf77d9f924e3e41a4a92baaf909d8d",
+      "control": "controls/step500__20__21_street_sweeper-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111921,
+          "task_id": "step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921",
+          "artifacts": {
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_F0.mp4": "8be78f68f6fb5b41d2e40d4754e98a7ada7a86492e5c758f13763ce33424f7b9",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_R0.mp4": "a5358bf9eef30cc0628e47b6791011268235d2d3da7b97951eeaa77d23977fdf",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_R2.mp4": "6da4772e36ac81117b0ba2b80d94cf686ab88b166fe2cec46eb891234726ca19",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_B0.mp4": "6f5ed57171acbe6854038c629e545110b60d32ffcbe5174de27a26fd8afde0a0",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_L2.mp4": "aea0efeed820c94e930878813ed56c88393f0e7773eb63a743e8ebad472843a8",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/first29/CAM_L0.mp4": "4aee0bc363a1f569fc193c0765916f9a6c27694e9f8ee0e9dbb2bd5a34230ec6",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_F0.mp4": "04633d52ad137cfd494282bd569498943a805b8565b05222161812370078da47",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_R0.mp4": "bdeee8ad96da80ef0bdb8569b5d124888a1b5527e5a0d8eba12cd6c4d6f4978c",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_R2.mp4": "a58caa498cb5b57afc4e4167562e985cd2d478f7476aba32cc802628a14612b6",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_B0.mp4": "9b92f18848fe4d7d960c1d5577859c20059310060f939e7d5e825fe24c9c36d0",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_L2.mp4": "5f10eb246fa254bb34247777153cdc75b4a828206f754122615d8408d5292a05",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_L0.mp4": "0f1a124c395e87cb757014625081c0e3cc66cc782abe9533fa12ef1534433b4f",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/sixview_grid.mp4": "7d7a6408713941eafd166dec8c098407c3c0947639ed8d29426bc85c5e1f3fd5"
+          }
+        },
+        {
+          "seed": 2026111922,
+          "task_id": "step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922",
+          "artifacts": {
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_F0.mp4": "8be78f68f6fb5b41d2e40d4754e98a7ada7a86492e5c758f13763ce33424f7b9",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_R0.mp4": "c8bcd3f7f684dc9f3d170e1f8964722dedbd59a2ead91c1d2ac303c2340de515",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_R2.mp4": "a8d02755667cc062bbab80646aa807305e716cf002a3df8d88fb175bbee807b2",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_B0.mp4": "bc49705ffffa845a56143b86da6117a579353ab28f2140271ce3c9b7ae8d8617",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_L2.mp4": "5d76fa362ff6e01e6e01802786f6d18aba0eec9b9fc45a00ad8dd1327c37d59d",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/first29/CAM_L0.mp4": "24bd4d65bd86802373a16c5b7e88e74a2b2118a601057109e6098ff789dd1e92",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_F0.mp4": "04633d52ad137cfd494282bd569498943a805b8565b05222161812370078da47",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_R0.mp4": "19d35a6534a392d9470377aa56910ff3e956ecf1c0d6e78d776387b0beba3933",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_R2.mp4": "350ed0fbdc431bfe4950657903fa2decd01dcea96355138a9597e5d5d557664e",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_B0.mp4": "e0be093c3516c1d6eca8b289d5fa3790fab873889685c46abc6066e5ad73db69",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_L2.mp4": "5781a7ef668fd330aec74cd3f1ca5b9dfecee713cff92857e17fa7f4aa1f9746",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_L0.mp4": "da7e27d832796c3c8b379bc3e5dc491a7ba8cfb06ecb8d9522f358b88cb2db3e",
+            "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/sixview_grid.mp4": "67c8db3d93ae916c27956dd5b106ef5aeb5230bb9618d56bd70850e6fb426ebe"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step500__31__reference_construction_region_1",
+      "label": "施工区域参考",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene at an intersection in what appears to be an urban setting. The sky is overcast, suggesting cloudy weather conditions. The road is marked with clear white lines delineating lanes and crosswalks. Traffic signals are visible, with one showing a red light, indicating that vehicles must stop.\n\nSeveral vehicles are present on the road. On the left side of the frame, there is a large truck and a few smaller cars, all seemingly halted due to the red signal. The truck is positioned closest to the camera, while the cars are further back along the road. On the right side of the frame, a pedestrian is crossing the street, moving from left to right across the intersection. This individual is walking briskly, suggesting they may be commuting or heading to a destination nearby.\n\nIn the background, there are buildings that appear to be commercial establishments. One building has a facade with advertisements or posters displayed prominently. Trees are also visible, adding greenery to the urban environment. The overall atmosphere seems calm, with no signs of congestion or rush, although the presence of pedestrians and vehicles indicates active urban life.",
+      "caption_sha256": "cddfec57e4dc4273365b326f0bd5480922d2a75651935b302837cb90cfbb71d2",
+      "control": "controls/step500__31__reference_construction_region_1-controls.mp4",
+      "results": [
+        {
+          "seed": 73,
+          "task_id": "step500__31__reference_construction_region_1__original_nuplan_all_views__seed73",
+          "artifacts": {
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_F0.mp4": "41e5584063599f73ca6376093c4802765a381c2f2e762cf7b43acc7d81ce1f8c",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_R0.mp4": "fbda45d016fa9eca93526bebd680b6f0dee063fb892b22a7db9f7a8c54778a7d",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_R2.mp4": "66781c5959131dc7f04c06c6c9a4cccd239d842e5e4d99d5ca1612ad08b70966",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_B0.mp4": "514dcf999cb2e29a9faca6393c6eeb42ec5ff2047ca382eb665fdb192a554ccf",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_L2.mp4": "2fbabea86160e11aad0b4a3113cc2d33d858bbb53b6d85dedb1c8d57abf01334",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/first29/CAM_L0.mp4": "9e48001afdc79fe6b182f6515cc85ee66d578988d9237fd4e78d6fd182152555",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_F0.mp4": "cd09d354a3d286d9e47e216250927cc8ee16f12082ec543deb9da4f883c5ffad",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_R0.mp4": "c9ab5621735be9ed213fbb8dfad9c5e081f03945b89a6d356042be0ae60c9909",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_R2.mp4": "4b6a2c84cbf24c528ac8bdd41eda502c5b1a7f4fc5b2ea81ed5233f2e01ada04",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_B0.mp4": "5c297d31a6c045f6f5e7f8349810e4d72629dbcf672557273b106eaa0cc69dd2",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_L2.mp4": "0213d7292b1c34d127cc8c03a17718c91e1354a30397eee0093496424a28c7d7",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_L0.mp4": "28f8dafdcc4c5e7a90f14578e66d2427f72d04b58105151b5d14aadc84b1d8f0",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/sixview_grid.mp4": "4f1bf96997ae348215666fdf056065a01b001d5a8b7b71f1544d0a51c2bd4c0d"
+          }
+        },
+        {
+          "seed": 74,
+          "task_id": "step500__31__reference_construction_region_1__original_nuplan_all_views__seed74",
+          "artifacts": {
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_F0.mp4": "41e5584063599f73ca6376093c4802765a381c2f2e762cf7b43acc7d81ce1f8c",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_R0.mp4": "a6d5284dfe193a639952d521538038cc4b404ad9ea0fabeae5cc78ecf9da0c48",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_R2.mp4": "455076e9aa2b48377d9dc887c5262c87e84379b9e50fe42cc6d510a1a8a234eb",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_B0.mp4": "9a8bd92bdf7675317c32830ef17ce8261f9b54b9c8fbd53b63a5449c1099f1b5",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_L2.mp4": "43740e81ee6dd1cf00bb3ee58e576bb2c07ceae10909236711aaea5c38510468",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/first29/CAM_L0.mp4": "c4b3ab5013681f2e07f27c7a3fe87997ef75d874ab59392f601ee80f0457ce92",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_F0.mp4": "cd09d354a3d286d9e47e216250927cc8ee16f12082ec543deb9da4f883c5ffad",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_R0.mp4": "66c22dceb7bf11a60bb630efe3c5c7711d6e310c54c469c6bfe1c344ee179e3c",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_R2.mp4": "a413f405f317a8d3283a77b971b9c5f5f92a32f2918b95e316d35c755fac7f67",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_B0.mp4": "9b1ee256848e79d28628ed04013f7886db1ec6f3eb7f8447dc21da64b3e56cd9",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_L2.mp4": "16d5b6ab85988f68615307f08ba4d4f9831acb4ea2b4758b0dd75d361ec9b742",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_L0.mp4": "ef675b5b7fe2d8e3e038eb71591b768b739c07e46b16e1b5056e57bf815ac1b7",
+            "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/sixview_grid.mp4": "9d99cc75239fd051b116a41acc628e06858e34ad5f0d0a7ec2a8d197aef87252"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "step1500__11__12_ordinary_person",
+      "label": "黄雨衣行人：完整侧身过街",
+      "status": "COMPLETE",
+      "caption": "The video captures a scene of an urban intersection on a cloudy day. The sky is overcast, suggesting that it might rain soon. The intersection is lined with traffic lights and street signs, indicating a regulated traffic flow. On the left side of the frame, there is a large building with a modern architectural style, featuring large windows and a flat roof. Adjacent to this building is a smaller structure with a sign that reads \"THE SHOPPING CENTER.\"\n\nAcross the street, there is another building with a similar architectural style, characterized by its brick facade and multiple floors. Trees are planted along the sidewalks, providing some greenery amidst the urban environment. Pedestrian crossings are visible at the corners of the intersection, with crosswalk markings painted on the road.\n\nSeveral cars are parked along the sides of the street, including a white sedan on the right side of the frame. The traffic lights are initially red, but they soon turn green, allowing vehicles to proceed through the intersection. A few cars are seen moving forward, navigating the intersection smoothly. In the distance, more vehicles can be observed approaching the intersection, though they are not yet in motion.\n\nThe overall atmosphere of the video suggests a calm and orderly urban setting, with no apparent rush or congestion. The presence of pedestrians and parked cars adds to the liveliness of the scene, although no people are clearly visible in the immediate vicinity of the camera. The combination of architectural elements, traffic infrastructure, and natural features creates a balanced and aesthetically pleasing urban landscape.",
+      "caption_sha256": "0dba9c0c0ca330f7249869b13b93762c93642f92bfbb969dbf6cf26b82cef736",
+      "control": "controls/step1500__11__12_ordinary_person-controls.mp4",
+      "results": [
+        {
+          "seed": 2026111912,
+          "task_id": "step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912",
+          "artifacts": {
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_F0.mp4": "2bf6e41a3f235eb5bfaefa3e016b5b193bf02c1d91da249ed00b4b31dd788669",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_R0.mp4": "ec63a8eb328ce02d7dfdd6dafbadda60ea22b69d98f56f1573d317a18f219e7c",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_R2.mp4": "86882856cb1889525748409342b688e61a3cf6e561a139c894b8f5ab90d6f096",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_B0.mp4": "92206955fa3b6c2a86dc329a97cec0dec497ef3a0499622240880eab32c86a2d",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_L2.mp4": "4bbc1fc31d62c5447f0cd6a9578b07bd1bd03832eef2c04836784ad19b70756f",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/first29/CAM_L0.mp4": "0c96be4f9c40da568e4b615886478d85a66d515b7e2e3905e2a81a1ae203b9bd",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_F0.mp4": "627c4fdb2b1ecd692c683b279580ac2a8d3b3a89bd73fa5f92b4cb0f9ff39336",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_R0.mp4": "f5adabc6635bf8fae8a181ba351f98221c5d8fa9be538b1e4aba5c721501d014",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_R2.mp4": "fcc727a235d1975f8201c1eb8fc44325f23ace108a326506121d7fb31a5e8977",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_B0.mp4": "af66eac268a366c3475353170f4a49271443d349c8dff71a913f5ca5518a4735",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_L2.mp4": "6d4dc03dfd10819a91e8b4a9866266fd4575ed85299244c344a10ae06f4d64d2",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_L0.mp4": "6a71f9435f20389a4ea5450d7a54bfe779999bea37cc32355180841cc4cbb947",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/sixview_grid.mp4": "c1bf1bc2eeb15ced13e32ebe55d0191643869e8a7e220b1ca18413fce5a259d1"
+          }
+        },
+        {
+          "seed": 2026111913,
+          "task_id": "step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913",
+          "artifacts": {
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_F0.mp4": "2bf6e41a3f235eb5bfaefa3e016b5b193bf02c1d91da249ed00b4b31dd788669",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_R0.mp4": "db67dd04f334f9541e712654d30fddd460eb03790602da9daf7a8e66523b77ac",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_R2.mp4": "aa075ff37788a86bb120a0c578e2abd25c6a145ae6879aee3b14ae28c422a0e4",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_B0.mp4": "45c5c98db68187df9eecac0790b6b5ed59f96366f09088b5eee7b32863e9e182",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_L2.mp4": "223bee4fd1806f223b87344a4b79ca5529ac6619555929fa7037f3f33c91cd7c",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/first29/CAM_L0.mp4": "f9bb5577b43c689df4400f1b0c73cb2cfb7304084029fa8e43d2679c1949656d",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_F0.mp4": "627c4fdb2b1ecd692c683b279580ac2a8d3b3a89bd73fa5f92b4cb0f9ff39336",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_R0.mp4": "c088a05dc4e791b1027023cf263cd53b76c522f2c53aaa033a7424b704ade3d8",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_R2.mp4": "d71f2e1f7ba6ffc7274d7cc424728ea7728932e8596f87e08ae79e1f71335db8",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_B0.mp4": "5979717868c08d650a248015f468caa03344beaa61e7d311d61d46df6b7054c2",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_L2.mp4": "d63ec08d02a95d9b154d851fd779f1a340d1aff1d79a49665eaf5a94849203b7",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_L0.mp4": "c90409b0f28451afbde01308c941565d6073c0a371c63fb7197cf214d6399d89",
+            "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/sixview_grid.mp4": "dce649225c32f4efb0f9e9bae53aabba5f94f7f899a905b0ee62c3c8b9ca2732"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__00__01_grader",
+      "label": "白色六轮平地机：缓行接近路边作业",
+      "status": "COMPLETE",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, characterized by its iconic casinos and vibrant nightlife. The road is wide and multi-laned, with numerous vehicles moving in both directions. Cars are seen traveling at moderate speeds, indicating a typical day of activity. \n\nOn the right side of the road, there is a large billboard displaying advertisements for casinos and hotels, which are common sights in Las Vegas. The billboard is mounted on a structure that resembles the Eiffel Tower replica, adding to the city's famous landmarks. Pedestrians can be observed walking along the sidewalk, some heading towards the casinos while others appear to be enjoying the nightlife.\n\nIn the background, tall buildings rise above the street, showcasing the city's architectural diversity. Palm trees line the avenue, enhancing the desert oasis feel of the location. The sky is clear and sunny, suggesting favorable weather conditions for outdoor activities. Overall, the scene portrays a lively and energetic atmosphere typical of Las Vegas, where tourism and entertainment thrive.",
+      "caption_sha256": "bc7da5ec6a7ea218f38eea2075a8771a071692d7b727b02314b5010621dc782a",
+      "control": "controls/dynamic500__00__01_grader-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113000,
+          "task_id": "dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000",
+          "artifacts": {
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_F0.mp4": "0ddec3f05c67c4147626cfd9d49e45dcbbc72e0e7c61dc2bb449c474490f2ccd",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_R0.mp4": "be501f0c199044ab506085f835292371cfe61d6c2b91e863347356288226b846",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_R2.mp4": "fcf50b74ac76a734d4be7e078bb1b33b81c3d81edc350242d1b0adc9f4c7eab6",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_B0.mp4": "81d17d8bad2423128cd36ea02686211817faa9f063c59f9619d9b0bb93d7d8f3",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_L2.mp4": "3b83d7cfcd5a834f0c051b6a4b8498c298604b616ca43b188243e2b895bb0bbe",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/first29/CAM_L0.mp4": "11eaa6c5164c401738eaf08888d42d84ce53abaea19a099e475c102e59d06468",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_F0.mp4": "43ac95c4ca34a0e20c47ce4e5814163ef16f00795dc6d18937b25f7f24283919",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_R0.mp4": "c492218dd73f9196d241f393d233f4b34d622184f549b49cd054ebbba939bb32",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_R2.mp4": "4b2c23b3894849b97a9533250f4456917f8c76deafdfdcbf9ef0720858259ebd",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_B0.mp4": "df56cd528c1ab91e6db92eac5a45263e79fa44e4af6e6e0cfff010cb695d3d24",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_L2.mp4": "4ca8f71308bc067cb04f5d98e8f98ee209c4f8a3ea9546dbd8bdb1aec3911aab",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_L0.mp4": "1112a8c369f38e3375177cc0fd2e5589e973d5453213df1687d0e48b969d6857",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/sixview_grid.mp4": "f835b6e36a8fc25b8901546db7bbc33ec7f9ba25d1507170fc0f0d9ebed150cb"
+          }
+        },
+        {
+          "seed": 2026113001,
+          "task_id": "dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001",
+          "artifacts": {
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_F0.mp4": "0ddec3f05c67c4147626cfd9d49e45dcbbc72e0e7c61dc2bb449c474490f2ccd",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_R0.mp4": "8fdf775073917ed4a3effe01b764c5c5e71808d7d5783916a76edc04f0a396dc",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_R2.mp4": "7f11635fa6439169dbbcda427db2fa9685fe4f4bd269ce03bcb07958f83f0f91",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_B0.mp4": "ff5022ffd3efc4b60fa456e85af05bf7f8c7bf0fc266ccf0fdc7f64c2dd82c83",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_L2.mp4": "58974fdfbbdac400942d998f533cb923467b3fd90384be1b7db4e325ab8edb48",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/first29/CAM_L0.mp4": "f301beef726ea088721d17d69ecfff00fe17ebf47b130cf3b99fe26dc2812077",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_F0.mp4": "43ac95c4ca34a0e20c47ce4e5814163ef16f00795dc6d18937b25f7f24283919",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_R0.mp4": "f801f0c5a22cb5d556a52d9df509538a64de48bc7a220a6c0bcec421319141da",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_R2.mp4": "fa98fa766efa44555c37ae8e754570bf6d012b232bcd62a8b4342224f6dee925",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_B0.mp4": "a927bb7f836e5c908e36fccd437a89572b9c66a7bf0440a1f68592fc007fca81",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_L2.mp4": "88a08008965a1a72ab8b0837bd3f9f2c89520e21019b5374928b098fbe549160",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_L0.mp4": "915f077bcb190a670f0153a621564998ddba18c6a13933a4945f8e808fb9c9c3",
+            "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/sixview_grid.mp4": "69ecd58fed8da0deb7ec6674adf78b73e23e8556573401ba2d67cb6cac0ed816"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__01__02_telehandler",
+      "label": "红色伸缩臂叉装车：举臂停靠路边",
+      "status": "COMPLETE",
+      "caption": "The video captures a quiet urban street scene under a partly cloudy sky. The road is flanked by buildings on both sides, with a mix of residential and commercial structures. On the left side, there are several parked cars, including a black sedan and a silver SUV, while on the right, a beige apartment building stands prominently with multiple windows. \n\nIn the foreground, a stop sign is visible on the right side of the road, indicating an intersection ahead. The street itself is relatively empty, with only a few vehicles parked along the sides. Power lines run parallel to the road, adding to the urban infrastructure.\n\nAs the camera moves forward, it approaches the intersection where the road splits into two directions. Cars can be seen approaching from both sides, suggesting that this is a busy area despite the current lack of traffic congestion. Pedestrian crossings are marked on the road, and there are no visible pedestrians at the moment.\n\nThe overall atmosphere of the video is calm and orderly, with no signs of rush or congestion. The colors are muted, giving the scene a subdued tone, but the clear sky adds a sense of openness and tranquility. The video effectively portrays a typical day in an urban neighborhood, highlighting the everyday life and infrastructure of the area.",
+      "caption_sha256": "0d59d021935945fdc06a17590197a3979c945d364d1d54f71eb35d571ef7de86",
+      "control": "controls/dynamic500__01__02_telehandler-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113001,
+          "task_id": "dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001",
+          "artifacts": {
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_F0.mp4": "cb9fece56defcfec1224126015bc52e4a52b107b2cc6b0689116b50a5b49c29d",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_R0.mp4": "73a99165c876b557f3c8a35a9f57ee3686905145d64803cd59eac8c0f60185cc",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_R2.mp4": "b52ca5f7469128fc9021fc0945f3540f6da6878895188c1351d24c686976b42b",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_B0.mp4": "89ce1d19bf4c22ca9562df106be111a7b98d8971af1b0eaa7bd7e86860d95a0b",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_L2.mp4": "5333772159179854dcb8edb680b8dda23a2048753da75aca93abfb22bada68f4",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/first29/CAM_L0.mp4": "df46ddd741b0ae74158fca19c6cf9687e2c696ce336e80269263e5db4cd462c6",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_F0.mp4": "f7d0bc89c79ba3ccc6eb3282ae73bf7b3e62fdc7bbc78d46f0bb52f5bd2b59c8",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_R0.mp4": "6df5b00b6dfc5d1d1929ded1eaddf593745cf737bcfb0c2fe18fb6ac27945c57",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_R2.mp4": "63a8984fcb9882fac36de8ae4120f561e68120e85dbc868ccc32ea30649c76b9",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_B0.mp4": "c3c6e760a4eb20eadaeaac653d7488e3b4c6c7ee023178f7af9e981947339f3d",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_L2.mp4": "5bb595ac680bec3bd350ed369c555d99955efae029f3d5abd01167610e753df0",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_L0.mp4": "d98c5133c8fae4417e29b0280b51f01465947429deab7740a5d1a10a3ed0f4b9",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/sixview_grid.mp4": "114e9ebb5d66ef5a5091fed86f7762cd32fde4ac9185dd9a7f41c17b7a6b6faf"
+          }
+        },
+        {
+          "seed": 2026113002,
+          "task_id": "dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002",
+          "artifacts": {
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_F0.mp4": "cb9fece56defcfec1224126015bc52e4a52b107b2cc6b0689116b50a5b49c29d",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_R0.mp4": "1d4fd98fff5e2ccd1259b3e767cb211389075476b35a1ed57be4f1f07edffe89",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_R2.mp4": "828ece8dc3c7e68d9edd1138059efb6f306c353747d95df655bbec37b181a643",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_B0.mp4": "e71dbcb23107ed881ce981154a7a3fcd74f7c67ecae85b1c884471f192023a15",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_L2.mp4": "e866cf7f911eb3ca0139225d66c2abf115ca732dfcab6ff1acca3d6dc63ce56a",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/first29/CAM_L0.mp4": "ed4045a88f7982bbbd3ccef3c18568cd4fe9afdaa1de5152fb9998229b294c95",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_F0.mp4": "f7d0bc89c79ba3ccc6eb3282ae73bf7b3e62fdc7bbc78d46f0bb52f5bd2b59c8",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_R0.mp4": "a1a79069b81bfbbf47b4b4b74ec4ba8d1a003738ac7a04b50b3b88b412a69779",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_R2.mp4": "e4137f7c6b4922af8caf01e5492250e97480283c0b5194ec85d2c5199fc73677",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_B0.mp4": "5d2d515c80ea6d73b6108191f12cee9e5b54c5db697450d334d501b708ccab08",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_L2.mp4": "a441e412806ed430b521ebabb0dbdb4979ef11ff196a0cb866314a9645b8c5e5",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_L0.mp4": "8240cb8027b91fbce6945c379262c5ec74e63fc023a2e84af94fa8c33da31602",
+            "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/sixview_grid.mp4": "9e25b9031eba3ad6f4610195bea99c55c2489a5672fc6bb114b0c1eb8019d601"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__02__03_dumper",
+      "label": "黄色铰接式自卸车：大道同向行驶",
+      "status": "COMPLETE",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "control": "controls/dynamic500__02__03_dumper-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113002,
+          "task_id": "dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002",
+          "artifacts": {
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_F0.mp4": "38fb63b99c0890dcc1a4ed4afa615a6c5db048010b743eb1face51189314d484",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_R0.mp4": "4a265e3640dbeb1f21fa375ae7e93c27e66f9a7d227458ba6fcbea119003e251",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_R2.mp4": "f444bd704803d308555f18bb9cda17596a5073eeb7becf1700e1d5c350695b28",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_B0.mp4": "873ac3051efabff63e4805e8882e77b5771896e7a8be052d6197e7b12533fa01",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_L2.mp4": "8b03fccbf8ab63928361930c3c32ce973a725cc77b34f845084c0a0151cf73f7",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/first29/CAM_L0.mp4": "722b42cba1de334621e6f6cffde29ae3d0ea167425e4db183cb7440ee5017903",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_F0.mp4": "fa363b16001feab3845426b71cfed9951143ae6350cc193e7846d7b30f68d1bd",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_R0.mp4": "14f4c9ca567df918c5b937aa69123316c39f81423170dc9542b27bfa508ef060",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_R2.mp4": "3a31cb62aa22eecd893e4124db05e48b5c16345eaf4b5c896c6920742006b204",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_B0.mp4": "e9405c66d94bba17461afe4782b188d616a4a39e4adde7537477624e7b6a4b03",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_L2.mp4": "ef775fcb629e604ab9ef860e716bc1a09b29859db501d59784cdc1f5b82c8e3c",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_L0.mp4": "fadb8405567d25141d1b33e51de99481d9dbd548685fd017ec7db374b7aeed30",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/sixview_grid.mp4": "a866deb0387dc01843022d23a8a5969967b722e7df940657a0ea004544a71826"
+          }
+        },
+        {
+          "seed": 2026113003,
+          "task_id": "dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003",
+          "artifacts": {
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_F0.mp4": "38fb63b99c0890dcc1a4ed4afa615a6c5db048010b743eb1face51189314d484",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_R0.mp4": "41934fb1723bd20c809abb0a72956721ab846b8e79f3b361c02ff3302dc61558",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_R2.mp4": "d00df231aa87f81bf331ec4665ab58e9bdb850461a11bf2440bf74710ba46efc",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_B0.mp4": "c452aa5a577a78b703ffe11f902987413c6851e96693980c6b3b175f6a8498d3",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_L2.mp4": "61366e02865084787f0b3ef292e3cc32e9873b0024b99d0e7cb48d5cb7e43282",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/first29/CAM_L0.mp4": "48ca06b55ab15ac747412bb3778d144fb3ba8568d5184519e328195eb38d428c",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_F0.mp4": "fa363b16001feab3845426b71cfed9951143ae6350cc193e7846d7b30f68d1bd",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_R0.mp4": "0ebd2b4f280e6dba2292e1669a90a558319318c78dceccdb7fe2c77a7b4b9c94",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_R2.mp4": "3042e331b3ef8b73d4f7f7f016d32e44dc60cfa0d6d90cb40c6aaecd31666e59",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_B0.mp4": "5c609086f418b2d5a05100c5a320417ade61be35c7cc2de59d521ab82f9294a2",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_L2.mp4": "f92d5fd766af302a081e831d42c337fd2f9c15905beda7590c509ee31a2a2fd0",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_L0.mp4": "d646372edbe5a2805f90b706a77ee1a1b516a3ab97a3a87b29713cf8d22505b3",
+            "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/sixview_grid.mp4": "007f3f7102371da3cf55ef3dc0e9264ac2751efa6280d382da9e4960c4768344"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__03__04_paver",
+      "label": "黄色沥青摊铺机：路边作业区",
+      "status": "COMPLETE",
+      "caption": "The video captures a street scene at an intersection in what appears to be an urban area with commercial buildings lining both sides of the road. The architecture includes multi-story brick buildings with storefronts on the ground floor, suggesting retail establishments. Traffic signals are prominently visible, regulating the flow of vehicles through the intersection. \n\nInitially, the traffic light is red, prompting several vehicles to stop at the intersection. Among the stopped cars, there is a white pickup truck, a silver sedan, and a white van, all waiting patiently for the signal to change. The vehicles are positioned in a way that respects the right-of-way rules indicated by the traffic signs.\n\nAs the traffic light turns green, the vehicles begin to move forward. The white pickup truck drives ahead first, followed by the silver sedan and then the white van. The vehicles navigate the intersection smoothly, adhering to the traffic rules and signals. The surrounding environment remains calm, with no pedestrians or cyclists visible in the immediate vicinity, focusing attention solely on the vehicular movement.\n\nStreet signs and signals are clearly visible, providing guidance for drivers and pedestrians alike. The sky appears overcast, casting a soft light over the scene, which adds to the overall tranquility of the urban setting. The buildings on either side of the street show signs of commercial activity, with awnings and storefronts adding to the lively atmosphere despite the absence of crowds. The video effectively portrays a typical moment in an urban intersection, highlighting the orderly movement of vehicles and the structured environment.",
+      "caption_sha256": "00ae19fa31b23d08a207d991d003152fca56f171b3d4a59325bd9ef7ee9af0d1",
+      "control": "controls/dynamic500__03__04_paver-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113003,
+          "task_id": "dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003",
+          "artifacts": {
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_F0.mp4": "8d9e65a728db0a1c04f03607a2fe21d0ccd265b80e741d263b17e14191faef51",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_R0.mp4": "8cebc82979856047d3d670587855898a1435aabac6694393a6ef119b18943d1d",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_R2.mp4": "8747ac16e7941d429ac75e55c9f915d6e6f8d873ee7304310142cfe97c70a586",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_B0.mp4": "45690b1c6c124c66b306351903ee6670e0ec059c30a14ef9d604c262fe10dbbb",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_L2.mp4": "39f340d4d2ab18959dd96129d9fb9ed52c15d2cc6c4b780e39bffd729ef83572",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/first29/CAM_L0.mp4": "976334c491811d11f0ffe38357e1dd81746bfa0eab708811f765a76e79a87a84",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_F0.mp4": "59bafe9ddf02339b284be3fb3a33e4683ac4cc3702929184ff28eb05a6216a36",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_R0.mp4": "fda898a7831163c44957921257f9dc2377e6a2213f8eb0f66c23f6fab3b30ab3",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_R2.mp4": "fffc0e94fed84f6b5edde59f5e643b059112e923766dc5627bda54f1e37aaee6",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_B0.mp4": "6ac54224f02098487d9e6ca2819517690e88149a7b1cd45c3385f3df141fbc8f",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_L2.mp4": "cb2795a089d82361795cffdd493b91c3beaff66577eb7461024da56491ebea6d",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_L0.mp4": "22bf320880b0ef75bfb9c618e942b51d9fd6dfb7d345976fdb2848c7dc08b533",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/sixview_grid.mp4": "635bb039480006160e788090d4bc5c962358e87ab9cfdcc6c3183087f88580f5"
+          }
+        },
+        {
+          "seed": 2026113004,
+          "task_id": "dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004",
+          "artifacts": {
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_F0.mp4": "8d9e65a728db0a1c04f03607a2fe21d0ccd265b80e741d263b17e14191faef51",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_R0.mp4": "291aa628dfa5883a292a9797a7811c8afaa9635e41313cb606252aa743351caf",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_R2.mp4": "a0249cab9f0d489aad29ede7aa35498f6376beebd5fe30084f273816ee275e85",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_B0.mp4": "0375493728176ec97d4c0c6a0924099a6385886db9ed89d742dd949f8540d70f",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_L2.mp4": "f2eaf82cbfca526ba8fe8d48626b90ccf888d7dd59ae9813cf2a207da9566e07",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/first29/CAM_L0.mp4": "595c2d9fb9aa4ae0e4973ab3d26c653c081dcf45f4ce3ff160eaca8b45ccca69",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_F0.mp4": "59bafe9ddf02339b284be3fb3a33e4683ac4cc3702929184ff28eb05a6216a36",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_R0.mp4": "ae1a6330343bab02783fedff63d032ae3ced3860ec6c6af008ca502aae0850cd",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_R2.mp4": "e9c9597317d2024b40a9589d37a850c8b34ea6eba95a7c606cfcaf83d8caa4fb",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_B0.mp4": "a1e0a62af672103f6874a76af1bf16e04ece69c1159eff7d8d41eee66a4f6cc0",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_L2.mp4": "da86ee7490c253dbdff759aecc37bf35ef756ddbfcff6afeca67c6b8e14474d6",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_L0.mp4": "7b9eaa37428d9a2a7f035f3bfbe0da27f169fc19d95e64de1b2b81dfa0b7adc6",
+            "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/sixview_grid.mp4": "eaf5ecbe8d82adf661fa2cfae9409c47681085e9eba1bd5063805a46353a20dd"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__04__05_roller",
+      "label": "橙色双钢轮压路机：低速横向通过",
+      "status": "COMPLETE",
+      "caption": "The video captures a quiet urban street scene under a partly cloudy sky. The road is flanked by buildings on both sides, with a mix of residential and commercial structures. On the left side, there are several parked cars, including a black sedan and a silver SUV, while on the right, a beige apartment building stands prominently with multiple windows. \n\nIn the foreground, a stop sign is visible on the right side of the road, indicating an intersection ahead. The street itself is relatively empty, with only a few vehicles parked along the sides. Power lines run parallel to the road, adding to the urban infrastructure.\n\nAs the camera moves forward, it approaches the intersection where the road splits into two directions. Cars can be seen approaching from both sides, suggesting that this is a busy area despite the current lack of traffic congestion. Pedestrian crossings are marked on the road, and there are no visible pedestrians at the moment.\n\nThe overall atmosphere of the video is calm and orderly, with no signs of rush or congestion. The colors are muted, giving the scene a subdued tone, but the clear sky adds a sense of openness and tranquility. The video effectively portrays a typical day in an urban neighborhood, highlighting the everyday life and infrastructure of the area.",
+      "caption_sha256": "0d59d021935945fdc06a17590197a3979c945d364d1d54f71eb35d571ef7de86",
+      "control": "controls/dynamic500__04__05_roller-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113004,
+          "task_id": "dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004",
+          "artifacts": {
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_F0.mp4": "c148a6836900a0df32db0f5e7d232843fa1de24ecc6a936484f58ffae2d8dc09",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_R0.mp4": "a9691cfd5d3b7048c4b495807858abc95fab4d022ae58895a03c6a8123dbb492",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_R2.mp4": "cbf35f2f12ee9cab9136e8746bd1922b2c04716b92db35e068f6d7d2b981950e",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_B0.mp4": "51d265d149adcebdd449ec121d4c40207564cf4fd1d97fe7bf21d7db02f3fcf0",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_L2.mp4": "3a8965ffd33c45820526c01ffd48404480f8bb6e736c108b906afda4f0524958",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/first29/CAM_L0.mp4": "276d48bef5bf174d088e26c82a1bf12f32f5c76c43e3594093d4cc85ea12df26",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_F0.mp4": "498ad7d3d7214ea35ca974d45735b3381694b1c011a5078f975302b447093eb5",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_R0.mp4": "c2d6e4646a184ca60b7efc3d34c9259cd899f474570bc1b0a3cf53b652747d20",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_R2.mp4": "6a811fd6f5e725ef0cb39ca845b9de2cf9b46a999f342abaf06aa1405cb71645",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_B0.mp4": "1b84bf1e57ecf31906009749b26cc7ee6ddd541e2a6cbcea0d6475041b2edf05",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_L2.mp4": "d66f88f53a8db3a052235a49dc944421c35c913a82666bcac202f062cff1791c",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_L0.mp4": "2914699962b4517efe21c67d57876f183df2f442f589647e19ea5083e2cc2137",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/sixview_grid.mp4": "a711dcdbd71e1eb0c76c072f50b2d3b916487985d15949053571925941db83b0"
+          }
+        },
+        {
+          "seed": 2026113005,
+          "task_id": "dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005",
+          "artifacts": {
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_F0.mp4": "c148a6836900a0df32db0f5e7d232843fa1de24ecc6a936484f58ffae2d8dc09",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_R0.mp4": "d062e6c6fa95e0b6a7c94c964f1c4f7abcad7870362fa8e01f2e859c0885988a",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_R2.mp4": "9a7249808aaa9ea3101b2ce327cbfba806a6b08861f4cdc3923685123b814ad6",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_B0.mp4": "77cbb2fbc0f5b8e6870a58b441ae1c771314bda0c516b2f3b8d3ff8b78a0c2df",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_L2.mp4": "1509d88c9d55f6a0a7fa0b167dc56461a2b32f2f73260fe49cb2f1d08de301fc",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/first29/CAM_L0.mp4": "00d2e23921bee281af3b7071f7882a8d5924ee06e6360f4f87cbf6db6611d2f0",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_F0.mp4": "498ad7d3d7214ea35ca974d45735b3381694b1c011a5078f975302b447093eb5",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_R0.mp4": "fb0866a57b08bcd39a9b774bb148490d1adddfab8fc4fed842f5ecdfed392a25",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_R2.mp4": "fe2ef66c33ee625c7e1420663d2a4ce92c0f034b14e96f33f3ee738c3ff2e6f7",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_B0.mp4": "ff40a6ee788d48c1c24d054d62e979fabb090984eb2637e13aff1f26bf6c8013",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_L2.mp4": "76c89e0a2d7eef925b77f9ad515abc4e975fff4822e738e469f9de7d1a56fa78",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_L0.mp4": "32699fefbe8f945fc35e177f2682a5a7ab5908b0945ee5ff174fc1d6aeee43f7",
+            "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/sixview_grid.mp4": "008da73343fa57bc97080c98508c66301ec6e7e55791e752f1a1342ce643d94f"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__13__14_yellow_mesh",
+      "label": "黄色金属网围栏：移动自车观察",
+      "status": "COMPLETE",
+      "caption": "The video captures a street scene at an intersection in what appears to be an urban area with commercial buildings lining both sides of the road. The architecture includes multi-story brick buildings with storefronts on the ground floor, suggesting retail establishments. Traffic signals are prominently visible, regulating the flow of vehicles through the intersection. \n\nInitially, the traffic light is red, prompting several vehicles to stop at the intersection. Among the stopped cars, there is a white pickup truck, a silver sedan, and a white van, all waiting patiently for the signal to change. The vehicles are positioned in a way that respects the right-of-way rules indicated by the traffic signs.\n\nAs the traffic light turns green, the vehicles begin to move forward. The white pickup truck drives ahead first, followed by the silver sedan and then the white van. The vehicles navigate the intersection smoothly, adhering to the traffic rules and signals. The surrounding environment remains calm, with no pedestrians or cyclists visible in the immediate vicinity, focusing attention solely on the vehicular movement.\n\nStreet signs and signals are clearly visible, providing guidance for drivers and pedestrians alike. The sky appears overcast, casting a soft light over the scene, which adds to the overall tranquility of the urban setting. The buildings on either side of the street show signs of commercial activity, with awnings and storefronts adding to the lively atmosphere despite the absence of crowds. The video effectively portrays a typical moment in an urban intersection, highlighting the orderly movement of vehicles and the structured environment.",
+      "caption_sha256": "00ae19fa31b23d08a207d991d003152fca56f171b3d4a59325bd9ef7ee9af0d1",
+      "control": "controls/dynamic500__13__14_yellow_mesh-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113013,
+          "task_id": "dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013",
+          "artifacts": {
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_F0.mp4": "861c9a2a42d5058d05fa965684e01ac00d3d11ec072fca5fd944ae3a9a6ca40a",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_R0.mp4": "5151947074956a92c56cbffc090c5d5161f583947ecd9258b9d6b75ff0e26c67",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_R2.mp4": "a39a862939a5a5f6f1cdec462798c650946dcc9ceac829d1e4cdc42cadcf4f53",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_B0.mp4": "a3c3ef86e12dea2629048da17857a7c1642ee035d53774befe078b2db49133ab",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_L2.mp4": "c1bcf05dbb107c61b87ab02f381c4c1a0799a72b5c38fbe538939a08df05a207",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/first29/CAM_L0.mp4": "5c3e6067a5d0e998723bd97072bf7a16b6210cfdb6eb1aa778d0df54ebf03367",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_F0.mp4": "58065034b93d05c49b5caa569caf041fea7e0087520dea6b2bb8c60edb2950ae",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_R0.mp4": "22a9150ded805b62e9f675ddb719e46640ce979f7b7fd1d9a9ce300baf4b8c24",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_R2.mp4": "c6bdcf5ae5171d640e27820a30f85c1a4ccaee1320479b549b44e894f43bcdbd",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_B0.mp4": "60666548beb394acff3ee55caffc13db41f693a6ab0e2399627f5281c59de674",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_L2.mp4": "e7cc680552802555df6a96b4e6bf3e82a94c408b467484d6971e20084819140f",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_L0.mp4": "cc6a2b49a79b8e79375677aaf962bbe3caa8db2f2e37033640418d9e4d2a93d9",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/sixview_grid.mp4": "db3b38c2f1018d2091ebb552a3b2ef229bed7f36bc7327e82e2f56e4f39d4950"
+          }
+        },
+        {
+          "seed": 2026113014,
+          "task_id": "dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014",
+          "artifacts": {
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_F0.mp4": "861c9a2a42d5058d05fa965684e01ac00d3d11ec072fca5fd944ae3a9a6ca40a",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_R0.mp4": "5b4cc80d0ca09a53217f30125ba15864fccf448210fd726f845f8078b63a0cc9",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_R2.mp4": "003c460dffae68dcf7c6fd24552a8dd15b92f02e499a5afb8de4734c5bc76d79",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_B0.mp4": "d0708f8aebfe467d53fc43cfa6a9a0735f2adb0804c65cbd4a670582c08458fb",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_L2.mp4": "03d371d8702e1d11b4a92a317d841651ab8c62130c2f2a22c2d33e53892f193c",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/first29/CAM_L0.mp4": "f57edda4492dc80a7b971667293c1841cc948c6c06d4cec74a63369612be7fd9",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_F0.mp4": "58065034b93d05c49b5caa569caf041fea7e0087520dea6b2bb8c60edb2950ae",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_R0.mp4": "99bfee8e51d4ca888dac960bccdc39c138908860b6cc3c3e4afe06ce79898cdb",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_R2.mp4": "59a0f13c7c6c4b8c70629d917e4eba9d12729badecf580270ec67971b849f951",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_B0.mp4": "e2339cc6fbf2e44f722f5b540fcdab543c2f9bf71e4b4ceaf1eee4b6c005ae27",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_L2.mp4": "ba7a24718c47658b7a5cda97d682599ce33c7cf320b69109befd89fd660779cd",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_L0.mp4": "ab0ad15e73b11f94ef0707af1806c4eb4a7f6eb635905f70caad89940b22f38e",
+            "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/sixview_grid.mp4": "6b16871f19877b4f0e1bc8b6ec88906289c89c7de1f302bef05bbd8602c8ddae"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__18__19_excavator_pile",
+      "label": "挖掘机、土堆与锥桶作业区：移动自车观察",
+      "status": "COMPLETE",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, characterized by its iconic casinos and vibrant nightlife. The road is wide and multi-laned, with numerous vehicles moving in both directions. Cars are seen traveling at moderate speeds, indicating a typical day of activity. \n\nOn the right side of the road, there is a large billboard displaying advertisements for casinos and hotels, which are common sights in Las Vegas. The billboard is mounted on a structure that resembles the Eiffel Tower replica, adding to the city's famous landmarks. Pedestrians can be observed walking along the sidewalk, some heading towards the casinos while others appear to be enjoying the nightlife.\n\nIn the background, tall buildings rise above the street, showcasing the city's architectural diversity. Palm trees line the avenue, enhancing the desert oasis feel of the location. The sky is clear and sunny, suggesting favorable weather conditions for outdoor activities. Overall, the scene portrays a lively and energetic atmosphere typical of Las Vegas, where tourism and entertainment thrive.",
+      "caption_sha256": "bc7da5ec6a7ea218f38eea2075a8771a071692d7b727b02314b5010621dc782a",
+      "control": "controls/dynamic500__18__19_excavator_pile-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113018,
+          "task_id": "dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018",
+          "artifacts": {
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_F0.mp4": "5ca95ea52c7703c5ee48a0814e1f34a2528ca5f9b774107a1ec206306c8455ae",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_R0.mp4": "b19cc0d428463d847bf3c1f1fb3dc4ca0503bd2f368da624e725d1b645d24b6b",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_R2.mp4": "d6e511524388215a0f7fef4a93e44f88500ec108e405bfd1882dfad1cfc2c4e6",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_B0.mp4": "e97d5da76c8bb114d87706a12ac4acaa805b158b8b2ea5e03b3a7c86c9344fff",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_L2.mp4": "9baf9ffe45fc3e8e61b91e1e61e6d3da2c44850b6cc9e5fcaf5c4055ddc658ab",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/first29/CAM_L0.mp4": "122f3eec864c3070f40135f4eb6cb5d2e2433a0117c7a53e32354543d6853c90",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_F0.mp4": "034a837f71bad67996f64e3d1e01edd0f0838cb4bae412666992335999dc4200",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_R0.mp4": "9b28b014722f5446f47d448c216737426b640773e52916b4ad54b0dce27742e2",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_R2.mp4": "a733d278ffd906b2afed6e4a491aeb96a6ba2e74dc8f55fa82413ce8ee4e18db",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_B0.mp4": "1e39ee0c3e149348a2458af995f129acce472b73ad8c2b921b341c835a6e1716",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_L2.mp4": "57bbb2ee0716a8aae6a8d42ef38922decb5878214ea5450b2f5a5c207d076f05",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_L0.mp4": "d053066de7d8f27e2984eb53ddfc1b9124e0a95577c18389bba7a8ef4c2d6919",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/sixview_grid.mp4": "794312e57b927c4320982de9b92220f68ef6d4284efacc20c5a9ee2612562407"
+          }
+        },
+        {
+          "seed": 2026113019,
+          "task_id": "dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019",
+          "artifacts": {
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_F0.mp4": "5ca95ea52c7703c5ee48a0814e1f34a2528ca5f9b774107a1ec206306c8455ae",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_R0.mp4": "4b376ad01a1fb634beb6b8f23a98e8e962dcc40e5783fe98a3b48bfee7add2e4",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_R2.mp4": "244144ac82a5ac9ee30b37c07b3b426a4219d4dfef192ddb1f6099f8e5d3b2fa",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_B0.mp4": "886b54dc1b2333c001f2dded767597bf3b3cbac0bee5aa1a62e75355c413e682",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_L2.mp4": "751cf415bd46cf006c71b6a71c48e75e9f04327bee58467cfa3b7f54e55489c5",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/first29/CAM_L0.mp4": "0dccc0abdb7cc6f59e3c95de3beed5e3e0d97702d4a8efdc4684540e0315f749",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_F0.mp4": "034a837f71bad67996f64e3d1e01edd0f0838cb4bae412666992335999dc4200",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_R0.mp4": "f4e7f8c722e90fb430baf85692132d70fc7f21eb55112f0eba0086e965880857",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_R2.mp4": "576bca30b8b6aad9df0d6859c6a8646c16d9df9825bb0be1b6a6c42c30caac3d",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_B0.mp4": "2bc8e1c0e0b6eb8318a219b74be6096d4bcd7700c63b569c09aaad5e327d7236",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_L2.mp4": "a0e437150cd72851c36a5f14fbd506e3eafb4ae90101a8d1d75919de84eed878",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_L0.mp4": "d9c56dc80ec72e11fa2de528aa66b7d97a6e25e8887a06460301e771937affca",
+            "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/sixview_grid.mp4": "876a3d57292503b051fa9bdb41180d64112638200704efb6db1a43bff8feb8db"
+          }
+        }
+      ]
+    },
+    {
+      "clip_id": "dynamic500__23__24_mattress_drop_diagonal",
+      "label": "床垫掉落：路口斜向驶离",
+      "status": "COMPLETE",
+      "caption": "The video captures a quiet urban street scene under a partly cloudy sky. The road is flanked by buildings on both sides, with a mix of residential and commercial structures. On the left side, there are several parked cars, including a black sedan and a silver SUV, while on the right, a beige apartment building stands prominently with multiple windows. \n\nIn the foreground, a stop sign is visible on the right side of the road, indicating an intersection ahead. The street itself is relatively empty, with only a few vehicles parked along the sides. Power lines run parallel to the road, adding to the urban infrastructure.\n\nAs the camera moves forward, it approaches the intersection where the road splits into two directions. Cars can be seen approaching from both sides, suggesting that this is a busy area despite the current lack of traffic congestion. Pedestrian crossings are marked on the road, and there are no visible pedestrians at the moment.\n\nThe overall atmosphere of the video is calm and orderly, with no signs of rush or congestion. The colors are muted, giving the scene a subdued tone, but the clear sky adds a sense of openness and tranquility. The video effectively portrays a typical day in an urban neighborhood, highlighting the everyday life and infrastructure of the area.",
+      "caption_sha256": "0d59d021935945fdc06a17590197a3979c945d364d1d54f71eb35d571ef7de86",
+      "control": "controls/dynamic500__23__24_mattress_drop_diagonal-controls.mp4",
+      "results": [
+        {
+          "seed": 2026113023,
+          "task_id": "dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023",
+          "artifacts": {
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_F0.mp4": "41c6999deb2a6be66d65b608592022f160b68d0d01cecf67f9aad8653c9fdac3",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_R0.mp4": "a71e2f3a5f8aab2f63625b7c2f8184d5afe30191f96b112ce7c9d924ce9594f4",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_R2.mp4": "093a13aa36a6b386807237e7b18f82a3efe262a17eae935c65036099aa878ce7",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_B0.mp4": "475d02459a9e7a815740d554ef9a68b765122c56a6e0e52df4088dde38da41df",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_L2.mp4": "efdcc531654e34b2c1156840f57c9381bc95a2bea0e0439b8349067c782ce840",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/first29/CAM_L0.mp4": "bac1a72ddda9a0a6bc98b3ee747dddad8c96d50846533a3a7b95b8f71b357d9c",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_F0.mp4": "16de548f4fd8687c8485431249e74beab82bde6ab6f789903bc29eb7187bd551",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_R0.mp4": "778f2ad79085744dd6d73fdd3453956ef917e00528e0017e62818da84d64166b",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_R2.mp4": "ed4e525cd24a1b97057463840ce1ee7871fd904f75c118fab087723d6bc7514a",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_B0.mp4": "f873d27c8ee8af37c9c305f80a95a290d8a3fdd5a4e9c24e7db60451c85e80a2",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_L2.mp4": "8315c0f7b01dce6080ee0e651a7f068dadd6dde0ddf411eecefa5a6608ea1ed1",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_L0.mp4": "3171f534dfc482b45f058c02132c7944a02da3e7fbc5c11a113f8e2db031de3c",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/sixview_grid.mp4": "87611e7dfcf53587bd554ef8f764c7ac70c7c06112d4b73a82f6eb96e18bd231"
+          }
+        },
+        {
+          "seed": 2026113024,
+          "task_id": "dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024",
+          "artifacts": {
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_F0.mp4": "41c6999deb2a6be66d65b608592022f160b68d0d01cecf67f9aad8653c9fdac3",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_R0.mp4": "39c2f6707a661675cf2c5747e3a003494245c8708df84386587f83d3b462b691",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_R2.mp4": "ab38d384b2f2fda26258b62caa5f6d162f45c07e432905591aef4a28fed63a37",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_B0.mp4": "218981a8e2044f263e222d5763a911ef88d253def57d3bdd722682d37e7867be",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_L2.mp4": "604868cbf6d3f97b1f8fdd793be4946efbb4ec82b93ea834d03969f960ee39d3",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/first29/CAM_L0.mp4": "adae4ff6a4e89151fc9ffdb50e2be4fde20f4ae7c20abe4837042f9b87c70d07",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_F0.mp4": "16de548f4fd8687c8485431249e74beab82bde6ab6f789903bc29eb7187bd551",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_R0.mp4": "b3f906626a4a81a78df16f4120b1e0c165a8a027029af1886fdc55837206b9be",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_R2.mp4": "1abe75fadb33798663af2c0b732e7f9fcba0a2bfb161a0edad34ad5b17524759",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_B0.mp4": "a9124c2c2e2c9a559d02d945b2b5833d4b8eb650943665439125659378da67f8",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_L2.mp4": "c8b125df7584b545bc7259a4c617bd14eec55994d1b5b94bfb1df27921f1bd5e",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_L0.mp4": "05639d5c12580367c803367c047019848f3a2ed5c288aa5df5f7e3d451990160",
+            "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/sixview_grid.mp4": "0e7f214e28b384dd236f8d78022f48ceb1d57ea2974da1184a30b7a35c75789b"
+          }
+        }
+      ]
+    }
+  ]
+}
