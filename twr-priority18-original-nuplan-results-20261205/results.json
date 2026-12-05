@@ -76,6 +76,15 @@
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_L2.mp4": "7968041ff82c1dc46f1be82a05940976116f23593c17b03a54e2f95a6dcef064",
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/CAM_L0.mp4": "75638b8fa9c33fc443b7e361e3eb20cd86bebfc57ef909267309bb19eb921862",
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111901/sixview_grid.mp4": "b8fbc04a9866d2389d2a0d48e2a1382566421382f8b402461ec3d69e8f62cb80"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__00__01_taxi__original_nuplan_all_views__seed2026111901.mp4",
+            "sha256": "7b4a33725c8cc6e3323dedba721e5cf5372c64b7b09080e7c7c9ee535b7d997d",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -95,6 +104,15 @@
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_L2.mp4": "1cdd26bf3b657688798399bcac29fb12c04798cecf603ab5d09a5275a121f9bb",
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/CAM_L0.mp4": "a6657213c8e9eb97c7373abd8ad4547e319bc30635a6f3e7c13c01f59c237e7a",
             "results/step500__00__01_taxi__original_nuplan_all_views__seed2026111902/sixview_grid.mp4": "9276ebc0edb9b48459b0bd161a0c3b123e668527a6d8549eaa50bcb8e042fec9"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__00__01_taxi__original_nuplan_all_views__seed2026111902.mp4",
+            "sha256": "a61194f22151bcb85a3f651aa0d4c749b695392ba90f92c3611be969ccc77e85",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -124,6 +142,15 @@
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_L2.mp4": "50d596106b04b00db95c82f04e350843982d5a3c83147c57cce60ff7de1aae09",
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/CAM_L0.mp4": "4f92a4a50d7f9b48d5585bc6d6745d5738c72e7b5d1b14946246e25a3c54f860",
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905/sixview_grid.mp4": "bf8792338e7e3d16570bf32d2140fd38c69363f2c20eea792f0c7914d04aa873"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__04__05_ambulance__original_nuplan_all_views__seed2026111905.mp4",
+            "sha256": "0a89578ac62d96ae991861106b56f733f4c9c60be165f6efebd8bf7e5f917c1f",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -143,6 +170,15 @@
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_L2.mp4": "90839254e25a881392c8590d4e5e46e8de9708465791fb0881b3a2fbaf8f35dd",
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/CAM_L0.mp4": "4eef260fd15c912d48ee4b01f5349f7f9aff23982c39998124ff3a7cbbd5c602",
             "results/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906/sixview_grid.mp4": "6666a21873ae6b68b0180dc89191e53c760fad55c07eb056eee453d88e4c3538"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__04__05_ambulance__original_nuplan_all_views__seed2026111906.mp4",
+            "sha256": "015d0c667685e5a93c9497c9efdcdeb0b84c2b316395824626724294db6fb24b",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -172,6 +208,15 @@
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_L2.mp4": "f5e4c2a59c10bbfd9cce5cfbc2590be91ece98958b31c38be67504716951e0fb",
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/CAM_L0.mp4": "ad427c8b36cf9f3dce9148f4b7dc9f9cc73e1fce1646ba60b243afcb3f8c0dcb",
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111906/sixview_grid.mp4": "8c401b627e193708011915bf7d1b9d5d70d739099663f521c007a91d8ab806ac"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__05__06_police_car__original_nuplan_all_views__seed2026111906.mp4",
+            "sha256": "3cb4431a35c38ce41b19a56e7477cfef6e0b919246f4f5d85ab8e9923d213dfa",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -191,6 +236,15 @@
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_L2.mp4": "511943ccd4f5e56a663b717960a9950da78587ba5208d91e75411ecc26de7908",
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/CAM_L0.mp4": "285395d29ca564f9bf942b83999642975ca97673158700bf8815d478da52df4a",
             "results/step500__05__06_police_car__original_nuplan_all_views__seed2026111907/sixview_grid.mp4": "c64cf77322060b4e0ef3c4e1c5d1d784f781054078421943efa6ab6c63121ebd"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__05__06_police_car__original_nuplan_all_views__seed2026111907.mp4",
+            "sha256": "bd6ff217b05b8980417e1622a507e9a8dfc766ccc11bdd33922759f8eca207fb",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -220,6 +274,15 @@
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_L2.mp4": "70678714a9afcf5efafda39f6a65a2f32e9075314c44a2c6513fb0bf6448301f",
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/CAM_L0.mp4": "22290b4f597709893033251471c9075098e4dfd116d9c66eea9e71f715b8aced",
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111908/sixview_grid.mp4": "803caf4ec154ed98a59b73520bcbf033a06aa80e428854cf12d9c7fa9627f0f3"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__07__08_van__original_nuplan_all_views__seed2026111908.mp4",
+            "sha256": "aa00322514512d7bdd0022164f0ddf935a2eb90b1354d9afca291cda91a7cdb6",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -239,6 +302,15 @@
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_L2.mp4": "5bed01c1f6ba5303286b406b42734e38fd6318bc94b2822ffeb6a87c24ef31c7",
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/CAM_L0.mp4": "94a309a10ec9c464e70351eb052d28d1cf44e795daa8d9db1a4e1867931c2f91",
             "results/step500__07__08_van__original_nuplan_all_views__seed2026111909/sixview_grid.mp4": "407cc1f4bf0d9503fc93295b9321faa7742d31423c1182e415a11b5b82719a85"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__07__08_van__original_nuplan_all_views__seed2026111909.mp4",
+            "sha256": "aa9692a7964d44d6a55dbcf8a7e4fca52ccd97f38bc4d95a54d5807c995c0b89",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -268,6 +340,15 @@
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_L2.mp4": "d400355ee76362ca4a6e6bbaab5d3539313f4809b5fae578643c49f7872b3069",
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/CAM_L0.mp4": "2997070c33e1c01fbd5b8345b0fc4d0041339e55d1267e39ad52cb1211bc8b41",
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909/sixview_grid.mp4": "9219f06e39f481d567a32d3b2eaa7ab2c83c00d527c4541fe2350594c03cafdf"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__08__09_firefighter__original_nuplan_all_views__seed2026111909.mp4",
+            "sha256": "521213725a5c53b01894601884dc8a75182cfb61674c8f49a0d0db87995c1e6d",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -287,6 +368,15 @@
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_L2.mp4": "e5c40746f51c7ddfd9a25a530d05610193a0c71a26d3d8343108b90f7b404ae2",
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/CAM_L0.mp4": "8ecdf9a9f5e829c60c7e1d5283be8276f45d12b9a8c32bc67acea88bc9b36d2c",
             "results/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910/sixview_grid.mp4": "fe57f90c718f024908a45fb9c54c7924e49b1b4a19537706d59f993349fed8d9"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__08__09_firefighter__original_nuplan_all_views__seed2026111910.mp4",
+            "sha256": "0a7186b422fc13f13dcf6b2ab9bf07ab94d84789632286975b9ca4b2a717dcf6",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -316,6 +406,15 @@
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_L2.mp4": "daa864dbd69a76f5d0045118e24ed314223dc4711e014ab16e518f9c2a6455b4",
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/CAM_L0.mp4": "5cca1a99fe33eafc3d9e8122fcc8c0e103282e7fcf9b4fb899b4398d026e361c",
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111914/sixview_grid.mp4": "75923ccc46dab7774c521952315b1b00b5fed320b1f520ca1f855818e5c88a12"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__13__14_elephant__original_nuplan_all_views__seed2026111914.mp4",
+            "sha256": "fe74fdf11bddcc877355afda64db9f82373e8fe218e246f4700a746446c9510a",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -335,6 +434,15 @@
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_L2.mp4": "a99027ee49099682b988debdee51be8fa17fe600fd9365a81b49b239f7cfcb60",
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/CAM_L0.mp4": "6afd47bc807a295db29a39879ec0424e34e99565f4759be14de757cdb394c38a",
             "results/step500__13__14_elephant__original_nuplan_all_views__seed2026111915/sixview_grid.mp4": "3c4de78fbe422070aa7ca496f13a9b50e809728060340ff9aebeed8b2f07bc7f"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__13__14_elephant__original_nuplan_all_views__seed2026111915.mp4",
+            "sha256": "954b1195d6c66f6e7e04c3fdec6f4f450dfcb941232bda292604036581301e9f",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -364,6 +472,15 @@
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_L2.mp4": "2ff62dbd24b196d6db3ab8de275b8c747b8893e8d63fe72ce65e5055befb63a2",
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/CAM_L0.mp4": "e77abc28427c924c74e1c87e4492299121a2c3fabb425b629edcada1f90e777c",
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111915/sixview_grid.mp4": "91f87feef31ec44716c3fda34214d1f513b09ee7fae80dd9cd4c61fa8e029922"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__14__15_zebra__original_nuplan_all_views__seed2026111915.mp4",
+            "sha256": "5cb194c1b4a70db7f686fa009ec2d1fd26156eec44d376178f2270befe2da6d1",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -383,6 +500,15 @@
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_L2.mp4": "2c2886877e257026652b918d5aed4101bc6b7a4e9166d0f9f7221e6d55179bce",
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/CAM_L0.mp4": "03fe594f92e462d325b9922df152065964815f61133c1d3543d98b6c24529c89",
             "results/step500__14__15_zebra__original_nuplan_all_views__seed2026111916/sixview_grid.mp4": "accf5d8c7d50b8a3723b1f59be103873610af947cdc1dd17b95459faa4421d35"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__14__15_zebra__original_nuplan_all_views__seed2026111916.mp4",
+            "sha256": "6ebcf557ca16636b9aff610e6642c0eafe5952e1204e18e7e32422a01f36feba",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -412,6 +538,15 @@
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_L2.mp4": "5f10eb246fa254bb34247777153cdc75b4a828206f754122615d8408d5292a05",
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/CAM_L0.mp4": "0f1a124c395e87cb757014625081c0e3cc66cc782abe9533fa12ef1534433b4f",
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921/sixview_grid.mp4": "7d7a6408713941eafd166dec8c098407c3c0947639ed8d29426bc85c5e1f3fd5"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111921.mp4",
+            "sha256": "ac26da7d1b9c7b4765a0d25fe72ba777a51ecdab89b0dfe2e92aea4101aa1d58",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -431,6 +566,15 @@
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_L2.mp4": "5781a7ef668fd330aec74cd3f1ca5b9dfecee713cff92857e17fa7f4aa1f9746",
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/CAM_L0.mp4": "da7e27d832796c3c8b379bc3e5dc491a7ba8cfb06ecb8d9522f358b88cb2db3e",
             "results/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922/sixview_grid.mp4": "67c8db3d93ae916c27956dd5b106ef5aeb5230bb9618d56bd70850e6fb426ebe"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__20__21_street_sweeper__original_nuplan_all_views__seed2026111922.mp4",
+            "sha256": "6df7ba770b41b5eae31f37ebbc980801377275876f0946aa5738644a68981e09",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -460,6 +604,15 @@
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_L2.mp4": "0213d7292b1c34d127cc8c03a17718c91e1354a30397eee0093496424a28c7d7",
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/CAM_L0.mp4": "28f8dafdcc4c5e7a90f14578e66d2427f72d04b58105151b5d14aadc84b1d8f0",
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73/sixview_grid.mp4": "4f1bf96997ae348215666fdf056065a01b001d5a8b7b71f1544d0a51c2bd4c0d"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__31__reference_construction_region_1__original_nuplan_all_views__seed73.mp4",
+            "sha256": "de5d1235f2a46de24be84388090ee7cdbeb11f741cd443434b0c8fb96ee897b1",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -479,6 +632,15 @@
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_L2.mp4": "16d5b6ab85988f68615307f08ba4d4f9831acb4ea2b4758b0dd75d361ec9b742",
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/CAM_L0.mp4": "ef675b5b7fe2d8e3e038eb71591b768b739c07e46b16e1b5056e57bf815ac1b7",
             "results/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74/sixview_grid.mp4": "9d99cc75239fd051b116a41acc628e06858e34ad5f0d0a7ec2a8d197aef87252"
+          },
+          "control_comparison": {
+            "path": "comparisons/step500__31__reference_construction_region_1__original_nuplan_all_views__seed74.mp4",
+            "sha256": "3961bbb08f1d6a72b7a1186099602c6ca2bff9d3673dba1944134452bccba040",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -508,6 +670,15 @@
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_L2.mp4": "6d4dc03dfd10819a91e8b4a9866266fd4575ed85299244c344a10ae06f4d64d2",
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/CAM_L0.mp4": "6a71f9435f20389a4ea5450d7a54bfe779999bea37cc32355180841cc4cbb947",
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912/sixview_grid.mp4": "c1bf1bc2eeb15ced13e32ebe55d0191643869e8a7e220b1ca18413fce5a259d1"
+          },
+          "control_comparison": {
+            "path": "comparisons/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111912.mp4",
+            "sha256": "5282b59515eacdfe0a396b0bbda8fdbd4d301ffe20061d0c2c0d99e88818e6f7",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -527,6 +698,15 @@
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_L2.mp4": "d63ec08d02a95d9b154d851fd779f1a340d1aff1d79a49665eaf5a94849203b7",
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/CAM_L0.mp4": "c90409b0f28451afbde01308c941565d6073c0a371c63fb7197cf214d6399d89",
             "results/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913/sixview_grid.mp4": "dce649225c32f4efb0f9e9bae53aabba5f94f7f899a905b0ee62c3c8b9ca2732"
+          },
+          "control_comparison": {
+            "path": "comparisons/step1500__11__12_ordinary_person__original_nuplan_all_views__seed2026111913.mp4",
+            "sha256": "072041574678c0cf12cf8ba2dead53ea2fdc5183f0902e15f2bd9fbdf553f11e",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -556,6 +736,15 @@
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_L2.mp4": "4ca8f71308bc067cb04f5d98e8f98ee209c4f8a3ea9546dbd8bdb1aec3911aab",
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/CAM_L0.mp4": "1112a8c369f38e3375177cc0fd2e5589e973d5453213df1687d0e48b969d6857",
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000/sixview_grid.mp4": "f835b6e36a8fc25b8901546db7bbc33ec7f9ba25d1507170fc0f0d9ebed150cb"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113000.mp4",
+            "sha256": "a76a99c08613d3cbf1793753f7718cdf5c2460e78807b407238b96f7a91e082c",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -575,6 +764,15 @@
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_L2.mp4": "88a08008965a1a72ab8b0837bd3f9f2c89520e21019b5374928b098fbe549160",
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/CAM_L0.mp4": "915f077bcb190a670f0153a621564998ddba18c6a13933a4945f8e808fb9c9c3",
             "results/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001/sixview_grid.mp4": "69ecd58fed8da0deb7ec6674adf78b73e23e8556573401ba2d67cb6cac0ed816"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__00__01_grader__original_nuplan_all_views__seed2026113001.mp4",
+            "sha256": "2ebe78a75379e43a63197566f18f447384e48e463cd9b3ee63fa0af9ea99a063",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -604,6 +802,15 @@
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_L2.mp4": "5bb595ac680bec3bd350ed369c555d99955efae029f3d5abd01167610e753df0",
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/CAM_L0.mp4": "d98c5133c8fae4417e29b0280b51f01465947429deab7740a5d1a10a3ed0f4b9",
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001/sixview_grid.mp4": "114e9ebb5d66ef5a5091fed86f7762cd32fde4ac9185dd9a7f41c17b7a6b6faf"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113001.mp4",
+            "sha256": "d34da100095e8fbcc31e4868cfb3fc6167bbfe388436a047ad2cee4abf1d76f5",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -623,6 +830,15 @@
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_L2.mp4": "a441e412806ed430b521ebabb0dbdb4979ef11ff196a0cb866314a9645b8c5e5",
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/CAM_L0.mp4": "8240cb8027b91fbce6945c379262c5ec74e63fc023a2e84af94fa8c33da31602",
             "results/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002/sixview_grid.mp4": "9e25b9031eba3ad6f4610195bea99c55c2489a5672fc6bb114b0c1eb8019d601"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__01__02_telehandler__original_nuplan_all_views__seed2026113002.mp4",
+            "sha256": "9973027488bb5895d670ef905efcea895521e5045a39a89c9e3dd0cd091e5132",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -652,6 +868,15 @@
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_L2.mp4": "ef775fcb629e604ab9ef860e716bc1a09b29859db501d59784cdc1f5b82c8e3c",
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/CAM_L0.mp4": "fadb8405567d25141d1b33e51de99481d9dbd548685fd017ec7db374b7aeed30",
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002/sixview_grid.mp4": "a866deb0387dc01843022d23a8a5969967b722e7df940657a0ea004544a71826"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113002.mp4",
+            "sha256": "9700edbd37987157a4027e166be07fa9b75c708b5be5b9d985cf35b38820d46b",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -671,6 +896,15 @@
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_L2.mp4": "f92d5fd766af302a081e831d42c337fd2f9c15905beda7590c509ee31a2a2fd0",
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/CAM_L0.mp4": "d646372edbe5a2805f90b706a77ee1a1b516a3ab97a3a87b29713cf8d22505b3",
             "results/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003/sixview_grid.mp4": "007f3f7102371da3cf55ef3dc0e9264ac2751efa6280d382da9e4960c4768344"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__02__03_dumper__original_nuplan_all_views__seed2026113003.mp4",
+            "sha256": "c9803b93827ca611846f85f091915650df03e7e16d93afbb42be86122a7b0320",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -700,6 +934,15 @@
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_L2.mp4": "cb2795a089d82361795cffdd493b91c3beaff66577eb7461024da56491ebea6d",
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/CAM_L0.mp4": "22bf320880b0ef75bfb9c618e942b51d9fd6dfb7d345976fdb2848c7dc08b533",
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003/sixview_grid.mp4": "635bb039480006160e788090d4bc5c962358e87ab9cfdcc6c3183087f88580f5"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113003.mp4",
+            "sha256": "964084620e126f2328dcc77fff2f828005086b9055654f60ca908863fd0089e5",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -719,6 +962,15 @@
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_L2.mp4": "da86ee7490c253dbdff759aecc37bf35ef756ddbfcff6afeca67c6b8e14474d6",
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/CAM_L0.mp4": "7b9eaa37428d9a2a7f035f3bfbe0da27f169fc19d95e64de1b2b81dfa0b7adc6",
             "results/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004/sixview_grid.mp4": "eaf5ecbe8d82adf661fa2cfae9409c47681085e9eba1bd5063805a46353a20dd"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__03__04_paver__original_nuplan_all_views__seed2026113004.mp4",
+            "sha256": "84c328d3047f838da4e1ba601b2a9a7cc7b8498d2714c4f7dac8256a614c5fde",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -748,6 +1000,15 @@
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_L2.mp4": "d66f88f53a8db3a052235a49dc944421c35c913a82666bcac202f062cff1791c",
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/CAM_L0.mp4": "2914699962b4517efe21c67d57876f183df2f442f589647e19ea5083e2cc2137",
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004/sixview_grid.mp4": "a711dcdbd71e1eb0c76c072f50b2d3b916487985d15949053571925941db83b0"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113004.mp4",
+            "sha256": "26a1c3d17d69e8f13344340a82f9ea03ebcfbd37da21d4cc459699087c431bef",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -767,6 +1028,15 @@
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_L2.mp4": "76c89e0a2d7eef925b77f9ad515abc4e975fff4822e738e469f9de7d1a56fa78",
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/CAM_L0.mp4": "32699fefbe8f945fc35e177f2682a5a7ab5908b0945ee5ff174fc1d6aeee43f7",
             "results/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005/sixview_grid.mp4": "008da73343fa57bc97080c98508c66301ec6e7e55791e752f1a1342ce643d94f"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__04__05_roller__original_nuplan_all_views__seed2026113005.mp4",
+            "sha256": "0a1f96caaa18c5547fd8e52b036cda76e58607db91ba2745708c559547a11548",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -796,6 +1066,15 @@
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_L2.mp4": "e7cc680552802555df6a96b4e6bf3e82a94c408b467484d6971e20084819140f",
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/CAM_L0.mp4": "cc6a2b49a79b8e79375677aaf962bbe3caa8db2f2e37033640418d9e4d2a93d9",
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013/sixview_grid.mp4": "db3b38c2f1018d2091ebb552a3b2ef229bed7f36bc7327e82e2f56e4f39d4950"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113013.mp4",
+            "sha256": "eca514f3deb92954c75eb18c7bf7a7a2db880fd6ae76ed1c39a37932a8d4e6cc",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -815,6 +1094,15 @@
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_L2.mp4": "ba7a24718c47658b7a5cda97d682599ce33c7cf320b69109befd89fd660779cd",
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/CAM_L0.mp4": "ab0ad15e73b11f94ef0707af1806c4eb4a7f6eb635905f70caad89940b22f38e",
             "results/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014/sixview_grid.mp4": "6b16871f19877b4f0e1bc8b6ec88906289c89c7de1f302bef05bbd8602c8ddae"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__13__14_yellow_mesh__original_nuplan_all_views__seed2026113014.mp4",
+            "sha256": "9360efc0a484fe9a796e8d189c8ad76ccc11c81ee68cffcbcc231de38c62a634",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -844,6 +1132,15 @@
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_L2.mp4": "57bbb2ee0716a8aae6a8d42ef38922decb5878214ea5450b2f5a5c207d076f05",
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/CAM_L0.mp4": "d053066de7d8f27e2984eb53ddfc1b9124e0a95577c18389bba7a8ef4c2d6919",
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018/sixview_grid.mp4": "794312e57b927c4320982de9b92220f68ef6d4284efacc20c5a9ee2612562407"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113018.mp4",
+            "sha256": "a96b2dbc801a75b3fc1612c75fc4d350659d58326c612fb195cc148b53e3f7fc",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -863,6 +1160,15 @@
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_L2.mp4": "a0e437150cd72851c36a5f14fbd506e3eafb4ae90101a8d1d75919de84eed878",
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/CAM_L0.mp4": "d9c56dc80ec72e11fa2de528aa66b7d97a6e25e8887a06460301e771937affca",
             "results/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019/sixview_grid.mp4": "876a3d57292503b051fa9bdb41180d64112638200704efb6db1a43bff8feb8db"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__18__19_excavator_pile__original_nuplan_all_views__seed2026113019.mp4",
+            "sha256": "edfce1144a5de5a3f3c09086eab27deba9516e7c780f1f2765193a123d0ce80c",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
@@ -892,6 +1198,15 @@
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_L2.mp4": "8315c0f7b01dce6080ee0e651a7f068dadd6dde0ddf411eecefa5a6608ea1ed1",
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/CAM_L0.mp4": "3171f534dfc482b45f058c02132c7944a02da3e7fbc5c11a113f8e2db031de3c",
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023/sixview_grid.mp4": "87611e7dfcf53587bd554ef8f764c7ac70c7c06112d4b73a82f6eb96e18bd231"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113023.mp4",
+            "sha256": "f0f45670bab2a5c8bdce898f7e1e6289bfaf4840d3152704cea5dbfc3a945796",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         },
         {
@@ -911,9 +1226,24 @@
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_L2.mp4": "c8b125df7584b545bc7259a4c617bd14eec55994d1b5b94bfb1df27921f1bd5e",
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/CAM_L0.mp4": "05639d5c12580367c803367c047019848f3a2ed5c288aa5df5f7e3d451990160",
             "results/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024/sixview_grid.mp4": "0e7f214e28b384dd236f8d78022f48ceb1d57ea2974da1184a30b7a35c75789b"
+          },
+          "control_comparison": {
+            "path": "comparisons/dynamic500__23__24_mattress_drop_diagonal__original_nuplan_all_views__seed2026113024.mp4",
+            "sha256": "7fa8544a4bf33d7510212b8fda278c9b16dae81bff9480b33d4ed89c1d2d8a91",
+            "frames": 57,
+            "fps": 8,
+            "width": 2496,
+            "height": 520,
+            "layout": "left control; right generated; matched frame indices 0..56"
           }
         }
       ]
     }
-  ]
+  ],
+  "control_comparison": {
+    "scenes": 18,
+    "videos": 36,
+    "layout": "left HDMap + 3D bbox control; right generated six-view video",
+    "updated_utc": "2026-12-05T04:12:06.247591+00:00"
+  }
 }
