@@ -1,0 +1,1209 @@
+{
+  "snapshot": {
+    "captured_utc": "2026-12-06T17:15:40.436813+00:00",
+    "captured_beijing": "2026-12-07 01:15:40",
+    "plan_sha256": "92d7ba5528776c01849c3d2903e441470f044299fcad8cb34c014f653b61ed1b",
+    "sources": {
+      "local": {
+        "completed": 18,
+        "total": 32,
+        "active_task_ids": [
+          "19_tire_detach__original_nuplan_all_views__seed2026120318",
+          "20_barrel_drop__original_nuplan_all_views__seed2026120319"
+        ],
+        "completed_task_ids": [
+          "01_raincoat_crossing__original_nuplan_all_views__seed2026120300",
+          "02_firefighter_roadside__original_nuplan_all_views__seed2026120301",
+          "03_officer_wave__original_nuplan_all_views__seed2026120302",
+          "04_worker_roadside__original_nuplan_all_views__seed2026120303",
+          "05_two_people_separated__original_nuplan_all_views__seed2026120304",
+          "06_person_dog_roadside__original_nuplan_all_views__seed2026120305",
+          "07_jogger_roadside__original_nuplan_all_views__seed2026120306",
+          "08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307",
+          "09_elephant_crossing__original_nuplan_all_views__seed2026120308",
+          "10_giraffe_crossing__original_nuplan_all_views__seed2026120309",
+          "11_zebra_roadside__original_nuplan_all_views__seed2026120310",
+          "12_horse_roadside__original_nuplan_all_views__seed2026120311",
+          "13_pig_roadside__original_nuplan_all_views__seed2026120312",
+          "14_dog_roadside__original_nuplan_all_views__seed2026120313",
+          "15_mattress_city__original_nuplan_all_views__seed2026120314",
+          "16_mattress_suburban__original_nuplan_all_views__seed2026120315",
+          "17_ladder_city__original_nuplan_all_views__seed2026120316",
+          "18_ladder_suburban__original_nuplan_all_views__seed2026120317"
+        ],
+        "state": "INFERENCE"
+      },
+      "dlc": {
+        "completed": 0,
+        "total": 32,
+        "active_task_ids": [
+          "01_raincoat_crossing__original_nuplan_all_views__seed2026120300",
+          "02_firefighter_roadside__original_nuplan_all_views__seed2026120301",
+          "03_officer_wave__original_nuplan_all_views__seed2026120302",
+          "04_worker_roadside__original_nuplan_all_views__seed2026120303",
+          "05_two_people_separated__original_nuplan_all_views__seed2026120304",
+          "06_person_dog_roadside__original_nuplan_all_views__seed2026120305",
+          "07_jogger_roadside__original_nuplan_all_views__seed2026120306",
+          "08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307",
+          "09_elephant_crossing__original_nuplan_all_views__seed2026120308",
+          "10_giraffe_crossing__original_nuplan_all_views__seed2026120309",
+          "11_zebra_roadside__original_nuplan_all_views__seed2026120310",
+          "12_horse_roadside__original_nuplan_all_views__seed2026120311",
+          "13_pig_roadside__original_nuplan_all_views__seed2026120312",
+          "14_dog_roadside__original_nuplan_all_views__seed2026120313",
+          "15_mattress_city__original_nuplan_all_views__seed2026120314",
+          "16_mattress_suburban__original_nuplan_all_views__seed2026120315"
+        ],
+        "completed_task_ids": [],
+        "state": "Running"
+      }
+    },
+    "completed_tasks": 18,
+    "completed_scenes": 18
+  },
+  "model": "Reference8020 EMA8000",
+  "frames": 57,
+  "fps": 8,
+  "steps_per_segment": 50,
+  "guidance": 3,
+  "control_revision": "training_worldscenario_joint_depth_v3",
+  "caption_policy": "original 57-frame caption unchanged in all six cameras and both segments",
+  "camera_layout": [
+    [
+      "CAM_L0",
+      "CAM_F0",
+      "CAM_R0"
+    ],
+    [
+      "CAM_L2",
+      "CAM_B0",
+      "CAM_R2"
+    ]
+  ],
+  "reference_view": "CAM_F0",
+  "dlc_job_id": "dlcatuf4b9ajx5k9",
+  "cases": [
+    {
+      "clip_id": "01_raincoat_crossing",
+      "task_id": "01_raincoat_crossing__original_nuplan_all_views__seed2026120300",
+      "title": "自车接近并减速：近处黄雨衣行人自然过街",
+      "road": "curve04",
+      "caption": "The video captures a quiet urban street scene, devoid of any significant human activity. The road is flanked by sidewalks on both sides, with buildings lining the street. On the right side, there is a row of brick buildings with multiple windows, some of which are closed. Trees with green foliage are planted along the sidewalk, adding a touch of nature to the urban setting.\n\nOn the left side of the street, there are several modern buildings with large glass windows and metal facades. The architecture suggests a mix of commercial and residential spaces. The street itself is relatively empty, with only a few vehicles visible in the distance.\n\nAs the camera moves forward, a white truck enters the frame from the left side of the street. It drives past the camera at a moderate speed, heading towards the background. The truck's presence adds a dynamic element to the otherwise still scene.\n\nDespite the absence of people, the video conveys a sense of tranquility and orderliness. The overcast sky and muted colors contribute to a calm and subdued atmosphere. The overall impression is one of a peaceful neighborhood street, perhaps during an early morning or late afternoon when the hustle and bustle of daily life has subsided.",
+      "caption_sha256": "c6e4dd4098f243472a2747ca043e0113556b67c04c7c4f4f6efc6957ae3a3619",
+      "seed": 2026120300,
+      "deleted_tracks": 3,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "01_raincoat_crossing__original_nuplan_all_views__seed2026120300",
+          "clip_id": "01_raincoat_crossing",
+          "seed": 2026120300,
+          "path": "comparisons/local__01_raincoat_crossing__original_nuplan_all_views__seed2026120300.mp4",
+          "poster": "posters/local__01_raincoat_crossing__original_nuplan_all_views__seed2026120300.jpg",
+          "sha256": "c6a0417d9017037e1e1253877b0419726f9edd590375065f940d860e6a56f4bc",
+          "poster_sha256": "eb66cde892a2c7f2e122172416c500d5e5ff6a75154a531f90813e355d3f49c6",
+          "source_grid_sha256": "a28390a4e1681606d8311abc37a2fc27ee25f25b80d8f33722cc24614743a797",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9578447738603989,
+              "result_mae": 1.8612068198005698
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0510872952279202,
+              "result_mae": 1.875934829059829
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.0682625534188035,
+              "result_mae": 1.978577946937322
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.0861584090099714,
+              "result_mae": 2.123631699608262
+            }
+          ],
+          "bytes": 3542064
+        }
+      ]
+    },
+    {
+      "clip_id": "02_firefighter_roadside",
+      "task_id": "02_firefighter_roadside__original_nuplan_all_views__seed2026120301",
+      "title": "自车行驶经过：近处消防员沿路侧行走",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120301,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "02_firefighter_roadside__original_nuplan_all_views__seed2026120301",
+          "clip_id": "02_firefighter_roadside",
+          "seed": 2026120301,
+          "path": "comparisons/local__02_firefighter_roadside__original_nuplan_all_views__seed2026120301.mp4",
+          "poster": "posters/local__02_firefighter_roadside__original_nuplan_all_views__seed2026120301.jpg",
+          "sha256": "6d90cfcd23da82adb9d0d3b2afaeeb35acae57238611562ed452fe4e0662dfc6",
+          "poster_sha256": "4521e5dfeb197d0e192ed1fb9c8918c0c80386985f8a2f6e48bafb5279cbfa72",
+          "source_grid_sha256": "b0338456ab150a0b2814cd8313b45a6bd43afb2fa36b5251e2eca4294cb9976c",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 1.0539869346509971,
+              "result_mae": 1.7917801816239316
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0585542423433048,
+              "result_mae": 1.8297581686253561
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.1222734152421652,
+              "result_mae": 1.951459557514245
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.8835637019230769,
+              "result_mae": 2.059279291310541
+            }
+          ],
+          "bytes": 4234383
+        }
+      ]
+    },
+    {
+      "clip_id": "03_officer_wave",
+      "task_id": "03_officer_wave__original_nuplan_all_views__seed2026120302",
+      "title": "自车行驶经过：近处警察路侧挥手",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120302,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "03_officer_wave__original_nuplan_all_views__seed2026120302",
+          "clip_id": "03_officer_wave",
+          "seed": 2026120302,
+          "path": "comparisons/local__03_officer_wave__original_nuplan_all_views__seed2026120302.mp4",
+          "poster": "posters/local__03_officer_wave__original_nuplan_all_views__seed2026120302.jpg",
+          "sha256": "c10e5491bb98fec3c93e8d1ca677a342607a0635de622e53bee8e181f99006b7",
+          "poster_sha256": "531764ebc95f1c4cfbd7416f9ac5b4a4e177b3992924640fb1090771f53481ac",
+          "source_grid_sha256": "87b46ffed9df0c17de2a4f7cfd34a02a2db613c301dd04ffbea4e108e7205845",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.977889066951567,
+              "result_mae": 1.9090083021723647
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.1482126958689458,
+              "result_mae": 2.020394853988604
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.179853320868946,
+              "result_mae": 2.165727942485755
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.2386841168091167,
+              "result_mae": 2.2464354077635327
+            }
+          ],
+          "bytes": 4772876
+        }
+      ]
+    },
+    {
+      "clip_id": "04_worker_roadside",
+      "task_id": "04_worker_roadside__original_nuplan_all_views__seed2026120303",
+      "title": "自车行驶经过：近处工装人员路侧慢走",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120303,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "04_worker_roadside__original_nuplan_all_views__seed2026120303",
+          "clip_id": "04_worker_roadside",
+          "seed": 2026120303,
+          "path": "comparisons/local__04_worker_roadside__original_nuplan_all_views__seed2026120303.mp4",
+          "poster": "posters/local__04_worker_roadside__original_nuplan_all_views__seed2026120303.jpg",
+          "sha256": "e722f5498acbc1966a31795b6af166e05e8bf50415991169540968ca211ae2bb",
+          "poster_sha256": "2329d0ed7199fa379f8a6ea7d8000d810169814e9846a55c7d280049ce8c5793",
+          "source_grid_sha256": "08f5fe2de1b0c52e2c29d214448bc1b8703279533d4bc3c47b2fa97b3f0474f3",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.38385249732905985,
+              "result_mae": 1.6930538862179487
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.5037270744301995,
+              "result_mae": 1.7290820868945869
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.5078603543447293,
+              "result_mae": 1.7978337562321938
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.42147936698717947,
+              "result_mae": 1.8574140847578346
+            }
+          ],
+          "bytes": 2816813
+        }
+      ]
+    },
+    {
+      "clip_id": "05_two_people_separated",
+      "task_id": "05_two_people_separated__original_nuplan_all_views__seed2026120304",
+      "title": "自车接近：左右路侧的警察与消防员",
+      "road": "curve03",
+      "caption": "The video captures a scene on a multi-laned road, viewed from the perspective of a vehicle moving forward. The road is divided into two lanes in each direction, separated by dashed white lines. The asphalt surface appears clean and well-maintained. On the left side of the road, there is a sidewalk bordered by a curb, and beyond it, a grassy area with trees. On the right side, there is a metal railing separating the road from another area.\n\nSeveral vehicles are visible on the road. In the foreground, a red car is traveling ahead, followed closely by an orange bus. Further back, a large truck is also seen moving along the same lane as the red car and bus. To the right of these vehicles, another car is traveling in the adjacent lane. All vehicles are moving in the same direction, and their speeds seem consistent with typical traffic flow.\n\nTraffic lights are present at an intersection in the background. One light is green for the vehicles approaching from the left, while the other light is green for those heading straight ahead. Green pedestrian signals indicate that it is safe for pedestrians to cross at the intersection.\n\nStreet signs are visible on both sides of the road. On the left side, there is a green directional signboard indicating routes for Portscott Rd and Dover Rd with arrows pointing left and straight, respectively. On the right side, a blue signboard indicates a bus stop with the word \"BUS\" written on it. Additional signs inform drivers about the 70 km/h speed limit for buses and trucks.\n\nTrees line both sides of the road, providing shade and contributing to a pleasant urban environment. The sky is partly cloudy, with patches of blue visible through the clouds, suggesting pleasant weather conditions. The overall atmosphere of the video suggests a calm and orderly urban setting with moderate traffic.",
+      "caption_sha256": "280fd4b7fb6de5559eccd3d0b86c48839889ab93e2997af3cd2c81c1ff1d3ba7",
+      "seed": 2026120304,
+      "deleted_tracks": 5,
+      "added_tracks": 2,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "05_two_people_separated__original_nuplan_all_views__seed2026120304",
+          "clip_id": "05_two_people_separated",
+          "seed": 2026120304,
+          "path": "comparisons/local__05_two_people_separated__original_nuplan_all_views__seed2026120304.mp4",
+          "poster": "posters/local__05_two_people_separated__original_nuplan_all_views__seed2026120304.jpg",
+          "sha256": "16811202fa2ca3ed170bfb57a31c1a6eee78c85d6465e0acb4a7e1640b9d372d",
+          "poster_sha256": "9ada8f164aff59b5ba3d4987d9252ba6cea85a51fa4a1149274126b79adc11ab",
+          "source_grid_sha256": "92a8c45d5afe0e03633ffb250df234e3b0121608d106eebe3f76dabc3becf031",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 1.7864182692307693,
+              "result_mae": 2.0104995771011396
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.7519241898148148,
+              "result_mae": 2.200112958511396
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.7369073851495727,
+              "result_mae": 2.0360348780270656
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.420847800925926,
+              "result_mae": 1.8912159455128206
+            }
+          ],
+          "bytes": 5222270
+        }
+      ]
+    },
+    {
+      "clip_id": "06_person_dog_roadside",
+      "task_id": "06_person_dog_roadside__original_nuplan_all_views__seed2026120305",
+      "title": "自车接近并减速：近处行人牵狗沿路边走",
+      "road": "curve04",
+      "caption": "The video captures a quiet urban street scene, devoid of any significant human activity. The road is flanked by sidewalks on both sides, with buildings lining the street. On the right side, there is a row of brick buildings with multiple windows, some of which are closed. Trees with green foliage are planted along the sidewalk, adding a touch of nature to the urban setting.\n\nOn the left side of the street, there are several modern buildings with large glass windows and metal facades. The architecture suggests a mix of commercial and residential spaces. The street itself is relatively empty, with only a few vehicles visible in the distance.\n\nAs the camera moves forward, a white truck enters the frame from the left side of the street. It drives past the camera at a moderate speed, heading towards the background. The truck's presence adds a dynamic element to the otherwise still scene.\n\nDespite the absence of people, the video conveys a sense of tranquility and orderliness. The overcast sky and muted colors contribute to a calm and subdued atmosphere. The overall impression is one of a peaceful neighborhood street, perhaps during an early morning or late afternoon when the hustle and bustle of daily life has subsided.",
+      "caption_sha256": "c6e4dd4098f243472a2747ca043e0113556b67c04c7c4f4f6efc6957ae3a3619",
+      "seed": 2026120305,
+      "deleted_tracks": 3,
+      "added_tracks": 2,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "06_person_dog_roadside__original_nuplan_all_views__seed2026120305",
+          "clip_id": "06_person_dog_roadside",
+          "seed": 2026120305,
+          "path": "comparisons/local__06_person_dog_roadside__original_nuplan_all_views__seed2026120305.mp4",
+          "poster": "posters/local__06_person_dog_roadside__original_nuplan_all_views__seed2026120305.jpg",
+          "sha256": "023fabc2b9d7c96e2be81a79c9a228e7353ecb15e1a45524e0d74b30fe4c61f0",
+          "poster_sha256": "5169d9f70e48cd93b10eabd2cf78002b2b6e7a3a76d258c614d6c57f9f0c4276",
+          "source_grid_sha256": "712cb8d9efc58637848a74955d23f713dac379367c0f79c3418d2791932ddf02",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9631833155270655,
+              "result_mae": 1.8951038327991454
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0883279914529915,
+              "result_mae": 1.8863097622863247
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.1108417913105413,
+              "result_mae": 2.019409388354701
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.0704649661680912,
+              "result_mae": 2.2210664841524217
+            }
+          ],
+          "bytes": 3434283
+        }
+      ]
+    },
+    {
+      "clip_id": "07_jogger_roadside",
+      "task_id": "07_jogger_roadside__original_nuplan_all_views__seed2026120306",
+      "title": "自车持续行驶：近处慢跑者沿路侧前进",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120306,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "07_jogger_roadside__original_nuplan_all_views__seed2026120306",
+          "clip_id": "07_jogger_roadside",
+          "seed": 2026120306,
+          "path": "comparisons/local__07_jogger_roadside__original_nuplan_all_views__seed2026120306.mp4",
+          "poster": "posters/local__07_jogger_roadside__original_nuplan_all_views__seed2026120306.jpg",
+          "sha256": "e260821e33e62eabfd4caa9564966ab613dc26d1b8b934ede33aa72e2a2e30fe",
+          "poster_sha256": "6e3ee49763faff25592910d55f14701c0c99ac829892a1df0704613fec1dc179",
+          "source_grid_sha256": "f93bc4b553c724152f785d2c3c6e51a624fe2057b16cc917e1ca91283c02aa1c",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9768312633547008,
+              "result_mae": 1.865779691951567
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.1659616497507121,
+              "result_mae": 2.282372351317664
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.1523448628917379,
+              "result_mae": 2.0645738737535613
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.2501480146011397,
+              "result_mae": 2.274343950320513
+            }
+          ],
+          "bytes": 4660117
+        }
+      ]
+    },
+    {
+      "clip_id": "08_raincoat_reverse_crossing",
+      "task_id": "08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307",
+      "title": "自车接近并减速：黄雨衣行人反向自然过街",
+      "road": "curve02",
+      "caption": "The video captures a serene urban street scene, likely filmed from a vehicle's perspective as it travels along a quiet road. The road is marked with clear lane divisions, including a dedicated left-turn lane indicated by white arrows painted on the pavement. The lanes are separated by a dashed white line, and there is a red brick section near the center of the road, possibly a pedestrian crossing or a designated area for cyclists.\n\nOn the left side of the road, there is a sidewalk bordered by a low curb, with some greenery and street lamps visible. A traffic signpost stands near the sidewalk, displaying a warning symbol for pedestrians and cyclists. The signpost is positioned close to the curb, indicating a pedestrian-friendly area.\n\nAs the vehicle progresses, the road curves gently to the right, leading towards an intersection. The intersection is equipped with traffic lights that are currently red, signaling vehicles to stop. Several streetlights are installed along the road, providing illumination for nighttime use. Palm trees and other tropical plants line the sidewalks, adding a touch of nature to the urban setting.\n\nIn the background, modern buildings rise up, including a large, curved building that dominates the skyline. The architecture suggests a contemporary cityscape, possibly in a coastal or tropical region given the presence of palm trees. The sky is partly cloudy, with patches of blue visible, suggesting pleasant weather conditions.\n\nOverall, the video portrays a calm and orderly urban environment, with clear road markings, well-maintained sidewalks, and a blend of natural and architectural elements. The absence of visible traffic and pedestrians contributes to a peaceful ambiance, emphasizing the tranquility of the location.",
+      "caption_sha256": "49001553cc39f2dd5c40cb73389e7f45030c7b15c3ba5c3d104e70ad37c9c742",
+      "seed": 2026120307,
+      "deleted_tracks": 1,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307",
+          "clip_id": "08_raincoat_reverse_crossing",
+          "seed": 2026120307,
+          "path": "comparisons/local__08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307.mp4",
+          "poster": "posters/local__08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307.jpg",
+          "sha256": "34a8b1ade09b74dbf80eb0a97962080ee87a3a2082a1c8ba06128ee271d49b35",
+          "poster_sha256": "8c4ccddbbe4fbad54f6e0c5c6ffcbc7a8afd7a30579125f4eb2895a33329da02",
+          "source_grid_sha256": "47d99e3888c34b78245d969df25e83e8c6807b6cf6450f8ce88444e675e9a23c",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.7996310763888889,
+              "result_mae": 1.9779558404558404
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.9156600560897435,
+              "result_mae": 1.9612491096866096
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.9854422631766382,
+              "result_mae": 2.2089960603632477
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.2260934161324786,
+              "result_mae": 2.2910428908475784
+            }
+          ],
+          "bytes": 4427743
+        }
+      ]
+    },
+    {
+      "clip_id": "09_elephant_crossing",
+      "task_id": "09_elephant_crossing__original_nuplan_all_views__seed2026120308",
+      "title": "自车接近并减速：近处大象自然过街",
+      "road": "curve04",
+      "caption": "The video captures a quiet urban street scene, devoid of any significant human activity. The road is flanked by sidewalks on both sides, with buildings lining the street. On the right side, there is a row of brick buildings with multiple windows, some of which are closed. Trees with green foliage are planted along the sidewalk, adding a touch of nature to the urban setting.\n\nOn the left side of the street, there are several modern buildings with large glass windows and metal facades. The architecture suggests a mix of commercial and residential spaces. The street itself is relatively empty, with only a few vehicles visible in the distance.\n\nAs the camera moves forward, a white truck enters the frame from the left side of the street. It drives past the camera at a moderate speed, heading towards the background. The truck's presence adds a dynamic element to the otherwise still scene.\n\nDespite the absence of people, the video conveys a sense of tranquility and orderliness. The overcast sky and muted colors contribute to a calm and subdued atmosphere. The overall impression is one of a peaceful neighborhood street, perhaps during an early morning or late afternoon when the hustle and bustle of daily life has subsided.",
+      "caption_sha256": "c6e4dd4098f243472a2747ca043e0113556b67c04c7c4f4f6efc6957ae3a3619",
+      "seed": 2026120308,
+      "deleted_tracks": 3,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "09_elephant_crossing__original_nuplan_all_views__seed2026120308",
+          "clip_id": "09_elephant_crossing",
+          "seed": 2026120308,
+          "path": "comparisons/local__09_elephant_crossing__original_nuplan_all_views__seed2026120308.mp4",
+          "poster": "posters/local__09_elephant_crossing__original_nuplan_all_views__seed2026120308.jpg",
+          "sha256": "80bee99aa7abe0001d5eacd561826ece62b1f7125140829439db177b43581ca2",
+          "poster_sha256": "60fd71cb374d75c0e596a60abe6615395b6dfdd2ee85b02d2f50eabf24328a1d",
+          "source_grid_sha256": "9afeb1c6ef9b0779d41c70013637b065811d3c0f2a3b4f57fb4f46a18de618a9",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9545255742521368,
+              "result_mae": 1.8274745147792022
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0317558092948718,
+              "result_mae": 1.9478738203347579
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.045291911502849,
+              "result_mae": 2.1504084312678065
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.0278200676638176,
+              "result_mae": 2.160579705306268
+            }
+          ],
+          "bytes": 3442426
+        }
+      ]
+    },
+    {
+      "clip_id": "10_giraffe_crossing",
+      "task_id": "10_giraffe_crossing__original_nuplan_all_views__seed2026120309",
+      "title": "自车接近并减速：近处长颈鹿自然过街",
+      "road": "curve04",
+      "caption": "The video captures a quiet urban street scene, devoid of any significant human activity. The road is flanked by sidewalks on both sides, with buildings lining the street. On the right side, there is a row of brick buildings with multiple windows, some of which are closed. Trees with green foliage are planted along the sidewalk, adding a touch of nature to the urban setting.\n\nOn the left side of the street, there are several modern buildings with large glass windows and metal facades. The architecture suggests a mix of commercial and residential spaces. The street itself is relatively empty, with only a few vehicles visible in the distance.\n\nAs the camera moves forward, a white truck enters the frame from the left side of the street. It drives past the camera at a moderate speed, heading towards the background. The truck's presence adds a dynamic element to the otherwise still scene.\n\nDespite the absence of people, the video conveys a sense of tranquility and orderliness. The overcast sky and muted colors contribute to a calm and subdued atmosphere. The overall impression is one of a peaceful neighborhood street, perhaps during an early morning or late afternoon when the hustle and bustle of daily life has subsided.",
+      "caption_sha256": "c6e4dd4098f243472a2747ca043e0113556b67c04c7c4f4f6efc6957ae3a3619",
+      "seed": 2026120309,
+      "deleted_tracks": 3,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "10_giraffe_crossing__original_nuplan_all_views__seed2026120309",
+          "clip_id": "10_giraffe_crossing",
+          "seed": 2026120309,
+          "path": "comparisons/local__10_giraffe_crossing__original_nuplan_all_views__seed2026120309.mp4",
+          "poster": "posters/local__10_giraffe_crossing__original_nuplan_all_views__seed2026120309.jpg",
+          "sha256": "fcdcd49ba3895a36248ccdf0dc9bf1a53c043e7dec2cfac18de64be61473eda6",
+          "poster_sha256": "ad83c0d62992640a3cdf075e7ae72a27399777778a21a30a3b72b27cf5923dc6",
+          "source_grid_sha256": "415c5e71ff4de87daa1aab215007ffef25617a3abdfa3aba7a6ec852c3968574",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9477886841168092,
+              "result_mae": 1.705519943019943
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0432898192663818,
+              "result_mae": 1.7809912526709402
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.0644770521723648,
+              "result_mae": 1.9259058938746438
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.1195357015669516,
+              "result_mae": 2.0719840633903135
+            }
+          ],
+          "bytes": 3380943
+        }
+      ]
+    },
+    {
+      "clip_id": "11_zebra_roadside",
+      "task_id": "11_zebra_roadside__original_nuplan_all_views__seed2026120310",
+      "title": "自车持续行驶：近处斑马沿路侧行走",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120310,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "11_zebra_roadside__original_nuplan_all_views__seed2026120310",
+          "clip_id": "11_zebra_roadside",
+          "seed": 2026120310,
+          "path": "comparisons/local__11_zebra_roadside__original_nuplan_all_views__seed2026120310.mp4",
+          "poster": "posters/local__11_zebra_roadside__original_nuplan_all_views__seed2026120310.jpg",
+          "sha256": "86c3a77ff374746b19170d9805b27fd698e97ad5d9ba0321801f1744cdbc21a1",
+          "poster_sha256": "21952415ae5d6456cd767f811d013d83fed8406337752cc51e8f0946393e6e32",
+          "source_grid_sha256": "c97743bb2eb28ff6aeb911c4313f0ad721fe7c140bac6c215f579e3dd9083416",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.3828904024216524,
+              "result_mae": 1.6406823139245015
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.5018757790242165,
+              "result_mae": 1.734116809116809
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.5171307425213675,
+              "result_mae": 1.824969395477208
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.4198562143874644,
+              "result_mae": 1.8277939147079771
+            }
+          ],
+          "bytes": 2743139
+        }
+      ]
+    },
+    {
+      "clip_id": "12_horse_roadside",
+      "task_id": "12_horse_roadside__original_nuplan_all_views__seed2026120311",
+      "title": "自车持续行驶：近处马沿路侧行走",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120311,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "12_horse_roadside__original_nuplan_all_views__seed2026120311",
+          "clip_id": "12_horse_roadside",
+          "seed": 2026120311,
+          "path": "comparisons/local__12_horse_roadside__original_nuplan_all_views__seed2026120311.mp4",
+          "poster": "posters/local__12_horse_roadside__original_nuplan_all_views__seed2026120311.jpg",
+          "sha256": "626593d4c47d0c44bf7cecb7f8dd72f76b676cc20ee1c520a3ce4eae71326483",
+          "poster_sha256": "8703d0483deca00d9da9b71b0eb6b09736b4d4b9b07890d24c8c43eafae4b931",
+          "source_grid_sha256": "eb2a67be523850b1f698424d2b9c9fa9a4a00a45bc8345988188618cbd45eb4f",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 1.0420467191951568,
+              "result_mae": 1.875072894408832
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0938824341168092,
+              "result_mae": 1.9362685852920227
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.1381471465455841,
+              "result_mae": 2.0963847711894585
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.8844924100783476,
+              "result_mae": 2.2266220397079772
+            }
+          ],
+          "bytes": 4363011
+        }
+      ]
+    },
+    {
+      "clip_id": "13_pig_roadside",
+      "task_id": "13_pig_roadside__original_nuplan_all_views__seed2026120312",
+      "title": "自车接近：近处小猪沿路侧走动",
+      "road": "curve02",
+      "caption": "The video captures a serene urban street scene, likely filmed from a vehicle's perspective as it travels along a quiet road. The road is marked with clear lane divisions, including a dedicated left-turn lane indicated by white arrows painted on the pavement. The lanes are separated by a dashed white line, and there is a red brick section near the center of the road, possibly a pedestrian crossing or a designated area for cyclists.\n\nOn the left side of the road, there is a sidewalk bordered by a low curb, with some greenery and street lamps visible. A traffic signpost stands near the sidewalk, displaying a warning symbol for pedestrians and cyclists. The signpost is positioned close to the curb, indicating a pedestrian-friendly area.\n\nAs the vehicle progresses, the road curves gently to the right, leading towards an intersection. The intersection is equipped with traffic lights that are currently red, signaling vehicles to stop. Several streetlights are installed along the road, providing illumination for nighttime use. Palm trees and other tropical plants line the sidewalks, adding a touch of nature to the urban setting.\n\nIn the background, modern buildings rise up, including a large, curved building that dominates the skyline. The architecture suggests a contemporary cityscape, possibly in a coastal or tropical region given the presence of palm trees. The sky is partly cloudy, with patches of blue visible, suggesting pleasant weather conditions.\n\nOverall, the video portrays a calm and orderly urban environment, with clear road markings, well-maintained sidewalks, and a blend of natural and architectural elements. The absence of visible traffic and pedestrians contributes to a peaceful ambiance, emphasizing the tranquility of the location.",
+      "caption_sha256": "49001553cc39f2dd5c40cb73389e7f45030c7b15c3ba5c3d104e70ad37c9c742",
+      "seed": 2026120312,
+      "deleted_tracks": 1,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "13_pig_roadside__original_nuplan_all_views__seed2026120312",
+          "clip_id": "13_pig_roadside",
+          "seed": 2026120312,
+          "path": "comparisons/local__13_pig_roadside__original_nuplan_all_views__seed2026120312.mp4",
+          "poster": "posters/local__13_pig_roadside__original_nuplan_all_views__seed2026120312.jpg",
+          "sha256": "84c1bd98db59b15ee465462304128191084904b08b9c35e228381d45c729dbee",
+          "poster_sha256": "c4271a493a8d876ba9539da84e4094f33ad71597d908c8c2fbf72f99abc6a9e1",
+          "source_grid_sha256": "14ceb4cedc8b04dadd3e2a2d0358beb42e9fe8cd6ff9d3e42e13e602ac4dcca0",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.7914129273504273,
+              "result_mae": 1.92619301994302
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.9190115295584046,
+              "result_mae": 2.0173811431623934
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.9904703080484331,
+              "result_mae": 2.2782006766381766
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.2605836004273505,
+              "result_mae": 2.460062210648148
+            }
+          ],
+          "bytes": 4884931
+        }
+      ]
+    },
+    {
+      "clip_id": "14_dog_roadside",
+      "task_id": "14_dog_roadside__original_nuplan_all_views__seed2026120313",
+      "title": "自车持续行驶：近处金毛犬自然小跑",
+      "road": "curve03",
+      "caption": "The video captures a scene on a multi-laned road, viewed from the perspective of a vehicle moving forward. The road is divided into two lanes in each direction, separated by dashed white lines. The asphalt surface appears clean and well-maintained. On the left side of the road, there is a sidewalk bordered by a curb, and beyond it, a grassy area with trees. On the right side, there is a metal railing separating the road from another area.\n\nSeveral vehicles are visible on the road. In the foreground, a red car is traveling ahead, followed closely by an orange bus. Further back, a large truck is also seen moving along the same lane as the red car and bus. To the right of these vehicles, another car is traveling in the adjacent lane. All vehicles are moving in the same direction, and their speeds seem consistent with typical traffic flow.\n\nTraffic lights are present at an intersection in the background. One light is green for the vehicles approaching from the left, while the other light is green for those heading straight ahead. Green pedestrian signals indicate that it is safe for pedestrians to cross at the intersection.\n\nStreet signs are visible on both sides of the road. On the left side, there is a green directional signboard indicating routes for Portscott Rd and Dover Rd with arrows pointing left and straight, respectively. On the right side, a blue signboard indicates a bus stop with the word \"BUS\" written on it. Additional signs inform drivers about the 70 km/h speed limit for buses and trucks.\n\nTrees line both sides of the road, providing shade and contributing to a pleasant urban environment. The sky is partly cloudy, with patches of blue visible through the clouds, suggesting pleasant weather conditions. The overall atmosphere of the video suggests a calm and orderly urban setting with moderate traffic.",
+      "caption_sha256": "280fd4b7fb6de5559eccd3d0b86c48839889ab93e2997af3cd2c81c1ff1d3ba7",
+      "seed": 2026120313,
+      "deleted_tracks": 5,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "14_dog_roadside__original_nuplan_all_views__seed2026120313",
+          "clip_id": "14_dog_roadside",
+          "seed": 2026120313,
+          "path": "comparisons/local__14_dog_roadside__original_nuplan_all_views__seed2026120313.mp4",
+          "poster": "posters/local__14_dog_roadside__original_nuplan_all_views__seed2026120313.jpg",
+          "sha256": "cd5998afcc9d520461689605b2a0d31275172aa9bb2add60e1481a89011d7026",
+          "poster_sha256": "f0f45d960ca85c115cdc238526cc1fece7f96bacd9dbee00ae9f1860fd1cb929",
+          "source_grid_sha256": "9e4632b78d2890fd23802e54f5cc7284f28845fcbd46ca50a9a2132043927406",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 1.7948272792022792,
+              "result_mae": 2.15123530982906
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.7493684339387465,
+              "result_mae": 2.181364627849003
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.7804648548789175,
+              "result_mae": 2.386019297542735
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.4225065660612535,
+              "result_mae": 2.3730947293447295
+            }
+          ],
+          "bytes": 5684773
+        }
+      ]
+    },
+    {
+      "clip_id": "15_mattress_city",
+      "task_id": "15_mattress_city__original_nuplan_all_views__seed2026120314",
+      "title": "城市跟车：单床垫滑落",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120314,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "15_mattress_city__original_nuplan_all_views__seed2026120314",
+          "clip_id": "15_mattress_city",
+          "seed": 2026120314,
+          "path": "comparisons/local__15_mattress_city__original_nuplan_all_views__seed2026120314.mp4",
+          "poster": "posters/local__15_mattress_city__original_nuplan_all_views__seed2026120314.jpg",
+          "sha256": "275d3d283fa789a1aecf9fa10fe012404b59a36cd81b39e43afdcb5aa53a45ad",
+          "poster_sha256": "b0d60a060852cbde9dba986dc9a1f295a48dbfee55472c472425d9afcb72e5a1",
+          "source_grid_sha256": "cd581ac6dbb4e01975dac20b2e9a62a1aae401055af198cf6c2d537d7a200750",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.9704744257478632,
+              "result_mae": 1.8600171385327635
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.1402583021723647,
+              "result_mae": 1.9348524305555554
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.179329148860399,
+              "result_mae": 2.0621733662749286
+            },
+            {
+              "frame": 56,
+              "control_mae": 1.2518891337250713,
+              "result_mae": 2.0682720129985754
+            }
+          ],
+          "bytes": 4679758
+        }
+      ]
+    },
+    {
+      "clip_id": "16_mattress_suburban",
+      "task_id": "16_mattress_suburban__original_nuplan_all_views__seed2026120315",
+      "title": "郊区跟车：床垫滑落后留在路面",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120315,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "16_mattress_suburban__original_nuplan_all_views__seed2026120315",
+          "clip_id": "16_mattress_suburban",
+          "seed": 2026120315,
+          "path": "comparisons/local__16_mattress_suburban__original_nuplan_all_views__seed2026120315.mp4",
+          "poster": "posters/local__16_mattress_suburban__original_nuplan_all_views__seed2026120315.jpg",
+          "sha256": "d0366ce4701d7cd1b51d2756d951499bc37fedc0a2ad805f87df5c9d773568bb",
+          "poster_sha256": "0e8e8588650cac8227bc0f5b9a9fc23324c3bf6c04e167aa51e3549cbad31cf1",
+          "source_grid_sha256": "78537d9efe95ff4bbe0f489316b9a7336d6d7cf5459aa0a2d205a0ec42a98418",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.38945868945868944,
+              "result_mae": 1.7322799813034189
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.43903801638176637,
+              "result_mae": 1.7596565616096866
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.44776253116096865,
+              "result_mae": 1.861184561965812
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.425699452457265,
+              "result_mae": 1.9160061654202278
+            }
+          ],
+          "bytes": 2874766
+        }
+      ]
+    },
+    {
+      "clip_id": "17_ladder_city",
+      "task_id": "17_ladder_city__original_nuplan_all_views__seed2026120316",
+      "title": "相邻车道跟车：梯子整体滑落",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120316,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "17_ladder_city__original_nuplan_all_views__seed2026120316",
+          "clip_id": "17_ladder_city",
+          "seed": 2026120316,
+          "path": "comparisons/local__17_ladder_city__original_nuplan_all_views__seed2026120316.mp4",
+          "poster": "posters/local__17_ladder_city__original_nuplan_all_views__seed2026120316.jpg",
+          "sha256": "e01ad56e6e27da35f5dfda039370123b728a5699c0e0e384f84e78260f62721e",
+          "poster_sha256": "5295826b6a9dbec23a5d6f1a6516746bde93ae1d44860ebe49c6be42541b8796",
+          "source_grid_sha256": "f5c379a653b04909642fdbbd100a15b294dc37ee2506037a8631ee08c9ac3a04",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 1.037654691951567,
+              "result_mae": 1.6072449252136751
+            },
+            {
+              "frame": 28,
+              "control_mae": 1.0926065037393162,
+              "result_mae": 1.753114983974359
+            },
+            {
+              "frame": 29,
+              "control_mae": 1.1273181534900285,
+              "result_mae": 1.9377520699786326
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.8770621883903134,
+              "result_mae": 1.8879985754985755
+            }
+          ],
+          "bytes": 3959782
+        }
+      ]
+    },
+    {
+      "clip_id": "18_ladder_suburban",
+      "task_id": "18_ladder_suburban__original_nuplan_all_views__seed2026120317",
+      "title": "道路跟车：梯子脱离车顶",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120317,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": [
+        {
+          "source": "local",
+          "task_id": "18_ladder_suburban__original_nuplan_all_views__seed2026120317",
+          "clip_id": "18_ladder_suburban",
+          "seed": 2026120317,
+          "path": "comparisons/local__18_ladder_suburban__original_nuplan_all_views__seed2026120317.mp4",
+          "poster": "posters/local__18_ladder_suburban__original_nuplan_all_views__seed2026120317.jpg",
+          "sha256": "f5f51e71b519203dde75510f682b49117d4d177cc7cc688e2041c236f466d7df",
+          "poster_sha256": "41caabbc37f597bb1c0297e1fc4bc2508af15b3ab1a6848ba6319660ac3b6da2",
+          "source_grid_sha256": "a67bf1e28f85f5a1dd6cf6b92bde03876c4b8d32e818b04587018320eea4e0f4",
+          "frames": 57,
+          "fps": 8,
+          "width": 2496,
+          "height": 520,
+          "artifacts_checked": 18,
+          "controls_checked": 342,
+          "pixel_alignment_checks": [
+            {
+              "frame": 0,
+              "control_mae": 0.39648993945868943,
+              "result_mae": 1.7447755297364673
+            },
+            {
+              "frame": 28,
+              "control_mae": 0.43568821225071225,
+              "result_mae": 1.7465884303774928
+            },
+            {
+              "frame": 29,
+              "control_mae": 0.44573317307692306,
+              "result_mae": 1.8248575498575499
+            },
+            {
+              "frame": 56,
+              "control_mae": 0.4289084757834758,
+              "result_mae": 1.90548989494302
+            }
+          ],
+          "bytes": 3121889
+        }
+      ]
+    },
+    {
+      "clip_id": "19_tire_detach",
+      "task_id": "19_tire_detach__original_nuplan_all_views__seed2026120318",
+      "title": "相邻车道跟车：后挂备胎脱落",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120318,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "20_barrel_drop",
+      "task_id": "20_barrel_drop__original_nuplan_all_views__seed2026120319",
+      "title": "跟随载桶货车：一个桶掉落",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120319,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "21_dumper_drive",
+      "task_id": "21_dumper_drive__original_nuplan_all_views__seed2026120320",
+      "title": "铰接自卸车相邻车道行驶",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120320,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "22_mixer_drive",
+      "task_id": "22_mixer_drive__original_nuplan_all_views__seed2026120321",
+      "title": "混凝土搅拌车同向行驶",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120321,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "23_grader_pass",
+      "task_id": "23_grader_pass__original_nuplan_all_views__seed2026120322",
+      "title": "自车驶过路侧平地机",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120322,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "24_telehandler_pass",
+      "task_id": "24_telehandler_pass__original_nuplan_all_views__seed2026120323",
+      "title": "自车驶过伸缩臂叉装车",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120323,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "25_roller_pass",
+      "task_id": "25_roller_pass__original_nuplan_all_views__seed2026120324",
+      "title": "自车驶过压路机",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120324,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "26_skidsteer_pass",
+      "task_id": "26_skidsteer_pass__original_nuplan_all_views__seed2026120325",
+      "title": "自车驶过小型履带装载机",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120325,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "27_cone_strip",
+      "task_id": "27_cone_strip__original_nuplan_all_views__seed2026120326",
+      "title": "驶过锥桶施工带",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120326,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "28_white_barriers",
+      "task_id": "28_white_barriers__original_nuplan_all_views__seed2026120327",
+      "title": "驶过白色水马隔离带",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120327,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "29_yellow_fence",
+      "task_id": "29_yellow_fence__original_nuplan_all_views__seed2026120328",
+      "title": "驶过黄色网栏围挡",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120328,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "30_mesh_trench",
+      "task_id": "30_mesh_trench__original_nuplan_all_views__seed2026120329",
+      "title": "驶过围网与锥桶维修区",
+      "road": "fast04",
+      "caption": "The video captures a serene suburban street under an overcast sky, with a gentle breeze rustling through the trees lining both sides of the road. The road is paved and marked with clear lane divisions, including a dashed yellow line separating opposing traffic flows. On the right side of the road, there is a sidewalk bordered by young trees planted in small landscaped beds, adding a touch of greenery to the urban environment. Streetlights stand evenly spaced along the sidewalk, providing illumination for evening hours.\n\nA red pickup truck is parked on the right side of the road, partially obstructing the view of the sidewalk. The truck appears stationary, suggesting it might belong to someone living nearby or visiting. Further down the road, a few more buildings can be seen in the distance, indicating a residential area. The sky is filled with thick clouds, casting a soft, diffused light over the scene, which enhances the tranquil atmosphere.\n\nAs the camera moves forward, it reveals more of the road ahead, which curves gently to the right. The curve invites the viewer to imagine continuing their journey along this peaceful stretch of suburban life. The overall ambiance is calm and quiet, with no visible signs of congestion or activity, emphasizing the tranquility of the neighborhood.",
+      "caption_sha256": "cde4c53ec8c60684a7e435a36a193aafd0d5bf897612f7f3f0a49ac98acfd568",
+      "seed": 2026120329,
+      "deleted_tracks": 6,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "31_excavator_soil",
+      "task_id": "31_excavator_soil__original_nuplan_all_views__seed2026120330",
+      "title": "驶过挖掘机与土堆施工区",
+      "road": "fast01",
+      "caption": "The video captures a bustling urban street scene, likely in Las Vegas, given the prominent MGM Grand hotel and casino signage visible on the right side of the frame. The road is wide and divided into multiple lanes, with vehicles traveling in both directions. Traffic appears moderate, with cars and taxis moving steadily along the road.\n\nOn the left side of the street, there are tall palm trees lining the sidewalk, adding a tropical ambiance to the cityscape. Buildings with large advertisements and signs dominate the skyline, including one for MGM Grand and another for Circus Circus. The advertisements feature bright colors and eye-catching fonts, typical of Las Vegas casinos.\n\nPedestrians can be seen walking along the sidewalks, some heading towards the casinos while others are strolling leisurely. A few individuals appear to be tourists exploring the area. The sky is clear and sunny, indicating favorable weather conditions.\n\nIn the foreground, a silver sedan is parked on the right side of the road, partially obstructing the view of the sidewalk. Further down the street, more cars and taxis continue to move forward, maintaining a steady pace. The overall atmosphere suggests a lively and energetic environment characteristic of Las Vegas nightlife.",
+      "caption_sha256": "28f2a67a3c9dd30af8052c357473a120552fbb1c94638f7815bd486faf3ead1c",
+      "seed": 2026120330,
+      "deleted_tracks": 97,
+      "added_tracks": 1,
+      "results": []
+    },
+    {
+      "clip_id": "32_orange_rail",
+      "task_id": "32_orange_rail__original_nuplan_all_views__seed2026120331",
+      "title": "驶过橙色镂空栏杆施工带",
+      "road": "fast03",
+      "caption": "The video captures a bustling urban scene on a wide avenue, likely in Las Vegas, given the iconic buildings and advertisements visible. The sky is overcast, suggesting cloudy weather conditions. The avenue is lined with tall palm trees and features a prominent clock tower on the left side, adding to the city's distinctive skyline.\n\nNumerous vehicles populate the avenue, including cars, buses, and taxis. Among these, a large double-decker bus dominates the right side of the road, its rear lights illuminated as it appears to be either arriving at or departing from a terminal. Adjacent to the bus, there is a billboard advertising \"Mirage Las Vegas Resort,\" indicating the location's famous resort complex. The billboard's vibrant colors stand out against the muted tones of the surroundings.\n\nTraffic flows smoothly, with vehicles maintaining moderate speeds. A black sedan passes by on the left, while other cars navigate the avenue in the opposite direction. Pedestrian activity is minimal, but a few individuals can be seen walking along the sidewalks near the bus stop.\n\nAdvertisements and billboards dominate the backdrop, with slogans such as \"LOVE\" and \"Mirage Las Vegas Resort\" prominently displayed. The architecture of the buildings includes classical styles with ornate facades, contributing to the glamorous ambiance of the city. The overall atmosphere conveys a sense of metropolitan vibrancy and sophistication, characteristic of Las Vegas.",
+      "caption_sha256": "e1ac93098582f49fa7d88b2159e7d263e9f9847d0e16c614c4a693df85d27841",
+      "seed": 2026120331,
+      "deleted_tracks": 89,
+      "added_tracks": 1,
+      "results": []
+    }
+  ]
+}
