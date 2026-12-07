@@ -160,46 +160,6 @@
             }
           ],
           "bytes": 3542064
-        },
-        {
-          "source": "dlc",
-          "task_id": "01_raincoat_crossing__original_nuplan_all_views__seed2026120300",
-          "clip_id": "01_raincoat_crossing",
-          "seed": 2026120300,
-          "path": "comparisons/dlc__01_raincoat_crossing__original_nuplan_all_views__seed2026120300.mp4",
-          "poster": "posters/dlc__01_raincoat_crossing__original_nuplan_all_views__seed2026120300.jpg",
-          "sha256": "f7dd9bd1d7a268c71dba32030b2941e17c12e7c179948e5a7d5d7a113f829443",
-          "poster_sha256": "a51276667e4658a5cd2546bfe9f1c5965304eebd6f43a3f364f75e7865acb372",
-          "source_grid_sha256": "a28390a4e1681606d8311abc37a2fc27ee25f25b80d8f33722cc24614743a797",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9567674946581196,
-              "result_mae": 1.861040442485755
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0503177305911682,
-              "result_mae": 1.880809294871795
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.0675753427706554,
-              "result_mae": 1.9721170539529915
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.0858312188390313,
-              "result_mae": 2.1249009526353277
-            }
-          ],
-          "bytes": 3538728
         }
       ]
     },
@@ -253,46 +213,6 @@
             }
           ],
           "bytes": 4234383
-        },
-        {
-          "source": "dlc",
-          "task_id": "02_firefighter_roadside__original_nuplan_all_views__seed2026120301",
-          "clip_id": "02_firefighter_roadside",
-          "seed": 2026120301,
-          "path": "comparisons/dlc__02_firefighter_roadside__original_nuplan_all_views__seed2026120301.mp4",
-          "poster": "posters/dlc__02_firefighter_roadside__original_nuplan_all_views__seed2026120301.jpg",
-          "sha256": "2cab03608e9f6e160321e70c4bf7fa9f886ea3be8f4cde8a2e89297f3c3cc0ad",
-          "poster_sha256": "8d9e81251aa71648120ecbabc0cd4671a5d1460714fb57f78d887ae5ff6b5486",
-          "source_grid_sha256": "b0338456ab150a0b2814cd8313b45a6bd43afb2fa36b5251e2eca4294cb9976c",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0547403623575498,
-              "result_mae": 1.789770855591168
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0581224403490028,
-              "result_mae": 1.8314375222578347
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.121382545405983,
-              "result_mae": 1.9594868456196581
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8838897792022792,
-              "result_mae": 2.0592258725071226
-            }
-          ],
-          "bytes": 4233810
         }
       ]
     },
@@ -346,46 +266,6 @@
             }
           ],
           "bytes": 4772876
-        },
-        {
-          "source": "dlc",
-          "task_id": "03_officer_wave__original_nuplan_all_views__seed2026120302",
-          "clip_id": "03_officer_wave",
-          "seed": 2026120302,
-          "path": "comparisons/dlc__03_officer_wave__original_nuplan_all_views__seed2026120302.mp4",
-          "poster": "posters/dlc__03_officer_wave__original_nuplan_all_views__seed2026120302.jpg",
-          "sha256": "3f3ec8332483cf61a37f84cddf9ebd7fc1f1a6e662b11263d784aa3fa014a063",
-          "poster_sha256": "fa2c0d8964e7af6d88320143e436b7069f695fb18301f08951c9c0a9257bb64a",
-          "source_grid_sha256": "87b46ffed9df0c17de2a4f7cfd34a02a2db613c301dd04ffbea4e108e7205845",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9784994880698006,
-              "result_mae": 1.911121127136752
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.149402933582621,
-              "result_mae": 2.021085403311966
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1797464832621083,
-              "result_mae": 2.1689197159900284
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2369786102207978,
-              "result_mae": 2.243203013710826
-            }
-          ],
-          "bytes": 4772151
         }
       ]
     },
@@ -439,46 +319,6 @@
             }
           ],
           "bytes": 2816813
-        },
-        {
-          "source": "dlc",
-          "task_id": "04_worker_roadside__original_nuplan_all_views__seed2026120303",
-          "clip_id": "04_worker_roadside",
-          "seed": 2026120303,
-          "path": "comparisons/dlc__04_worker_roadside__original_nuplan_all_views__seed2026120303.mp4",
-          "poster": "posters/dlc__04_worker_roadside__original_nuplan_all_views__seed2026120303.jpg",
-          "sha256": "784b07d65477b24bff7c4eac9c32d93388d1e72fff04fa0bf5dbc6a7c13cdf40",
-          "poster_sha256": "c6bdb035187a904aa9991eeefbddc70ff043616f31779c2c7003a0c41c80ce0c",
-          "source_grid_sha256": "08f5fe2de1b0c52e2c29d214448bc1b8703279533d4bc3c47b2fa97b3f0474f3",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.38430600071225074,
-              "result_mae": 1.6909827946937321
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.501994301994302,
-              "result_mae": 1.732359553062678
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5070896768162393,
-              "result_mae": 1.7986723201566952
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.4215706241096866,
-              "result_mae": 1.8581808671652422
-            }
-          ],
-          "bytes": 2816845
         }
       ]
     },
@@ -532,46 +372,6 @@
             }
           ],
           "bytes": 5222270
-        },
-        {
-          "source": "dlc",
-          "task_id": "05_two_people_separated__original_nuplan_all_views__seed2026120304",
-          "clip_id": "05_two_people_separated",
-          "seed": 2026120304,
-          "path": "comparisons/dlc__05_two_people_separated__original_nuplan_all_views__seed2026120304.mp4",
-          "poster": "posters/dlc__05_two_people_separated__original_nuplan_all_views__seed2026120304.jpg",
-          "sha256": "5bcfa043c942117a31711e5364631525c07251dda4d05c9df2e9775bc590968d",
-          "poster_sha256": "bf43a973d17325ad84d0d3946be4a60ace4ae35e77a7f6ade63f3c13aefcdc99",
-          "source_grid_sha256": "92a8c45d5afe0e03633ffb250df234e3b0121608d106eebe3f76dabc3becf031",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.7853421029202279,
-              "result_mae": 2.011482260505698
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.7538511618589743,
-              "result_mae": 2.1989839298433047
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.7351412259615384,
-              "result_mae": 2.030896656873219
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.4211733217592593,
-              "result_mae": 1.8919443331552706
-            }
-          ],
-          "bytes": 5224087
         }
       ]
     },
@@ -625,46 +425,6 @@
             }
           ],
           "bytes": 3434283
-        },
-        {
-          "source": "dlc",
-          "task_id": "06_person_dog_roadside__original_nuplan_all_views__seed2026120305",
-          "clip_id": "06_person_dog_roadside",
-          "seed": 2026120305,
-          "path": "comparisons/dlc__06_person_dog_roadside__original_nuplan_all_views__seed2026120305.mp4",
-          "poster": "posters/dlc__06_person_dog_roadside__original_nuplan_all_views__seed2026120305.jpg",
-          "sha256": "756bd5b1440fb8b3b8e91c16eafb72e4cadef35ce302f32ac0d1677ff3d0b1f1",
-          "poster_sha256": "76146be0d0063a1d09454cbbab3510872b998b91431f38d2f1604785764e5b91",
-          "source_grid_sha256": "712cb8d9efc58637848a74955d23f713dac379367c0f79c3418d2791932ddf02",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9634275952635327,
-              "result_mae": 1.8928886217948717
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0902738826566951,
-              "result_mae": 1.8896751469017095
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1100371705840455,
-              "result_mae": 2.0210653712606836
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.0710681534900286,
-              "result_mae": 2.2278022613960116
-            }
-          ],
-          "bytes": 3437368
         }
       ]
     },
@@ -718,46 +478,6 @@
             }
           ],
           "bytes": 4660117
-        },
-        {
-          "source": "dlc",
-          "task_id": "07_jogger_roadside__original_nuplan_all_views__seed2026120306",
-          "clip_id": "07_jogger_roadside",
-          "seed": 2026120306,
-          "path": "comparisons/dlc__07_jogger_roadside__original_nuplan_all_views__seed2026120306.mp4",
-          "poster": "posters/dlc__07_jogger_roadside__original_nuplan_all_views__seed2026120306.jpg",
-          "sha256": "844eaa00cf20ec119914b8883cb25ca5370989f014ba5a857923341267ee545d",
-          "poster_sha256": "5ad75a7af495942bc5a9226ab0577705b96dedfb0dfd2e5bec684d3aaa8dd867",
-          "source_grid_sha256": "f93bc4b553c724152f785d2c3c6e51a624fe2057b16cc917e1ca91283c02aa1c",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9740317841880342,
-              "result_mae": 1.8653423254985755
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1704733128561253,
-              "result_mae": 2.281065816417379
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1551643741096866,
-              "result_mae": 2.0657496438746437
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2455322961182336,
-              "result_mae": 2.2753856169871796
-            }
-          ],
-          "bytes": 4659534
         }
       ]
     },
@@ -811,46 +531,6 @@
             }
           ],
           "bytes": 4427743
-        },
-        {
-          "source": "dlc",
-          "task_id": "08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307",
-          "clip_id": "08_raincoat_reverse_crossing",
-          "seed": 2026120307,
-          "path": "comparisons/dlc__08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307.mp4",
-          "poster": "posters/dlc__08_raincoat_reverse_crossing__original_nuplan_all_views__seed2026120307.jpg",
-          "sha256": "d6ff2e29d81adf058bd7be9d82c5c8d5676cbe50765e9baabdbaac28d7e6a39d",
-          "poster_sha256": "0608b25e4c56a40c56c2b961e34a37b2e646e19945fc955766e0fc429df68dae",
-          "source_grid_sha256": "47d99e3888c34b78245d969df25e83e8c6807b6cf6450f8ce88444e675e9a23c",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.8011446091524217,
-              "result_mae": 1.9796485487891737
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.9150451834045584,
-              "result_mae": 1.9618968126780627
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.9846793758903134,
-              "result_mae": 2.2053068242521365
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2338324652777777,
-              "result_mae": 2.2909277065527065
-            }
-          ],
-          "bytes": 4427826
         }
       ]
     },
@@ -904,46 +584,6 @@
             }
           ],
           "bytes": 3442426
-        },
-        {
-          "source": "dlc",
-          "task_id": "09_elephant_crossing__original_nuplan_all_views__seed2026120308",
-          "clip_id": "09_elephant_crossing",
-          "seed": 2026120308,
-          "path": "comparisons/dlc__09_elephant_crossing__original_nuplan_all_views__seed2026120308.mp4",
-          "poster": "posters/dlc__09_elephant_crossing__original_nuplan_all_views__seed2026120308.jpg",
-          "sha256": "736eda96fd9971d5a8343db280b8e81201451ffa9a3519fab6ce77f70094a7fa",
-          "poster_sha256": "c5c5a65c250f7667f8b7eb7be1625743e7262f6bb3dd9b5d73b7858c43bf8949",
-          "source_grid_sha256": "9afeb1c6ef9b0779d41c70013637b065811d3c0f2a3b4f57fb4f46a18de618a9",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9541800213675213,
-              "result_mae": 1.823518741096866
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0330551103988603,
-              "result_mae": 1.9463063123219373
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.047082554309117,
-              "result_mae": 2.1485020477207977
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.0297047498219374,
-              "result_mae": 2.157679509437322
-            }
-          ],
-          "bytes": 3445154
         }
       ]
     },
@@ -997,46 +637,6 @@
             }
           ],
           "bytes": 3380943
-        },
-        {
-          "source": "dlc",
-          "task_id": "10_giraffe_crossing__original_nuplan_all_views__seed2026120309",
-          "clip_id": "10_giraffe_crossing",
-          "seed": 2026120309,
-          "path": "comparisons/dlc__10_giraffe_crossing__original_nuplan_all_views__seed2026120309.mp4",
-          "poster": "posters/dlc__10_giraffe_crossing__original_nuplan_all_views__seed2026120309.jpg",
-          "sha256": "5b2a9ee4b10456375208877ac4a0414dddc9d31df798399b1e1f0d0fec8dba6a",
-          "poster_sha256": "52eb02fa658b7c9e25edd69dce30c5aafc050da132346d862d2ba18912f0b43e",
-          "source_grid_sha256": "415c5e71ff4de87daa1aab215007ffef25617a3abdfa3aba7a6ec852c3968574",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9485031606125356,
-              "result_mae": 1.708665531517094
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.042279313568376,
-              "result_mae": 1.7818287037037037
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.0678034855769232,
-              "result_mae": 1.9279525017806267
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.1158971020299144,
-              "result_mae": 2.0736611912393164
-            }
-          ],
-          "bytes": 3377960
         }
       ]
     },
@@ -1090,46 +690,6 @@
             }
           ],
           "bytes": 2743139
-        },
-        {
-          "source": "dlc",
-          "task_id": "11_zebra_roadside__original_nuplan_all_views__seed2026120310",
-          "clip_id": "11_zebra_roadside",
-          "seed": 2026120310,
-          "path": "comparisons/dlc__11_zebra_roadside__original_nuplan_all_views__seed2026120310.mp4",
-          "poster": "posters/dlc__11_zebra_roadside__original_nuplan_all_views__seed2026120310.jpg",
-          "sha256": "32a88e53e6c0d5faab684f7626c8fe67f54219b4e9edeb79a544f87bd9b88f67",
-          "poster_sha256": "1949e7720b070d93e2990dbd452252fe1e12ac7b07f339b968b906f29cac7b6b",
-          "source_grid_sha256": "c97743bb2eb28ff6aeb911c4313f0ad721fe7c140bac6c215f579e3dd9083416",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.38353921830484333,
-              "result_mae": 1.6435680422008547
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.5031678463319088,
-              "result_mae": 1.7344150641025642
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5202935808404558,
-              "result_mae": 1.826840722934473
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.4180260639245014,
-              "result_mae": 1.8266370637464386
-            }
-          ],
-          "bytes": 2743209
         }
       ]
     },
@@ -1183,46 +743,6 @@
             }
           ],
           "bytes": 4363011
-        },
-        {
-          "source": "dlc",
-          "task_id": "12_horse_roadside__original_nuplan_all_views__seed2026120311",
-          "clip_id": "12_horse_roadside",
-          "seed": 2026120311,
-          "path": "comparisons/dlc__12_horse_roadside__original_nuplan_all_views__seed2026120311.mp4",
-          "poster": "posters/dlc__12_horse_roadside__original_nuplan_all_views__seed2026120311.jpg",
-          "sha256": "9d4404c598425f84cb172143951dcefba6dd1c472f50d6e03de3ac605d296f61",
-          "poster_sha256": "d2d8f6ced07d699cedf5322658b2935f14dcc6d58dc8e42f6cd1ffde721f7e18",
-          "source_grid_sha256": "eb2a67be523850b1f698424d2b9c9fa9a4a00a45bc8345988188618cbd45eb4f",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0424223201566951,
-              "result_mae": 1.8758413461538461
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0904424857549857,
-              "result_mae": 1.9383074029558405
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1407963853276353,
-              "result_mae": 2.10415442485755
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8834257033475783,
-              "result_mae": 2.23228443287037
-            }
-          ],
-          "bytes": 4364493
         }
       ]
     },
@@ -1276,46 +796,6 @@
             }
           ],
           "bytes": 4884931
-        },
-        {
-          "source": "dlc",
-          "task_id": "13_pig_roadside__original_nuplan_all_views__seed2026120312",
-          "clip_id": "13_pig_roadside",
-          "seed": 2026120312,
-          "path": "comparisons/dlc__13_pig_roadside__original_nuplan_all_views__seed2026120312.mp4",
-          "poster": "posters/dlc__13_pig_roadside__original_nuplan_all_views__seed2026120312.jpg",
-          "sha256": "7ba16421037b873d99e053cfa30c53596b2129172a891598621deec70efabe78",
-          "poster_sha256": "398a3307a938070da30b2b82d8fff6ace41a69621f70893b5ae913deb8a4b81b",
-          "source_grid_sha256": "14ceb4cedc8b04dadd3e2a2d0358beb42e9fe8cd6ff9d3e42e13e602ac4dcca0",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.791796875,
-              "result_mae": 1.923816996082621
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.9189386351495726,
-              "result_mae": 2.0166060140669515
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.9903083823005698,
-              "result_mae": 2.279196158297721
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2602174590455841,
-              "result_mae": 2.4524533698361823
-            }
-          ],
-          "bytes": 4885050
         }
       ]
     },
@@ -1369,46 +849,6 @@
             }
           ],
           "bytes": 5684773
-        },
-        {
-          "source": "dlc",
-          "task_id": "14_dog_roadside__original_nuplan_all_views__seed2026120313",
-          "clip_id": "14_dog_roadside",
-          "seed": 2026120313,
-          "path": "comparisons/dlc__14_dog_roadside__original_nuplan_all_views__seed2026120313.mp4",
-          "poster": "posters/dlc__14_dog_roadside__original_nuplan_all_views__seed2026120313.jpg",
-          "sha256": "ab325c3d18340a01a4ef199bcc53d5ad6a753e09f62e6807395fd4ce4afb3b55",
-          "poster_sha256": "debc7fd80a6ac68e68d158b2c20bad7b0f545146e88bece774e347ee732f9b49",
-          "source_grid_sha256": "9e4632b78d2890fd23802e54f5cc7284f28845fcbd46ca50a9a2132043927406",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.7944967503561253,
-              "result_mae": 2.1504468260327636
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.7484937010327635,
-              "result_mae": 2.1780048076923078
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.7786319221866096,
-              "result_mae": 2.3907112491096867
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.4221599002849004,
-              "result_mae": 2.3713068687678063
-            }
-          ],
-          "bytes": 5682888
         }
       ]
     },
@@ -1462,46 +902,6 @@
             }
           ],
           "bytes": 4679758
-        },
-        {
-          "source": "dlc",
-          "task_id": "15_mattress_city__original_nuplan_all_views__seed2026120314",
-          "clip_id": "15_mattress_city",
-          "seed": 2026120314,
-          "path": "comparisons/dlc__15_mattress_city__original_nuplan_all_views__seed2026120314.mp4",
-          "poster": "posters/dlc__15_mattress_city__original_nuplan_all_views__seed2026120314.jpg",
-          "sha256": "d7cdd1da195999b163011d116a7e9b47ac8e7ea6bc2d488c91c5670632843470",
-          "poster_sha256": "ada84618ff0e0422a11729cd94258ee43803578f98c7ed35d2ceba27c0ae0d24",
-          "source_grid_sha256": "cd581ac6dbb4e01975dac20b2e9a62a1aae401055af198cf6c2d537d7a200750",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9684945913461539,
-              "result_mae": 1.8579121038105413
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1424228766025641,
-              "result_mae": 1.936511752136752
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1810713808760684,
-              "result_mae": 2.0632879273504274
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2482772435897436,
-              "result_mae": 2.0717876379985753
-            }
-          ],
-          "bytes": 4681362
         }
       ]
     },
@@ -1555,46 +955,6 @@
             }
           ],
           "bytes": 2874766
-        },
-        {
-          "source": "dlc",
-          "task_id": "16_mattress_suburban__original_nuplan_all_views__seed2026120315",
-          "clip_id": "16_mattress_suburban",
-          "seed": 2026120315,
-          "path": "comparisons/dlc__16_mattress_suburban__original_nuplan_all_views__seed2026120315.mp4",
-          "poster": "posters/dlc__16_mattress_suburban__original_nuplan_all_views__seed2026120315.jpg",
-          "sha256": "22093146a2ce294ce71f6a6e76df581f886715f79706315032dcffec67b3a2c3",
-          "poster_sha256": "8c8656ac4798c5e29f6f2b5f989601f229ef89ef81050eb4e66467e7af0ced80",
-          "source_grid_sha256": "78537d9efe95ff4bbe0f489316b9a7336d6d7cf5459aa0a2d205a0ec42a98418",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.39086427172364674,
-              "result_mae": 1.7310313167735043
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.43862346420940174,
-              "result_mae": 1.7553925169159543
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.44925714476495726,
-              "result_mae": 1.8635260861823362
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.4263504941239316,
-              "result_mae": 1.9096081508190883
-            }
-          ],
-          "bytes": 2873662
         }
       ]
     },
@@ -1648,46 +1008,6 @@
             }
           ],
           "bytes": 3959782
-        },
-        {
-          "source": "dlc",
-          "task_id": "17_ladder_city__original_nuplan_all_views__seed2026120316",
-          "clip_id": "17_ladder_city",
-          "seed": 2026120316,
-          "path": "comparisons/dlc__17_ladder_city__original_nuplan_all_views__seed2026120316.mp4",
-          "poster": "posters/dlc__17_ladder_city__original_nuplan_all_views__seed2026120316.jpg",
-          "sha256": "94341bb409082b02100515bca8bf15fa44bb7ba082bc51fe0a643554ba8aa951",
-          "poster_sha256": "c742e6f871964473fa8873b1e10d8b1e4e536b05e02254d120cb3bc156e3ecf8",
-          "source_grid_sha256": "f5c379a653b04909642fdbbd100a15b294dc37ee2506037a8631ee08c9ac3a04",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0372195512820512,
-              "result_mae": 1.6101645966880342
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0943915820868946,
-              "result_mae": 1.7517644898504274
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1282557647792022,
-              "result_mae": 1.935123976139601
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8792184161324786,
-              "result_mae": 1.8866931534900284
-            }
-          ],
-          "bytes": 3960887
         }
       ]
     },
@@ -1741,46 +1061,6 @@
             }
           ],
           "bytes": 3121889
-        },
-        {
-          "source": "dlc",
-          "task_id": "18_ladder_suburban__original_nuplan_all_views__seed2026120317",
-          "clip_id": "18_ladder_suburban",
-          "seed": 2026120317,
-          "path": "comparisons/dlc__18_ladder_suburban__original_nuplan_all_views__seed2026120317.mp4",
-          "poster": "posters/dlc__18_ladder_suburban__original_nuplan_all_views__seed2026120317.jpg",
-          "sha256": "1a9dcefa63ac80bb5cda56804da1354bcb9c5437ec86fc54c82300f00f33fe63",
-          "poster_sha256": "642c518f3e477909bae0f456b33d0068245e5d82660936c60eeecd10979d0437",
-          "source_grid_sha256": "a67bf1e28f85f5a1dd6cf6b92bde03876c4b8d32e818b04587018320eea4e0f4",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.39556568287037036,
-              "result_mae": 1.7466624376780626
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.43730524394586895,
-              "result_mae": 1.7504050925925927
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.44720664173789176,
-              "result_mae": 1.8259498530982905
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.43065738514957264,
-              "result_mae": 1.9018051103988605
-            }
-          ],
-          "bytes": 3120868
         }
       ]
     },
@@ -1834,46 +1114,6 @@
             }
           ],
           "bytes": 4624510
-        },
-        {
-          "source": "dlc",
-          "task_id": "19_tire_detach__original_nuplan_all_views__seed2026120318",
-          "clip_id": "19_tire_detach",
-          "seed": 2026120318,
-          "path": "comparisons/dlc__19_tire_detach__original_nuplan_all_views__seed2026120318.mp4",
-          "poster": "posters/dlc__19_tire_detach__original_nuplan_all_views__seed2026120318.jpg",
-          "sha256": "0cc6d05003804f0363b4a1096eeb2b398fafe38205b4952085394723e970419d",
-          "poster_sha256": "5d668b951df6911d1e4e497de36f0a229167d374d9f2ef806c5d27c15f1a7898",
-          "source_grid_sha256": "a2d7a46f4a4b827f3c902465551f381c94b564c3a794c3c919bf3c38014c45f8",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9645237936253561,
-              "result_mae": 1.8995119969729344
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1449357861467238,
-              "result_mae": 1.9827902421652421
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.179595129985755,
-              "result_mae": 2.0945702012108263
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2487396501068375,
-              "result_mae": 2.1899823050213674
-            }
-          ],
-          "bytes": 4623297
         }
       ]
     },
@@ -1927,46 +1167,6 @@
             }
           ],
           "bytes": 4071474
-        },
-        {
-          "source": "dlc",
-          "task_id": "20_barrel_drop__original_nuplan_all_views__seed2026120319",
-          "clip_id": "20_barrel_drop",
-          "seed": 2026120319,
-          "path": "comparisons/dlc__20_barrel_drop__original_nuplan_all_views__seed2026120319.mp4",
-          "poster": "posters/dlc__20_barrel_drop__original_nuplan_all_views__seed2026120319.jpg",
-          "sha256": "db86eca18d9ea84181d22059cc120b3c74678f8b1d5257cfddaccad5b2e34e40",
-          "poster_sha256": "6b00705a05b3a8e6556ccdd5df26a25ad76536a268dbc3a38ca2d077bd70bbab",
-          "source_grid_sha256": "47eabe97a208cfca74b038d0a9f00ce2cb11bcac606698dd0910f0378bd56666",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0338369168447294,
-              "result_mae": 1.8476440081908831
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0990790820868945,
-              "result_mae": 1.98050046741453
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1334067841880342,
-              "result_mae": 2.1437282986111112
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8756087517806268,
-              "result_mae": 2.084115696225071
-            }
-          ],
-          "bytes": 4071130
         }
       ]
     },
@@ -2020,46 +1220,6 @@
             }
           ],
           "bytes": 4948321
-        },
-        {
-          "source": "dlc",
-          "task_id": "21_dumper_drive__original_nuplan_all_views__seed2026120320",
-          "clip_id": "21_dumper_drive",
-          "seed": 2026120320,
-          "path": "comparisons/dlc__21_dumper_drive__original_nuplan_all_views__seed2026120320.mp4",
-          "poster": "posters/dlc__21_dumper_drive__original_nuplan_all_views__seed2026120320.jpg",
-          "sha256": "f42538d207daeff3db0fa99a2748ef134dfc0a5277dcfc3bf011ee203ffc5c58",
-          "poster_sha256": "ce9707df460b12f334d71d24efe9ae1ad51796e9c604b476fab38d4bb69bcce3",
-          "source_grid_sha256": "0291bb5743e53ee6218f4e3bfdc9f846a07b1efc93ececd5afb8dae0e4f25a6d",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9790665064102564,
-              "result_mae": 2.00252849002849
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1424779647435896,
-              "result_mae": 2.034435096153846
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1762380920584046,
-              "result_mae": 2.197697426994302
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2464137063746439,
-              "result_mae": 2.2536347044159544
-            }
-          ],
-          "bytes": 4945442
         }
       ]
     },
@@ -2113,46 +1273,6 @@
             }
           ],
           "bytes": 3809118
-        },
-        {
-          "source": "dlc",
-          "task_id": "22_mixer_drive__original_nuplan_all_views__seed2026120321",
-          "clip_id": "22_mixer_drive",
-          "seed": 2026120321,
-          "path": "comparisons/dlc__22_mixer_drive__original_nuplan_all_views__seed2026120321.mp4",
-          "poster": "posters/dlc__22_mixer_drive__original_nuplan_all_views__seed2026120321.jpg",
-          "sha256": "3433df0d2dcfe27084317c205143eb74c6eabae4b71e2cf38b5dc027ef7b5b8f",
-          "poster_sha256": "492fafbf84f8230e05f017f7a850870d10335a045b0187f2fe959007d5382f1a",
-          "source_grid_sha256": "84eb94be208e37c9925bf4d5dd54dfe858f5e53beb9b75b9a4a9c63506cf8fc1",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0511345931267806,
-              "result_mae": 1.7431785300925926
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1029230101495726,
-              "result_mae": 1.7648109196937323
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1304203392094017,
-              "result_mae": 1.8989316239316238
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8833667200854701,
-              "result_mae": 1.8444038238960114
-            }
-          ],
-          "bytes": 3810200
         }
       ]
     },
@@ -2206,46 +1326,6 @@
             }
           ],
           "bytes": 4798952
-        },
-        {
-          "source": "dlc",
-          "task_id": "23_grader_pass__original_nuplan_all_views__seed2026120322",
-          "clip_id": "23_grader_pass",
-          "seed": 2026120322,
-          "path": "comparisons/dlc__23_grader_pass__original_nuplan_all_views__seed2026120322.mp4",
-          "poster": "posters/dlc__23_grader_pass__original_nuplan_all_views__seed2026120322.jpg",
-          "sha256": "f8b63f5a8fed99a92466878b977c5497b94b49ba4287b3dd63863086a02af372",
-          "poster_sha256": "a17adcacca013339bbb2f464f4e8d79936604172c567b6f644c04ccd0b80879f",
-          "source_grid_sha256": "015c222330be96f67af87e545662ad21b985f9cd79b68603055f80512f6e0220",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9840160924145299,
-              "result_mae": 1.9115095263532764
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.2511434962606838,
-              "result_mae": 2.016703392094017
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.2661742120726496,
-              "result_mae": 2.1817825186965814
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2356158742877492,
-              "result_mae": 2.2149105235042734
-            }
-          ],
-          "bytes": 4797850
         }
       ]
     },
@@ -2299,46 +1379,6 @@
             }
           ],
           "bytes": 2803210
-        },
-        {
-          "source": "dlc",
-          "task_id": "24_telehandler_pass__original_nuplan_all_views__seed2026120323",
-          "clip_id": "24_telehandler_pass",
-          "seed": 2026120323,
-          "path": "comparisons/dlc__24_telehandler_pass__original_nuplan_all_views__seed2026120323.mp4",
-          "poster": "posters/dlc__24_telehandler_pass__original_nuplan_all_views__seed2026120323.jpg",
-          "sha256": "f6419eb5552b8b495f0419bcb4895d17fdc6caa4c815c06c9171a17479957ac2",
-          "poster_sha256": "a27cd511b95577337926c89f5c00df9d6b993e22fb72b3943e73cc4689a7c426",
-          "source_grid_sha256": "75884c1c7c931dbab8c012a685d3df1430f6eaf2a276c25485a63e3fee00410f",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.3955117076210826,
-              "result_mae": 1.6699001736111112
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.4859692174145299,
-              "result_mae": 1.747993456196581
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5518390535968661,
-              "result_mae": 1.8235860710470086
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.45665564903846156,
-              "result_mae": 1.8884693287037038
-            }
-          ],
-          "bytes": 2802528
         }
       ]
     },
@@ -2392,46 +1432,6 @@
             }
           ],
           "bytes": 3045007
-        },
-        {
-          "source": "dlc",
-          "task_id": "25_roller_pass__original_nuplan_all_views__seed2026120324",
-          "clip_id": "25_roller_pass",
-          "seed": 2026120324,
-          "path": "comparisons/dlc__25_roller_pass__original_nuplan_all_views__seed2026120324.mp4",
-          "poster": "posters/dlc__25_roller_pass__original_nuplan_all_views__seed2026120324.jpg",
-          "sha256": "998aba2e58c99f327c0d79ea6039637c43e2e2277eebc866ea2f8c6e53effd4a",
-          "poster_sha256": "8dfdaba11be9b41596ffd8c25c6ccd6f1f61217256890a9adea89795907b58e6",
-          "source_grid_sha256": "5aec92e862c7ccdd64a648130b6821188ee58c474f383ab5565bed5d3b1e28d1",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.3881699608262108,
-              "result_mae": 1.7302483974358975
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.54548666755698,
-              "result_mae": 1.7639890491452992
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5562717013888889,
-              "result_mae": 1.861082732371795
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.42487201745014247,
-              "result_mae": 1.8798911591880343
-            }
-          ],
-          "bytes": 3046579
         }
       ]
     },
@@ -2485,46 +1485,6 @@
             }
           ],
           "bytes": 4052750
-        },
-        {
-          "source": "dlc",
-          "task_id": "26_skidsteer_pass__original_nuplan_all_views__seed2026120325",
-          "clip_id": "26_skidsteer_pass",
-          "seed": 2026120325,
-          "path": "comparisons/dlc__26_skidsteer_pass__original_nuplan_all_views__seed2026120325.mp4",
-          "poster": "posters/dlc__26_skidsteer_pass__original_nuplan_all_views__seed2026120325.jpg",
-          "sha256": "77eca201b645b834e238a3fbc33918b0eaef440361737853628325fe647cab28",
-          "poster_sha256": "50bd496fef092fcd270f0aeaffa25c63d86502f6a658ccd8f0fe1510fb25c99f",
-          "source_grid_sha256": "9bcb782604f856c0b4a416c8ac19e285df894c99df47507b95aaffca8f838cc8",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.057916555377493,
-              "result_mae": 1.9827440571581196
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.0255425347222222,
-              "result_mae": 1.883962117165242
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.0539758057336182,
-              "result_mae": 1.9854216746794873
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8868456196581197,
-              "result_mae": 1.9562477742165243
-            }
-          ],
-          "bytes": 4052265
         }
       ]
     },
@@ -2578,46 +1538,6 @@
             }
           ],
           "bytes": 5233874
-        },
-        {
-          "source": "dlc",
-          "task_id": "27_cone_strip__original_nuplan_all_views__seed2026120326",
-          "clip_id": "27_cone_strip",
-          "seed": 2026120326,
-          "path": "comparisons/dlc__27_cone_strip__original_nuplan_all_views__seed2026120326.mp4",
-          "poster": "posters/dlc__27_cone_strip__original_nuplan_all_views__seed2026120326.jpg",
-          "sha256": "e43d4f46fdb0e9c92b55a0eb8b8fa8e21a32fd6774773a47825f462e49eddc13",
-          "poster_sha256": "b8d50bc70b9954e7bec141851ee0d2486ddc509dede07a6b8d6db67e455d8a08",
-          "source_grid_sha256": "6283310d5f59810a60e53be8e912d32b9ca0d9acbddebaacda24c61886399837",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9739260594729344,
-              "result_mae": 1.9121806000712251
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1194227430555554,
-              "result_mae": 2.033371171652422
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1633307736823362,
-              "result_mae": 2.1766921518874645
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.234581997863248,
-              "result_mae": 2.18213141025641
-            }
-          ],
-          "bytes": 5235873
         }
       ]
     },
@@ -2671,46 +1591,6 @@
             }
           ],
           "bytes": 3034657
-        },
-        {
-          "source": "dlc",
-          "task_id": "28_white_barriers__original_nuplan_all_views__seed2026120327",
-          "clip_id": "28_white_barriers",
-          "seed": 2026120327,
-          "path": "comparisons/dlc__28_white_barriers__original_nuplan_all_views__seed2026120327.mp4",
-          "poster": "posters/dlc__28_white_barriers__original_nuplan_all_views__seed2026120327.jpg",
-          "sha256": "6a1c419f459ca91a05ec41da04a8b0b0f7045ea18ea9e0949674e413e75c6600",
-          "poster_sha256": "58ad73565f25da9f6750c9281c1b19a9a11b8347d6d6f79fcf2aa154920e6a71",
-          "source_grid_sha256": "9a5f8a6730f54a38c5898f56b7ac9ac7a759b6102f5def73d81f2485aa59149d",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.38684395032051283,
-              "result_mae": 1.6667128516737892
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.5044159544159544,
-              "result_mae": 1.751830150462963
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5057391826923077,
-              "result_mae": 1.818061120014245
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.41969484508547006,
-              "result_mae": 1.9055522168803418
-            }
-          ],
-          "bytes": 3034622
         }
       ]
     },
@@ -2764,46 +1644,6 @@
             }
           ],
           "bytes": 4116290
-        },
-        {
-          "source": "dlc",
-          "task_id": "29_yellow_fence__original_nuplan_all_views__seed2026120328",
-          "clip_id": "29_yellow_fence",
-          "seed": 2026120328,
-          "path": "comparisons/dlc__29_yellow_fence__original_nuplan_all_views__seed2026120328.mp4",
-          "poster": "posters/dlc__29_yellow_fence__original_nuplan_all_views__seed2026120328.jpg",
-          "sha256": "8a1171898af2bcabd3985b3289c04c8ce461c28144fbefeaeae5f9d58d90b92b",
-          "poster_sha256": "c3fe78e3f54e3b087d3d466f2a39aa19037b4aed7d9dd8c50db43265aadac13d",
-          "source_grid_sha256": "f77d63e1224371ed90e01d8917555d8c80cdc967f97399608eb59be9662233b7",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0535139556623931,
-              "result_mae": 1.7949558181980056
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.9201561387108262,
-              "result_mae": 1.9988153267450142
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.9506510416666667,
-              "result_mae": 2.0920155582264957
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8868634259259259,
-              "result_mae": 2.017701655982906
-            }
-          ],
-          "bytes": 4117083
         }
       ]
     },
@@ -2857,46 +1697,6 @@
             }
           ],
           "bytes": 3048072
-        },
-        {
-          "source": "dlc",
-          "task_id": "30_mesh_trench__original_nuplan_all_views__seed2026120329",
-          "clip_id": "30_mesh_trench",
-          "seed": 2026120329,
-          "path": "comparisons/dlc__30_mesh_trench__original_nuplan_all_views__seed2026120329.mp4",
-          "poster": "posters/dlc__30_mesh_trench__original_nuplan_all_views__seed2026120329.jpg",
-          "sha256": "220af35ab09dce36f92286d0e252ec5f4509f19f20a30b23fc84abf1330ac224",
-          "poster_sha256": "835396ee37b854054061009d05f9bfb5e3fc278f142ef77dc6f39d0a65452aca",
-          "source_grid_sha256": "2d4a33844f6d60d767afb0b79a2de58c3bb6eb161a6310eecb54a54e478baa50",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.3806167646011396,
-              "result_mae": 1.6934845753205128
-            },
-            {
-              "frame": 28,
-              "control_mae": 0.5146562277421652,
-              "result_mae": 1.7311197916666667
-            },
-            {
-              "frame": 29,
-              "control_mae": 0.5498742432336182,
-              "result_mae": 1.8534137954059828
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.42560207443019943,
-              "result_mae": 1.9036052127849004
-            }
-          ],
-          "bytes": 3049080
         }
       ]
     },
@@ -2950,46 +1750,6 @@
             }
           ],
           "bytes": 5168560
-        },
-        {
-          "source": "dlc",
-          "task_id": "31_excavator_soil__original_nuplan_all_views__seed2026120330",
-          "clip_id": "31_excavator_soil",
-          "seed": 2026120330,
-          "path": "comparisons/dlc__31_excavator_soil__original_nuplan_all_views__seed2026120330.mp4",
-          "poster": "posters/dlc__31_excavator_soil__original_nuplan_all_views__seed2026120330.jpg",
-          "sha256": "2633f6ef50bc192f5981fdf6b6d132850067dc31431f75eb64f8fbaefc1c19f0",
-          "poster_sha256": "8a9de8f9446444e2824c29a79b6809998faf824f724d6af106fdb2d5de57e638",
-          "source_grid_sha256": "51ecb2b4905eb5178cb253df79d023917b592a54195d197112da04c736d3afeb",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 0.9780370815527065,
-              "result_mae": 1.9588280137108263
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.1993995949074074,
-              "result_mae": 2.0415453614672363
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.2504813256766383,
-              "result_mae": 2.192918669871795
-            },
-            {
-              "frame": 56,
-              "control_mae": 1.2231553819444445,
-              "result_mae": 2.266816907051282
-            }
-          ],
-          "bytes": 5168818
         }
       ]
     },
@@ -3043,48 +1803,15 @@
             }
           ],
           "bytes": 4048719
-        },
-        {
-          "source": "dlc",
-          "task_id": "32_orange_rail__original_nuplan_all_views__seed2026120331",
-          "clip_id": "32_orange_rail",
-          "seed": 2026120331,
-          "path": "comparisons/dlc__32_orange_rail__original_nuplan_all_views__seed2026120331.mp4",
-          "poster": "posters/dlc__32_orange_rail__original_nuplan_all_views__seed2026120331.jpg",
-          "sha256": "0ae3b0ba36c19aa2aad529dafb52efb1e81f9ca564bc33fbeda625842f878d79",
-          "poster_sha256": "d3634d06324d4adf712a47a2ebe00215704e4ae5df6dbf497236bcf52dfb61be",
-          "source_grid_sha256": "90b6ce100d463c44bf1d53c00da86fd58ebbfd41ea7b22bda6bb5a9da9f6bf7e",
-          "frames": 57,
-          "fps": 8,
-          "width": 2496,
-          "height": 520,
-          "artifacts_checked": 18,
-          "controls_checked": 342,
-          "pixel_alignment_checks": [
-            {
-              "frame": 0,
-              "control_mae": 1.0521122685185185,
-              "result_mae": 1.8459134615384616
-            },
-            {
-              "frame": 28,
-              "control_mae": 1.14788327991453,
-              "result_mae": 1.8201834045584047
-            },
-            {
-              "frame": 29,
-              "control_mae": 1.1606425836894587,
-              "result_mae": 1.9378566818019942
-            },
-            {
-              "frame": 56,
-              "control_mae": 0.8844623620014245,
-              "result_mae": 1.8724637197293448
-            }
-          ],
-          "bytes": 4050513
         }
       ]
     }
-  ]
+  ],
+  "display_count": 32,
+  "deduplication": {
+    "kept_source": "local",
+    "identical_scenes": 32,
+    "compared_artifact_pairs": 576,
+    "updated_beijing": "2026-12-07 13:46:34"
+  }
 }
