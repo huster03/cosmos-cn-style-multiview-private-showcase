@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前视转多视角 · 车身换色与续段锚帧</title>
+<style>
+* { box-sizing: border-box }
+html { color-scheme: dark }
+body { margin: 0; background: #111820; color: #edf2f3; font: 16px/1.6 "Inter","PingFang SC","Microsoft YaHei",sans-serif }
+main { width: min(1440px, 96%); margin: 2.5rem auto 5rem }
+header { padding: 0 0 1.3rem; border-bottom: 1px solid #46535e }
+h1, h2, p { margin: 0 }
+h1 { font-size: clamp(1.8rem, 3.8vw, 3.3rem); line-height: 1.25 }
+h2 { font-size: clamp(1.3rem, 2.3vw, 2rem) }
+header p, section p { color: #c0cbd3; margin: .5rem 0 }
+nav, .controls { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .9rem }
+a, button { color: #b1efd9; text-underline-offset: .22em }
+nav a { margin-right: .6rem }
+button { background: #1c2931; padding: .32rem .8rem; border: 1px solid #537366; border-radius: .4rem; font: inherit; cursor: pointer }
+button:disabled { opacity: .45; cursor: default }
+:focus-visible { outline: 2px solid #8ce9ca; outline-offset: 3px }
+section { margin-top: 2.2rem; scroll-margin-top: 1rem }
+video { display: block; width: 100%; height: auto; margin-top: .9rem; background: #080b0c; border-radius: .4rem }
+.controls output { font-variant-numeric: tabular-nums; min-width: 6.7rem }
+.controls a { margin-left: auto }
+@media (max-width: 600px) { main { width: 96%; margin-top: 1.4rem } }
+</style>
+</head>
+<body><main>
+<header>
+<h1>车身换色与续段锚帧</h1>
+<p>前视转多视角 · EMA 8,000 步 · 10 fps。每行从左到右依次为前视、右前、右后、正后。</p>
+<nav aria-label="对照场景"><a href="#color">SUV 换色</a><a href="#black">黑色 SUV</a><a href="#white">白车</a></nav>
+</header>
+<section id="color" data-first="0" data-count="29">
+<h2>SUV 换色</h2>
+<p>上排为红棕色原车，下排将同一辆车的前视车身改为蓝色。两次推理共用文本、控制图和初始噪声。可从右前看到右后、正后，观察颜色是否跟随目标。</p>
+<video controls playsinline loop preload="metadata" width="1440" height="464" src="color-comparison.mp4" aria-label="红棕色与蓝色 SUV 同帧对照"></video>
+<div class="controls"><a href="color-comparison.mp4">打开原视频</a></div>
+</section>
+<section id="black" data-first="29" data-count="28">
+<h2>黑色 SUV · 续段锚帧</h2>
+<p>看最右列正后方的黑色 SUV。上排用模型生成的第 28 帧续写，中排将五路侧后视角的第 28 帧换成实拍，下排是同期实拍。三排从第 29 帧开始。</p>
+<video controls playsinline loop preload="metadata" width="1440" height="696" src="anchor-01-comparison.mp4" aria-label="黑色 SUV 生成锚帧、真实锚帧与实拍对照"></video>
+<div class="controls"><a href="anchor-01-comparison.mp4">打开原视频</a></div>
+</section>
+<section id="white" data-first="29" data-count="28">
+<h2>白车 · 续段锚帧</h2>
+<p>看右后和正后两列的白车。上排为生成锚帧续写，中排为实拍锚帧续写，下排为同期实拍，帧号均为 29–56。</p>
+<video controls playsinline loop preload="metadata" width="1440" height="696" src="anchor-07-comparison.mp4" aria-label="白车生成锚帧、真实锚帧与实拍对照"></video>
+<div class="controls"><a href="anchor-07-comparison.mp4">打开原视频</a></div>
+</section>
+</main>
+<script>
+for (const section of document.querySelectorAll('section[data-first]')) {
+  const video = section.querySelector('video');
+  const controls = section.querySelector('.controls');
+  const first = Number(section.dataset.first);
+  const count = Number(section.dataset.count);
+  const output = document.createElement('output');
+  const previous = document.createElement('button');
+  const next = document.createElement('button');
+  previous.textContent = '上一帧';
+  next.textContent = '下一帧';
+  controls.prepend(previous, output, next);
+  function frame() { return Math.min(count - 1, Math.floor(video.currentTime * 10 + 0.00001)); }
+  function update() {
+    const index = frame();
+    output.textContent = '第 ' + (first + index) + ' / ' + (first + count - 1) + ' 帧';
+    previous.disabled = !video.readyState || index === 0;
+    next.disabled = !video.readyState || index === count - 1;
+  }
+  function step(delta) {
+    video.pause();
+    video.currentTime = (Math.max(0, Math.min(count - 1, frame() + delta)) + 0.5) / 10;
+    update();
+  }
+  previous.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  for (const event of ['loadedmetadata', 'timeupdate', 'seeked', 'pause']) video.addEventListener(event, update);
+  update();
+}
+</script>
+</body></html>
