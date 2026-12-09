@@ -33,12 +33,18 @@ aside section{margin-top:25px}dt{font-size:12px;color:#a8e8cd;margin-top:10px}dd
 </aside></div>
 <section class="model-guide" id="model-guide" aria-labelledby="guide-heading">
 <h2 id="guide-heading">模型适配与训练时长</h2>
+<div id="joint-v1" aria-labelledby="joint-heading">
+<h3 id="joint-heading">共同起点 · Joint-v1 2000</h3>
+<p>Joint-v1 是 nuPlan 六视角 RGB 视频与文本的第一版适配模型，每路 1280 × 720。它从纯 RGB 六视角的 4000 步权重开始，加入同一段场景描述，训练整个 MultiViewDiT 主干。从本阶段起训到第 2000 步约 <strong>36 小时 36 分</strong>。</p>
+<p>“Joint” 指六个视角和视频时间一起做自注意力，每个视角都能利用其余五路的信息。后来使用这组 2000 步权重初始化的 Neighbor-v2，将每个视角的自注意力范围改为自身和左右邻居。</p>
+<p>从这里分出两条训练路线。720p 路线在 Neighbor 第 9000 步得到表中的 Neighbor 9000，第 10000 步的权重再做 480p 适配，得到 Backbone 6000。另一条路线直接从 Joint-v1 2000 开始在 480p 训练，得到 Migration 37000。表中各阶段的时长单独计算。</p>
+</div>
 <div class="guide-table"><table aria-labelledby="guide-heading">
 <thead><tr><th scope="col">模型 / 权重</th><th scope="col">视角数</th><th scope="col">单视角分辨率</th><th scope="col">适配训练时长</th><th scope="col">起点与训练步数</th></tr></thead>
 <tbody>
 <tr><th scope="row">Backbone 6000 · EMA</th><td data-label="视角数">6</td><td class="measure" data-label="单视角">832 × 480</td><td class="measure" data-label="适配时长">约 15 小时 54 分</td><td>从六视角 720p Neighbor 的 10000 步权重开始，在 480p 下训练 RGB 主干 6000 步。</td></tr>
-<tr><th scope="row">Migration 37000 · EMA</th><td data-label="视角数">6</td><td class="measure" data-label="单视角">832 × 480</td><td class="measure" data-label="适配时长">约 98 小时 11 分</td><td>从 Joint-v1 的 2000 步权重独立开始六视角 480p 迁移训练。先训 10000 步，再接续 27000 步，累计 37000 步。</td></tr>
-<tr><th scope="row">Neighbor 9000 · raw</th><td data-label="视角数">6</td><td class="measure" data-label="单视角">1280 × 720</td><td class="measure" data-label="适配时长">约 88 小时 13 分</td><td>从 Joint-v1 的 2000 步权重开始，训练六视角 720p Neighbor 主干 9000 步。其后在 480p 控制任务中冻结这组 RGB 权重，只训练控制分支。该主干的 480p 适配为 0 步。</td></tr>
+<tr><th scope="row">Migration 37000 · EMA</th><td data-label="视角数">6</td><td class="measure" data-label="单视角">832 × 480</td><td class="measure" data-label="适配时长">约 98 小时 11 分</td><td>从 <a href="#joint-v1">Joint-v1 的 2000 步权重</a>独立开始六视角 480p 迁移训练。先训 10000 步，再接续 27000 步，累计 37000 步。</td></tr>
+<tr><th scope="row">Neighbor 9000 · raw</th><td data-label="视角数">6</td><td class="measure" data-label="单视角">1280 × 720</td><td class="measure" data-label="适配时长">约 88 小时 13 分</td><td>从 <a href="#joint-v1">Joint-v1 的 2000 步权重</a>开始，训练六视角 720p Neighbor 主干 9000 步。其后在 480p 控制任务中冻结这组 RGB 权重，只训练控制分支。该主干的 480p 适配为 0 步。</td></tr>
 <tr><th scope="row">官方 Predict2.5-2B Auto · EMA</th><td data-label="视角数">7</td><td class="measure" data-label="单视角">1280 × 720</td><td class="measure" data-label="适配时长">本项目 0 小时</td><td>直接使用官方七视角权重作为基线，本项目追加训练 0 步。</td></tr>
 </tbody></table></div>
 <p><strong>视角与分辨率</strong>　六视角覆盖左前、正前、右前、左后、正后、右后。官方七视角的前方有广角和长焦两路。表中尺寸为生成时每路相机的宽 × 高，网页将各路缩放后拼图。</p>
@@ -90,7 +96,7 @@ function showScene(index){
   }
   showMode(mode);
 }
-function followHash(){const id=location.hash.slice(1);if(id==='model-guide'&&current>=0)return;const i=scenes.findIndex(s=>s.id===id);showScene(i<0?0:i)}
+function followHash(){const id=location.hash.slice(1);if((id==='model-guide'||id==='joint-v1')&&current>=0)return;const i=scenes.findIndex(s=>s.id===id);showScene(i<0?0:i)}
 select.onchange=()=>{location.hash=scenes[Number(select.value)].id};
 byId('previousScene').onclick=()=>{if(current>0)location.hash=scenes[current-1].id};
 byId('nextScene').onclick=()=>{if(current+1<scenes.length)location.hash=scenes[current+1].id};
