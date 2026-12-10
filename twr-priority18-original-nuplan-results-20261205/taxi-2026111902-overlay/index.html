@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黄色出租车 · 六视角地图叠加</title>
+<style>
+:root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#eef2f5;background:#10151b}*{box-sizing:border-box}body{margin:0}main{max-width:1560px;margin:auto;padding:24px clamp(12px,3vw,44px)}h1{font-size:clamp(22px,3vw,36px);margin:.45em 0 .1em}p{margin:.4em 0 1em;color:#c0cbd2}a{color:#a5d7ef}a:hover{text-decoration-thickness:2px}button,select{font:inherit;color:inherit;background:#25303a;border:1px solid #536473;border-radius:6px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#b2e4d9;color:#14241f;border-color:#b2e4d9}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #afe7ef;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;margin:14px 0 10px}.stage{position:relative;overflow:hidden;background:#070b0d;width:100%;aspect-ratio:2496/960}.stage.single{aspect-ratio:832/480}.stage video{position:absolute;display:block;width:100%;height:100%;max-width:none}.stage.single video{width:300%;height:200%;left:var(--x);top:var(--y)}.tags{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);pointer-events:none}.tags span{align-self:start;justify-self:start;margin:5px;padding:0 6px;background:#0c151dc9;border-radius:3px;font-size:clamp(9px,1.3vw,15px)}[hidden]{display:none!important}#player{background:#10151b}#player:fullscreen{padding:12px;overflow:auto}#player:fullscreen .stage{max-height:78vh}#player:fullscreen .stage.single{width:min(100%,calc(78vh * 832 / 480));margin:auto}#player:fullscreen .stage:not(.single){width:min(100%,calc(78vh * 2496 / 960));margin:auto}.transport{margin:10px 0}input[type=range]{flex:1 1 180px;min-width:100px;accent-color:#a7ddd2}output{font-variant-numeric:tabular-nums}.foot{margin-top:18px}.foot a{margin-right:14px}
+</style></head><body><main>
+<a href="../index.html#step500__00__01_taxi">返回原 18 例对比页</a>
+<h1>黄色出租车驶过路口</h1><p>Seed 2026111902 · 57 帧 · 8 fps · 单路 832 × 480。前视使用 TWR 参考视频，其余五路为模型生成。</p>
+<section id="player" aria-label="地图叠加播放器">
+<div class="row top"><div class="row" aria-label="图层"><button data-mode="hdmap" aria-pressed="true">HDMap 叠加</button><button data-mode="control" aria-pressed="false">HDMap＋目标框叠加</button><button data-mode="rgb" aria-pressed="false">原画</button></div>
+<label>视角 <select id="camera"><option value="-1">六视角总览</option><option value="0">左前</option><option value="1">前视（参考）</option><option value="2">右前</option><option value="3">左后</option><option value="4">后视</option><option value="5">右后</option></select></label></div>
+<div class="stage" id="stage"><video id="hdmap" src="hdmap.mp4" poster="poster.jpg" playsinline muted preload="auto"></video><video id="control" src="control.mp4" playsinline muted preload="metadata" hidden></video><video id="rgb" src="rgb.mp4" playsinline muted preload="metadata" hidden></video><div class="tags" id="tags"><span>左前</span><span>前视 · 参考</span><span>右前</span><span>左后</span><span>后视</span><span>右后</span></div></div>
+<div class="row transport"><button id="toggle">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><input id="seek" type="range" min="0" max="56" step="1" value="0" aria-label="选择帧"><output id="position">第 1 / 57 帧</output><button id="full">全屏</button></div>
+</section><p>默认把同一相机、同一时刻的 nuPlan HDMap 以 72% 不透明度叠在画面上。源帧为 228–284。切换到带框图层可查看本次推理实际使用的完整控制。</p>
+<div class="foot"><a href="hdmap.mp4" download>下载地图叠加视频</a><a href="control.mp4" download>下载带框叠加视频</a></div>
+<script>
+const $ = id => document.getElementById(id);
+const modes = document.querySelectorAll('[data-mode]');
+const videos = document.querySelectorAll('video');
+const stage = $('stage');
+let active = $('hdmap');
+let revision = 0;
+const frameNumber = () => Math.max(0, Math.min(56, Math.floor(active.currentTime * 8 + 0.00001)));
+function refresh() {
+  const frame = frameNumber();
+  $('seek').value = frame;
+  $('position').textContent = '第 ' + (frame + 1) + ' / 57 帧';
+  $('toggle').textContent = active.paused ? '播放' : '暂停';
+}
+async function metadata(v) {
+  if (v.readyState >= 1) return;
+  await new Promise((resolve, reject) => {
+    v.addEventListener('loadedmetadata', resolve, {once:true});
+    v.addEventListener('error', reject, {once:true});
+    if (v.networkState === 0) v.load();
+  });
+}
+async function switchMode(button) {
+  const target = $(button.dataset.mode);
+  const ticket = ++revision;
+  if (target === active) return;
+  await metadata(target);
+  if (ticket !== revision) return;
+  const playing = !active.paused;
+  const time = Math.min(56 / 8, active.currentTime);
+  active.pause();
+  active.hidden = true;
+  active = target;
+  active.currentTime = time;
+  active.hidden = false;
+  for (const item of modes) item.setAttribute('aria-pressed', item === button);
+  if (playing) await active.play();
+  refresh();
+}
+async function seekTo(n) {
+  const v = active;
+  v.pause();
+  await metadata(v);
+  if (v !== active) return;
+  v.currentTime = Math.max(0, Math.min(56, n)) / 8;
+  refresh();
+}
+for (const m of modes) m.onclick = () => switchMode(m);
+for (const v of videos) for (const event of ['timeupdate','seeked','play','pause','ended']) v.addEventListener(event, () => {if (v === active) refresh()});
+$('toggle').onclick = () => {if (!active.paused) {active.pause(); return} if (active.ended) active.currentTime = 0; active.play()};
+$('seek').oninput = e => seekTo(Number(e.target.value));
+$('prev').onclick = () => seekTo(frameNumber() - 1);
+$('next').onclick = () => seekTo(frameNumber() + 1);
+$('camera').onchange = e => {
+  const i = Number(e.target.value);
+  stage.classList.toggle('single', i >= 0);
+  $('tags').hidden = i >= 0;
+  stage.style.setProperty('--x', (-100 * (i % 3)) + '%');
+  stage.style.setProperty('--y', (-100 * Math.floor(i / 3)) + '%');
+};
+$('full').onclick = () => {if (document.fullscreenElement) document.exitFullscreen(); else $('player').requestFullscreen()};
+</script></main></body></html>
