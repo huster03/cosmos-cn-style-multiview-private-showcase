@@ -1,0 +1,151 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>国内风格七视角验证 · 7,250 步</title><style>
+:root{color-scheme:light;--ink:#172c2c;--muted:#516968;--line:#cedeD8;--teal:#096957;--paper:#f6f8f4;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Inter","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{width:min(1300px,92%);margin:auto}header{background:#142f30;color:#f4f6ef;padding:34px 0 30px;border-bottom:4px solid #83c8a8}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#b9dbd2;font-size:.9rem}nav{display:flex;gap:18px}a{color:var(--teal);text-underline-offset:4px}header a{color:#daefe6}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.18;letter-spacing:-.035em;margin:27px 0 10px}header p{color:#d6e8e0}
+.params{display:flex;flex-wrap:wrap;gap:0;margin:25px 0 0;font-size:.9rem}.params>div{padding:0 22px;margin:4px 0;border-left:1px solid #4e706b}.params>div:first-child{padding-left:0;border:0}dt{color:#acc9bf;font-size:.78rem}dd{margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+main{padding:34px 0 52px}.section-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.section-head h2{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em}.count{font:500 .91rem var(--mono);color:var(--muted)}.note{color:var(--muted);margin:4px 0 18px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.featured{grid-template-columns:repeat(2,minmax(0,1fr))}section+section{margin-top:42px;border-top:1px solid var(--line);padding-top:28px}
+.card{overflow:hidden;background:white;border:1px solid var(--line);border-radius:12px;scroll-margin-top:12px}.card:target{outline:3px solid #157c66;outline-offset:2px}.caption,.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px}.source{font-size:.78rem;color:var(--muted)}h3{font:650 1.04rem/1.45 var(--mono)}h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}.flag{font-weight:700;font-size:.81rem;color:#943c28;border:1px solid #e9b7a6;border-radius:4px;background:#fff3ec;padding:2px 9px}
+video{display:block;background:#172626;width:100%;height:auto;aspect-ratio:26/15;object-fit:contain}.foot{font-size:.86rem}.foot span{font-weight:600}.foot a{white-space:nowrap}
+footer{border-top:1px solid var(--line);padding:20px 0}.bottom{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem}a:focus-visible,video:focus-visible{outline:3px solid #1d987c;outline-offset:2px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){header{padding:22px 0}h1{margin-top:20px}.params{gap:13px}.params>div{padding:0;border:0}.grid{grid-template-columns:1fr}.wrap{width:92%}main{padding-top:23px}}
+</style></head>
+<body id="top"><header><div class="wrap"><div class="top"><span>Cosmos Predict 2.5</span><nav aria-label="页内导航"><a href="#failures">失败案例</a><a href="#samples">抽样案例</a></nav></div>
+<h1>国内风格七视角验证</h1><p>第 7,250 步检查点 · 验证集首帧条件视频生成（I2V）</p>
+<dl class="params"><div><dt>单视角分辨率</dt><dd>832 × 480</dd></div><div><dt>时长</dt><dd>29 帧 · 10 fps · 2.9 秒</dd></div><div><dt>采样步数</dt><dd>35 步</dd></div><div><dt>随机种子</dt><dd>1</dd></div></dl></div></header>
+<main class="wrap"><section id="failures" aria-labelledby="failure-title"><div class="section-head"><h2 id="failure-title">失败案例</h2><span class="count">2 例</span></div>
+<p class="note">人工复核指出 005 的七视角拼图和 030 的前向 30° 长焦生成效果不佳。</p><div class="grid featured"><article id="i2v29_005" class="card">
+  <div class="caption"><div><p class="source">原始批次</p><h3><a href="#i2v29_005">i2v29_005</a></h3></div><span class="flag">失败案例</span></div>
+  <video controls playsinline preload="none" poster="media/i2v29_005/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_005 七视角拼图" src="media/i2v29_005/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_005/seven_view_grid.mp4" aria-label="打开 i2v29_005 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_030" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_030">i2v29_030</a></h3></div><span class="flag">失败案例</span></div>
+  <video controls playsinline preload="none" poster="media/i2v29_030/camera_front_tele_30fov.jpg" width="832" height="480" aria-label="i2v29_030 前向长焦 30°" src="media/i2v29_030/camera_front_tele_30fov.mp4"></video>
+  <div class="foot"><span>前向长焦 30°</span><a href="media/i2v29_030/camera_front_tele_30fov.mp4" aria-label="打开 i2v29_030 前向长焦 30°原视频">打开原视频 ↗</a></div>
+</article></div></section>
+<section id="samples" aria-labelledby="sample-title"><div class="section-head"><h2 id="sample-title">七视角抽样</h2><span class="count">30 例</span></div>
+<p class="note">抽样时共有 74 例完成。单列上述两例后，从其余案例按编号等间隔选取。原始批次 4 例、新增批次 01 11 例、新增批次 02 15 例。</p><div class="grid"><article id="i2v29_000" class="card">
+  <div class="caption"><div><p class="source">原始批次</p><h3><a href="#i2v29_000">i2v29_000</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_000/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_000 七视角拼图" src="media/i2v29_000/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_000/seven_view_grid.mp4" aria-label="打开 i2v29_000 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_002" class="card">
+  <div class="caption"><div><p class="source">原始批次</p><h3><a href="#i2v29_002">i2v29_002</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_002/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_002 七视角拼图" src="media/i2v29_002/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_002/seven_view_grid.mp4" aria-label="打开 i2v29_002 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_006" class="card">
+  <div class="caption"><div><p class="source">原始批次</p><h3><a href="#i2v29_006">i2v29_006</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_006/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_006 七视角拼图" src="media/i2v29_006/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_006/seven_view_grid.mp4" aria-label="打开 i2v29_006 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_008" class="card">
+  <div class="caption"><div><p class="source">原始批次</p><h3><a href="#i2v29_008">i2v29_008</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_008/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_008 七视角拼图" src="media/i2v29_008/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_008/seven_view_grid.mp4" aria-label="打开 i2v29_008 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_011" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_011">i2v29_011</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_011/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_011 七视角拼图" src="media/i2v29_011/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_011/seven_view_grid.mp4" aria-label="打开 i2v29_011 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_013" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_013">i2v29_013</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_013/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_013 七视角拼图" src="media/i2v29_013/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_013/seven_view_grid.mp4" aria-label="打开 i2v29_013 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_016" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_016">i2v29_016</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_016/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_016 七视角拼图" src="media/i2v29_016/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_016/seven_view_grid.mp4" aria-label="打开 i2v29_016 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_018" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_018">i2v29_018</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_018/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_018 七视角拼图" src="media/i2v29_018/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_018/seven_view_grid.mp4" aria-label="打开 i2v29_018 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_021" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_021">i2v29_021</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_021/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_021 七视角拼图" src="media/i2v29_021/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_021/seven_view_grid.mp4" aria-label="打开 i2v29_021 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_023" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_023">i2v29_023</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_023/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_023 七视角拼图" src="media/i2v29_023/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_023/seven_view_grid.mp4" aria-label="打开 i2v29_023 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_025" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_025">i2v29_025</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_025/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_025 七视角拼图" src="media/i2v29_025/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_025/seven_view_grid.mp4" aria-label="打开 i2v29_025 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_028" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_028">i2v29_028</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_028/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_028 七视角拼图" src="media/i2v29_028/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_028/seven_view_grid.mp4" aria-label="打开 i2v29_028 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_031" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_031">i2v29_031</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_031/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_031 七视角拼图" src="media/i2v29_031/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_031/seven_view_grid.mp4" aria-label="打开 i2v29_031 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_034" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_034">i2v29_034</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_034/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_034 七视角拼图" src="media/i2v29_034/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_034/seven_view_grid.mp4" aria-label="打开 i2v29_034 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_036" class="card">
+  <div class="caption"><div><p class="source">新增批次 01</p><h3><a href="#i2v29_036">i2v29_036</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_036/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_036 七视角拼图" src="media/i2v29_036/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_036/seven_view_grid.mp4" aria-label="打开 i2v29_036 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_039" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_039">i2v29_039</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_039/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_039 七视角拼图" src="media/i2v29_039/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_039/seven_view_grid.mp4" aria-label="打开 i2v29_039 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_041" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_041">i2v29_041</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_041/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_041 七视角拼图" src="media/i2v29_041/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_041/seven_view_grid.mp4" aria-label="打开 i2v29_041 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_044" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_044">i2v29_044</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_044/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_044 七视角拼图" src="media/i2v29_044/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_044/seven_view_grid.mp4" aria-label="打开 i2v29_044 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_046" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_046">i2v29_046</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_046/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_046 七视角拼图" src="media/i2v29_046/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_046/seven_view_grid.mp4" aria-label="打开 i2v29_046 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_049" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_049">i2v29_049</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_049/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_049 七视角拼图" src="media/i2v29_049/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_049/seven_view_grid.mp4" aria-label="打开 i2v29_049 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_051" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_051">i2v29_051</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_051/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_051 七视角拼图" src="media/i2v29_051/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_051/seven_view_grid.mp4" aria-label="打开 i2v29_051 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_053" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_053">i2v29_053</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_053/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_053 七视角拼图" src="media/i2v29_053/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_053/seven_view_grid.mp4" aria-label="打开 i2v29_053 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_056" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_056">i2v29_056</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_056/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_056 七视角拼图" src="media/i2v29_056/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_056/seven_view_grid.mp4" aria-label="打开 i2v29_056 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_058" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_058">i2v29_058</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_058/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_058 七视角拼图" src="media/i2v29_058/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_058/seven_view_grid.mp4" aria-label="打开 i2v29_058 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_061" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_061">i2v29_061</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_061/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_061 七视角拼图" src="media/i2v29_061/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_061/seven_view_grid.mp4" aria-label="打开 i2v29_061 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_063" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_063">i2v29_063</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_063/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_063 七视角拼图" src="media/i2v29_063/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_063/seven_view_grid.mp4" aria-label="打开 i2v29_063 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_066" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_066">i2v29_066</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_066/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_066 七视角拼图" src="media/i2v29_066/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_066/seven_view_grid.mp4" aria-label="打开 i2v29_066 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_068" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_068">i2v29_068</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_068/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_068 七视角拼图" src="media/i2v29_068/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_068/seven_view_grid.mp4" aria-label="打开 i2v29_068 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_071" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_071">i2v29_071</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_071/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_071 七视角拼图" src="media/i2v29_071/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_071/seven_view_grid.mp4" aria-label="打开 i2v29_071 七视角拼图原视频">打开原视频 ↗</a></div>
+</article><article id="i2v29_073" class="card">
+  <div class="caption"><div><p class="source">新增批次 02</p><h3><a href="#i2v29_073">i2v29_073</a></h3></div></div>
+  <video controls playsinline preload="none" poster="media/i2v29_073/seven_view_grid.jpg" width="2496" height="1440" aria-label="i2v29_073 七视角拼图" src="media/i2v29_073/seven_view_grid.mp4"></video>
+  <div class="foot"><span>七视角拼图</span><a href="media/i2v29_073/seven_view_grid.mp4" aria-label="打开 i2v29_073 七视角拼图原视频">打开原视频 ↗</a></div>
+</article></div></section></main>
+<footer><div class="wrap bottom"><span>国内风格 · 7,250 步</span><a href="#top">返回顶部 ↑</a></div></footer>
+<script>document.addEventListener('play', (event) => { if (event.target.tagName === 'VIDEO') { for (const player of document.querySelectorAll('video')) { if (player !== event.target && !player.paused) player.pause(); } } }, true);</script></body></html>
