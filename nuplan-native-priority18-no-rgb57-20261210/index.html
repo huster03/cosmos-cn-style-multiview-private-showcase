@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六视角无首帧 · 原生 57 帧</title>
+<style>
+:root{color-scheme:dark;--bg:#11191d;--fg:#edf4f1;--muted:#b0c0bd;--line:#405150;--active:#9be5cb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1820px;margin:auto;padding:34px clamp(16px,3vw,48px) 60px}header{border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:clamp(27px,3vw,44px);margin:0}h2{font-size:23px;margin:0 0 12px}p{margin:6px 0;color:var(--muted)}#summary{color:var(--active);font-weight:650;font-variant-numeric:tabular-nums}.workspace{margin-top:24px;display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:24px}nav{display:flex;flex-direction:column;gap:4px}nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);padding:8px 10px;border-radius:5px}nav a:hover{background:#21302f}nav a[aria-current=true]{background:#294138;box-shadow:inset 3px 0 var(--active)}small{color:var(--muted);white-space:nowrap;font-size:12px}small[data-phase=done]{color:var(--active)}small[data-phase=running]{color:#f1cd86}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0}figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:650;margin-bottom:6px}.mode{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted)}.mode select{font:inherit;color:var(--fg);background:#21302f;border:1px solid var(--line);border-radius:4px;padding:4px 8px}.screen{display:grid;place-items:center;background:#080c0d;aspect-ratio:2.6;border:1px solid var(--line);color:var(--muted)}video{display:block;width:100%;max-height:100%}[hidden]{display:none!important}.note{font-size:14px;margin-top:14px}#error{color:#f6be9c}button{margin-top:14px;padding:8px 16px;border:1px solid #6f9d8e;border-radius:5px;background:#294138;color:var(--fg);font:inherit;cursor:pointer}button:hover{background:#365347}@media(max-width:1020px){.pair{grid-template-columns:1fr}}@media(max-width:740px){main{padding-top:20px}.workspace{display:flex;flex-direction:column;gap:16px}nav{display:grid;grid-template-columns:repeat(2,minmax(135px,1fr));max-height:145px;overflow:auto;border-bottom:1px solid var(--line)}nav a{padding:5px 7px;font-size:14px}}
+
+.prompt-section{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+.prompt-section h3{font-size:21px;margin:0}.prompt-section h4{font-size:16px;color:var(--active);margin:0 0 8px}
+.prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:14px}
+.prompt-grid p{margin:0;max-width:78ch;color:var(--fg);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:850px){.prompt-grid{grid-template-columns:1fr}}
+</style></head><body><main><header><h1>六视角无首帧 · 原生 57 帧</h1>
+<p id="summary" role="status">正在读取推理进度…</p><p>六路画面都从噪声生成。18 例沿用原始 nuPlan 场景文本、地图和原生目标框，覆盖 10 段道路时序；共用时序的例子使用不同种子。</p></header>
+<p id="error" role="alert" hidden></p><div class="workspace"><nav id="cases" aria-label="选择场景"></nav><section aria-labelledby="name"><h2 id="name"></h2>
+<label class="mode" for="comparison">对照内容 <select id="comparison"><option value="layers">两种叠加</option><option value="sources">生成原片与原始控制图</option></select></label><div class="pair"><figure><figcaption id="leftTitle">仅叠加 HDMap</figcaption><div class="screen"><video id="result" controls muted playsinline preload="metadata" hidden></video><span id="resultEmpty">等待成片</span></div></figure>
+<figure><figcaption id="rightTitle">叠加 HDMap + 原始目标框</figcaption><div class="screen"><video id="control" controls muted playsinline preload="metadata" hidden></video><span id="controlEmpty">正在准备控制预览</span></div></figure></div>
+<button type="button" id="sync" hidden>同步播放</button><p class="note">上排从左到右为左前、正前、右前，下排为左后、正后、右后。两种叠加共用同一段生成视频。纯地图取自同一相机、同一帧的无框地图；带框版本使用推理时的原始控制图。单视角 832 × 480，57 帧，8 fps。模型使用第 8000 步 EMA 权重，整段一次采样 50 步，CFG 3。</p>
+<section class="prompt-section" aria-labelledby="prompt-heading">
+<h3 id="prompt-heading">本例推理提示词</h3><p id="seed"></p>
+<div class="prompt-grid">
+<div><h4>推理原文 · 六个视角共用</h4><p id="prompt" lang="en" dir="ltr"></p></div>
+<div><h4>中文翻译</h4><p id="prompt-zh" lang="zh-CN"></p></div>
+</div></section></section></div></main>
+<script>
+const byId=id=>document.getElementById(id);
+const labels={done:'已完成',running:'推理中',waiting:'待运行',stopped:'已中断'};
+const result=byId('result'),control=byId('control'),sync=byId('sync');
+const comparison=byId('comparison');
+let snapshot=null,encoded='',selection='',paired=false,switchVersion=0,pendingSwitch=null;
+function resetPair(){paired=false;sync.textContent='同步播放'}
+function media(el,empty,path,message){
+ if(el.getAttribute('src')!==(path||null)){
+  el.pause();if(path)el.setAttribute('src',path);else el.removeAttribute('src');el.load()
+ }
+ el.hidden=!path;empty.hidden=!!path;empty.textContent=message
+}
+function display(){
+ if(!snapshot)return;
+ const rows=snapshot.cases;
+ const chosen=rows.find(row=>row.id===location.hash.slice(1))||rows.find(row=>row.phase==='done')||rows[0];
+ const counts={done:0,running:0,waiting:0,stopped:0};for(const row of rows)counts[row.phase]++;
+ byId('summary').textContent='已完成 '+counts.done+' / '+rows.length+'　·　推理中 '+counts.running+'　·　待运行 '+counts.waiting+(counts.stopped?'　·　已中断 '+counts.stopped:'')+(snapshot.status==='FAILED'?'　·　批任务已停止':'');
+ const links=rows.map(row=>{
+  const a=document.createElement('a');a.href='#'+row.id;a.setAttribute('aria-current',String(row.id===chosen.id));
+  const title=document.createElement('span');title.textContent=row.title;const state=document.createElement('small');state.textContent=labels[row.phase];state.dataset.phase=row.phase;
+  a.append(title,state);return a
+ });byId('cases').replaceChildren(...links);
+ if(selection!==chosen.id){switchVersion++;pendingSwitch=null;selection=chosen.id;resetPair();result.pause();control.pause();if(control.readyState)control.currentTime=0}
+ byId('name').textContent=chosen.title;byId('prompt').textContent=chosen.caption;byId('prompt-zh').textContent=chosen.caption_zh;byId('seed').textContent='Seed '+chosen.seed+' · 原批次索引名「'+chosen.source_label+'」';
+ const layers=comparison.value==='layers';
+ byId('leftTitle').textContent=layers?'仅叠加 HDMap':'生成原片';
+ byId('rightTitle').textContent=layers?'叠加 HDMap + 原始目标框':'原始 HDMap 与目标框';
+ const left=layers?chosen.hdmap_overlay:chosen.grid;
+ const right=layers?chosen.overlay:chosen.control;
+ media(result,byId('resultEmpty'),left,'暂无成片');
+ media(control,byId('controlEmpty'),right,'暂无成片');
+ sync.hidden=!(left&&right)
+}
+comparison.onchange=async()=>{
+ if(!selection)return;
+ const version=++switchVersion;
+ const players=[result,control];
+ const before=pendingSwitch||{times:players.map(v=>v.currentTime),playing:players.map(v=>!v.paused&&!v.ended),together:paired};
+ pendingSwitch=before;
+ resetPair();display();
+ await Promise.all(players.map(v=>v.readyState>=1||!v.getAttribute('src')?Promise.resolve():new Promise(resolve=>v.addEventListener('loadedmetadata',resolve,{once:true}))));
+ if(version!==switchVersion)return;
+ pendingSwitch=null;
+ players.forEach((v,i)=>{if(v.readyState)v.currentTime=before.together?before.times[0]:before.times[i]});
+ try{
+  paired=before.together;
+  await Promise.all(players.map((v,i)=>before.playing[i]&&v.readyState?v.play():Promise.resolve()));
+  if(paired)sync.textContent='暂停同步播放'
+ }catch{result.pause();control.pause();resetPair()}
+};
+sync.onclick=async()=>{
+ if(paired&&!result.paused){result.pause();return}
+ try{
+  paired=true;control.currentTime=result.ended?0:result.currentTime;if(result.ended)result.currentTime=0;
+  await Promise.all([result.play(),control.play()]);sync.textContent='暂停同步播放'
+ }catch{result.pause();control.pause();resetPair()}
+};
+result.onpause=()=>{if(paired){control.pause();resetPair()}};
+result.onseeking=()=>{if(paired)control.currentTime=result.currentTime};
+result.ontimeupdate=()=>{if(paired&&Math.abs(control.currentTime-result.currentTime)>0.2)control.currentTime=result.currentTime};
+window.addEventListener('hashchange',display);
+async function refresh(){
+ try{const response=await fetch('state.json',{cache:'no-store'});if(!response.ok)throw Error();const next=await response.text();
+  if(next!==encoded){snapshot=JSON.parse(next);encoded=next;display()}byId('error').hidden=true
+ }catch{byId('error').textContent='进度暂时无法读取，请稍后刷新。';byId('error').hidden=false}
+ if(!snapshot||snapshot.status==='RUNNING')setTimeout(refresh,35000)
+}
+refresh();
+</script></body></html>
