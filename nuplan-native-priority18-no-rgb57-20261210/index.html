@@ -3,17 +3,19 @@
 <style>
 :root{color-scheme:dark;--bg:#11191d;--fg:#edf4f1;--muted:#b0c0bd;--line:#405150;--active:#9be5cb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Source Sans 3","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1820px;margin:auto;padding:34px clamp(16px,3vw,48px) 60px}header{border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:clamp(27px,3vw,44px);margin:0}h2{font-size:23px;margin:0 0 12px}p{margin:6px 0;color:var(--muted)}#summary{color:var(--active);font-weight:650;font-variant-numeric:tabular-nums}.workspace{margin-top:24px;display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr);gap:24px}nav{display:flex;flex-direction:column;gap:4px}nav a{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;color:var(--fg);padding:8px 10px;border-radius:5px}nav a:hover{background:#21302f}nav a[aria-current=true]{background:#294138;box-shadow:inset 3px 0 var(--active)}small{color:var(--muted);white-space:nowrap;font-size:12px}small[data-phase=done]{color:var(--active)}small[data-phase=running]{color:#f1cd86}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}figure{margin:0}figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:16px;font-weight:650;margin-bottom:6px}.mode{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--muted)}.mode select{font:inherit;color:var(--fg);background:#21302f;border:1px solid var(--line);border-radius:4px;padding:4px 8px}.screen{display:grid;place-items:center;background:#080c0d;aspect-ratio:2.6;border:1px solid var(--line);color:var(--muted)}video{display:block;width:100%;max-height:100%}[hidden]{display:none!important}.note{font-size:14px;margin-top:14px}#error{color:#f6be9c}button{margin-top:14px;padding:8px 16px;border:1px solid #6f9d8e;border-radius:5px;background:#294138;color:var(--fg);font:inherit;cursor:pointer}button:hover{background:#365347}@media(max-width:1020px){.pair{grid-template-columns:1fr}}@media(max-width:740px){main{padding-top:20px}.workspace{display:flex;flex-direction:column;gap:16px}nav{display:grid;grid-template-columns:repeat(2,minmax(135px,1fr));max-height:145px;overflow:auto;border-bottom:1px solid var(--line)}nav a{padding:5px 7px;font-size:14px}}
 
+.note a{color:var(--active)}
 .prompt-section{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
 .prompt-section h3{font-size:21px;margin:0}.prompt-section h4{font-size:16px;color:var(--active);margin:0 0 8px}
 .prompt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,48px);margin-top:14px}
 .prompt-grid p{margin:0;max-width:78ch;color:var(--fg);line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:850px){.prompt-grid{grid-template-columns:1fr}}
 </style></head><body><main><header><h1>六视角无首帧 · 原生 57 帧</h1>
-<p id="summary" role="status">正在读取推理进度…</p><p>六路画面都从噪声生成。18 例沿用原始 nuPlan 场景文本、地图和原生目标框，覆盖 10 段道路时序；共用时序的例子使用不同种子。</p></header>
+<p id="summary" role="status">正在读取推理进度…</p><p>模型从噪声生成六路画面。18 例沿用原始 nuPlan 场景文本、地图和原生目标框，覆盖 10 段道路时序。共用时序的例子使用不同种子。</p></header>
 <p id="error" role="alert" hidden></p><div class="workspace"><nav id="cases" aria-label="选择场景"></nav><section aria-labelledby="name"><h2 id="name"></h2>
-<label class="mode" for="comparison">对照内容 <select id="comparison"><option value="layers">两种叠加</option><option value="sources">生成原片与原始控制图</option></select></label><div class="pair"><figure><figcaption id="leftTitle">仅叠加 HDMap</figcaption><div class="screen"><video id="result" controls muted playsinline preload="metadata" hidden></video><span id="resultEmpty">等待成片</span></div></figure>
+<label class="mode" for="comparison">对照内容 <select id="comparison"><option value="layers">两种叠加</option><option value="sources">生成原片与原始控制图</option><option value="captured">实拍与生成 · 同帧 HDMap</option></select></label><div class="pair"><figure><figcaption id="leftTitle">仅叠加 HDMap</figcaption><div class="screen"><video id="result" controls muted playsinline preload="metadata" hidden></video><span id="resultEmpty">等待成片</span></div></figure>
 <figure><figcaption id="rightTitle">叠加 HDMap + 原始目标框</figcaption><div class="screen"><video id="control" controls muted playsinline preload="metadata" hidden></video><span id="controlEmpty">正在准备控制预览</span></div></figure></div>
-<button type="button" id="sync" hidden>同步播放</button><p class="note">上排从左到右为左前、正前、右前，下排为左后、正后、右后。两种叠加共用同一段生成视频。纯地图取自同一相机、同一帧的无框地图；带框版本使用推理时的原始控制图。单视角 832 × 480，57 帧，8 fps。模型使用第 8000 步 EMA 权重，整段一次采样 50 步，CFG 3。</p>
+<button type="button" id="sync" hidden>同步播放</button><p class="note">上排从左到右为左前、正前、右前，下排为左后、正后、右后。两种叠加共用同一段生成视频。两侧的 HDMap 按相机和帧号对齐。带框版本使用推理时的原始控制图。单视角 832 × 480，57 帧，8 fps。模型使用第 8000 步 EMA 权重，整段一次采样 50 步，CFG 3。</p>
+<p class="note" id="recorded-note" hidden>实拍来自 Motional nuPlan。每段取六路相机连续 57 帧，首尾采集间隔约 5.6 秒。画面已缩放并叠加纯 HDMap，两侧统一按 8 fps 播放。<a href="https://www.nuscenes.org/nuplan">nuPlan 数据集</a> · <a href="https://www.nuscenes.org/terms-of-use">数据使用条款</a> · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>
 <section class="prompt-section" aria-labelledby="prompt-heading">
 <h3 id="prompt-heading">本例推理提示词</h3><p id="seed"></p>
 <div class="prompt-grid">
@@ -25,6 +27,13 @@ const byId=id=>document.getElementById(id);
 const labels={done:'已完成',running:'推理中',waiting:'待运行',stopped:'已中断'};
 const result=byId('result'),control=byId('control'),sync=byId('sync');
 const comparison=byId('comparison');
+const modes={
+ layers:['仅叠加 HDMap','叠加 HDMap + 原始目标框','hdmap_overlay','overlay'],
+ sources:['生成原片','原始 HDMap 与目标框','grid','control'],
+ captured:['nuPlan 原始采集 + HDMap','无首帧生成 + 同帧 HDMap','recorded_hdmap','hdmap_overlay']
+};
+const initialMode=new URLSearchParams(location.search).get('view');
+if(Object.hasOwn(modes,initialMode))comparison.value=initialMode;
 let snapshot=null,encoded='',selection='',paired=false,switchVersion=0,pendingSwitch=null;
 function resetPair(){paired=false;sync.textContent='同步播放'}
 function media(el,empty,path,message){
@@ -46,16 +55,19 @@ function display(){
  });byId('cases').replaceChildren(...links);
  if(selection!==chosen.id){switchVersion++;pendingSwitch=null;selection=chosen.id;resetPair();result.pause();control.pause();if(control.readyState)control.currentTime=0}
  byId('name').textContent=chosen.title;byId('prompt').textContent=chosen.caption;byId('prompt-zh').textContent=chosen.caption_zh;byId('seed').textContent='Seed '+chosen.seed+' · 原批次索引名「'+chosen.source_label+'」';
- const layers=comparison.value==='layers';
- byId('leftTitle').textContent=layers?'仅叠加 HDMap':'生成原片';
- byId('rightTitle').textContent=layers?'叠加 HDMap + 原始目标框':'原始 HDMap 与目标框';
- const left=layers?chosen.hdmap_overlay:chosen.grid;
- const right=layers?chosen.overlay:chosen.control;
+ const [leftTitle,rightTitle,leftKey,rightKey]=modes[comparison.value];
+ byId('leftTitle').textContent=leftTitle;
+ byId('rightTitle').textContent=rightTitle;
+ byId('recorded-note').hidden=comparison.value!=='captured';
+ const left=chosen[leftKey],right=chosen[rightKey];
  media(result,byId('resultEmpty'),left,'暂无成片');
  media(control,byId('controlEmpty'),right,'暂无成片');
  sync.hidden=!(left&&right)
 }
 comparison.onchange=async()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('view',comparison.value);
+ history.replaceState(null,'',url);
  if(!selection)return;
  const version=++switchVersion;
  const players=[result,control];
