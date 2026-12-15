@@ -27,48 +27,140 @@ video{width:100%;aspect-ratio:26 / 15;display:block;background:#030609;object-fi
 footer{margin-top:16px;color:var(--dim);font-size:13px}
 #legend{margin:0 0 12px;color:var(--a)}
 @media(max-width:850px){main{width:94%;padding-top:15px}section{grid-template-columns:1fr}header{font-size:12px}.bar{padding:9px 11px}h2{font-size:15px}small{margin-left:8px}button{padding:7px 10px}nav{margin:14px 0 10px}.bar a{font-size:12px}.tools{gap:5px}}
+article[hidden]{display:none}
+#filters{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:20px 0 10px}
+#filters button{background:transparent;border-color:transparent;padding:7px 11px;color:var(--dim)}
+#filters button[aria-pressed="true"]{background:#193a37;border-color:#417268;color:#9ef5d8;font-weight:600}
+#filters button:hover{border-color:var(--a)}
+nav{margin:10px 0 14px}#count{color:var(--dim);font-size:14px}
+h2 small{white-space:nowrap} .bar a{white-space:nowrap} .bar{min-height:48px}
+#back{margin-left:auto}
+@media(max-width:620px){#filters button{padding:6px 7px;font-size:13px}#count{display:none}.bar{padding:8px 10px}h2{font-size:14px}h2 small{font-size:12px;margin-left:6px}h2 b{margin-right:7px}}
 </style></head>
 <body><main>
 <header><strong>NUPLAN　/　V3　/　EMA</strong><span>行人控制实验　·　2026.12.15</span></header>
-<h1>斑马线上的近距离行人　<span>44,000 步</span></h1>
-<p>首批 4 例模型生成视频。使用文本、地图和行人框控制，无首帧图像。距离取第 15 帧行人框中心到正前相机的水平距离。</p>
+<h1>近距离行人 · 20 例　<span>44,000 步</span></h1>
+<p>模型根据文本、地图和行人框生成视频，无首帧输入。目标视角为设定行人框所在的相机，距离取第 15 帧行人框中心到该相机的水平距离。</p>
+<div id="filters" role="group" aria-label="按场景筛选">
+<button data-filter="all" aria-pressed="true">全部 20</button>
+<button data-filter="crosswalk" aria-pressed="false">斑马线 8</button>
+<button data-filter="street" aria-pressed="false">街边 6</button>
+<button data-filter="shoulder" aria-pressed="false">高速及快速路路肩 6</button>
+</div>
 <nav aria-label="视频播放">
-<div class="tools"><button id="front" aria-pressed="true">正前视角</button><button id="six" aria-pressed="false">六视角</button></div>
-<div class="tools"><button id="replay">全部重播</button><button id="stop">全部暂停</button></div>
+<div class="tools"><button id="focus" aria-pressed="true">目标视角</button><button id="six" aria-pressed="false">六视角</button></div>
+<span id="count" aria-live="polite">20 条视频</span>
+<div class="tools"><button id="replay">重播</button><button id="stop">暂停</button></div>
 </nav>
 <p id="legend" hidden>上排　左前 · 正前 · 右前　　 下排　左后 · 正后 · 右后</p>
 <section aria-label="推理视频">
-<article><div class="bar"><h2><b>01</b>浅色上衣横穿<small>5.13 m</small></h2><a href="media/01-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="浅色上衣横穿" poster="media/01-44000.jpg" data-poster="media/01-44000.jpg" src="media/01-44000.mp4" data-front="media/01-44000.mp4" data-six="media/01-six.mp4"></video></article>
-<article><div class="bar"><h2><b>02</b>红衣行人过街<small>5.56 m</small></h2><a href="media/02-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="红衣行人过街" poster="media/02-44000.jpg" data-poster="media/02-44000.jpg" src="media/02-44000.mp4" data-front="media/02-44000.mp4" data-six="media/02-six.mp4"></video></article>
-<article><div class="bar"><h2><b>03</b>路口向右步行<small>5.94 m</small></h2><a href="media/03-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="路口向右步行" poster="media/03-44000.jpg" data-poster="media/03-44000.jpg" src="media/03-44000.mp4" data-front="media/03-44000.mp4" data-six="media/03-six.mp4"></video></article>
-<article><div class="bar"><h2><b>04</b>背包客过街<small>5.75 m</small></h2><a href="media/04-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="背包客过街" poster="media/04-44000.jpg" data-poster="media/04-44000.jpg" src="media/04-44000.mp4" data-front="media/04-44000.mp4" data-six="media/04-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-01"><div class="bar"><h2><b>01</b>浅色上衣横穿<small>正前 · 5.13 m</small></h2><a href="media/01-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="浅色上衣横穿" poster="media/01-44000.jpg" data-poster="media/01-44000.jpg" src="media/01-44000.mp4" data-focus="media/01-44000.mp4" data-six="media/01-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-02"><div class="bar"><h2><b>02</b>红衣行人过街<small>正前 · 5.56 m</small></h2><a href="media/02-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="红衣行人过街" poster="media/02-44000.jpg" data-poster="media/02-44000.jpg" src="media/02-44000.mp4" data-focus="media/02-44000.mp4" data-six="media/02-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-03"><div class="bar"><h2><b>03</b>路口向右步行<small>正前 · 5.94 m</small></h2><a href="media/03-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="路口向右步行" poster="media/03-44000.jpg" data-poster="media/03-44000.jpg" src="media/03-44000.mp4" data-focus="media/03-44000.mp4" data-six="media/03-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-04"><div class="bar"><h2><b>04</b>背包客过街<small>正前 · 5.75 m</small></h2><a href="media/04-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="背包客过街" poster="media/04-44000.jpg" data-poster="media/04-44000.jpg" src="media/04-44000.mp4" data-focus="media/04-44000.mp4" data-six="media/04-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-05"><div class="bar"><h2><b>05</b>快步穿越斑马线<small>正前 · 4.98 m</small></h2><a href="media/05-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="快步穿越斑马线" poster="media/05-44000.jpg" data-poster="media/05-44000.jpg" src="media/05-44000.mp4" data-focus="media/05-44000.mp4" data-six="media/05-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-06"><div class="bar"><h2><b>06</b>逆向过街<small>正前 · 6.39 m</small></h2><a href="media/06-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="逆向过街" poster="media/06-44000.jpg" data-poster="media/06-44000.jpg" src="media/06-44000.mp4" data-focus="media/06-44000.mp4" data-six="media/06-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-07"><div class="bar"><h2><b>07</b>街角向左步行<small>正前 · 6.02 m</small></h2><a href="media/07-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="街角向左步行" poster="media/07-44000.jpg" data-poster="media/07-44000.jpg" src="media/07-44000.mp4" data-focus="media/07-44000.mp4" data-six="media/07-six.mp4"></video></article>
+<article data-group="crosswalk" id="sample-08"><div class="bar"><h2><b>08</b>十字路口过街<small>正前 · 6.25 m</small></h2><a href="media/08-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="十字路口过街" poster="media/08-44000.jpg" data-poster="media/08-44000.jpg" src="media/08-44000.mp4" data-focus="media/08-44000.mp4" data-six="media/08-six.mp4"></video></article>
+<article data-group="street" id="sample-09"><div class="bar"><h2><b>09</b>门廊下步行<small>右前 · 5.84 m</small></h2><a href="media/09-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="门廊下步行" poster="media/09-44000.jpg" data-poster="media/09-44000.jpg" src="media/09-44000.mp4" data-focus="media/09-44000.mp4" data-six="media/09-six.mp4"></video></article>
+<article data-group="street" id="sample-10"><div class="bar"><h2><b>10</b>砖楼街边迎面步行<small>右前 · 6.67 m</small></h2><a href="media/10-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="砖楼街边迎面步行" poster="media/10-44000.jpg" data-poster="media/10-44000.jpg" src="media/10-44000.mp4" data-focus="media/10-44000.mp4" data-six="media/10-six.mp4"></video></article>
+<article data-group="street" id="sample-11"><div class="bar"><h2><b>11</b>沿街树下步行<small>右后 · 6.23 m</small></h2><a href="media/11-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="沿街树下步行" poster="media/11-44000.jpg" data-poster="media/11-44000.jpg" src="media/11-44000.mp4" data-focus="media/11-44000.mp4" data-six="media/11-six.mp4"></video></article>
+<article data-group="street" id="sample-12"><div class="bar"><h2><b>12</b>广场边慢行<small>右前 · 5.76 m</small></h2><a href="media/12-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="广场边慢行" poster="media/12-44000.jpg" data-poster="media/12-44000.jpg" src="media/12-44000.mp4" data-focus="media/12-44000.mp4" data-six="media/12-six.mp4"></video></article>
+<article data-group="street" id="sample-13"><div class="bar"><h2><b>13</b>店面外背包行人<small>右前 · 5.61 m</small></h2><a href="media/13-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="店面外背包行人" poster="media/13-44000.jpg" data-poster="media/13-44000.jpg" src="media/13-44000.mp4" data-focus="media/13-44000.mp4" data-six="media/13-six.mp4"></video></article>
+<article data-group="street" id="sample-14"><div class="bar"><h2><b>14</b>右后侧街边行人<small>右后 · 6.73 m</small></h2><a href="media/14-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="右后侧街边行人" poster="media/14-44000.jpg" data-poster="media/14-44000.jpg" src="media/14-44000.mp4" data-focus="media/14-44000.mp4" data-six="media/14-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-15"><div class="bar"><h2><b>15</b>公路外侧围栏<small>右前 · 6.07 m</small></h2><a href="media/15-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="公路外侧围栏" poster="media/15-44000.jpg" data-poster="media/15-44000.jpg" src="media/15-44000.mp4" data-focus="media/15-44000.mp4" data-six="media/15-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-16"><div class="bar"><h2><b>16</b>路肩巡检<small>右前 · 5.48 m</small></h2><a href="media/16-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="路肩巡检" poster="media/16-44000.jpg" data-poster="media/16-44000.jpg" src="media/16-44000.mp4" data-focus="media/16-44000.mp4" data-six="media/16-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-17"><div class="bar"><h2><b>17</b>砂石路肩<small>右前 · 6.18 m</small></h2><a href="media/17-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="砂石路肩" poster="media/17-44000.jpg" data-poster="media/17-44000.jpg" src="media/17-44000.mp4" data-focus="media/17-44000.mp4" data-six="media/17-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-18"><div class="bar"><h2><b>18</b>右后方公路路肩<small>右后 · 6.02 m</small></h2><a href="media/18-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="右后方公路路肩" poster="media/18-44000.jpg" data-poster="media/18-44000.jpg" src="media/18-44000.mp4" data-focus="media/18-44000.mp4" data-six="media/18-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-19"><div class="bar"><h2><b>19</b>隔离墙旁<small>右前 · 6.07 m</small></h2><a href="media/19-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="隔离墙旁" poster="media/19-44000.jpg" data-poster="media/19-44000.jpg" src="media/19-44000.mp4" data-focus="media/19-44000.mp4" data-six="media/19-six.mp4"></video></article>
+<article data-group="shoulder" id="sample-20"><div class="bar"><h2><b>20</b>左侧隔离带<small>左前 · 6.08 m</small></h2><a href="media/20-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls muted loop playsinline preload="none" aria-label="左侧隔离带" poster="media/20-44000.jpg" data-poster="media/20-44000.jpg" src="media/20-44000.mp4" data-focus="media/20-44000.mp4" data-six="media/20-six.mp4"></video></article>
 </section>
-<footer><span>每视角 832 × 480　·　29 帧　·　10 fps　·　2.9 秒</span><span>采样 50 步　·　CFG 3　·　种子 1</span></footer>
+<footer><span>每视角 832 × 480　·　29 帧　·　10 fps　·　2.9 秒</span><span>采样 50 步　·　CFG 3　·　种子 1</span><a href="#filters" id="back">返回筛选 ↑</a></footer>
 </main>
 <script>
 const byId=id=>document.getElementById(id);
 const clips=Array.from(document.querySelectorAll('video'));
-function play(v){v.play().catch(()=>{})}
-function mode(six){
- document.querySelector('section').classList.toggle('six',six);
- byId('front').setAttribute('aria-pressed',String(!six));
+const buttons=Array.from(document.querySelectorAll('[data-filter]'));
+const panel=document.querySelector('section');
+const query=new URLSearchParams(location.search);
+let group=buttons.some(b=>b.dataset.filter===query.get('group'))?query.get('group'):'all';
+let six=query.get('view')==='six',paused=false;
+const onScreen=new Set();
+function play(v){v.muted=true;v.play().catch(()=>{})}
+function show(v){
+ if(!v.closest('article').hidden && onScreen.has(v) && !paused)play(v);
+ else v.pause()
+}
+function render(){
+ panel.classList.toggle('six',six);
+ byId('focus').setAttribute('aria-pressed',String(!six));
  byId('six').setAttribute('aria-pressed',String(six));
  byId('legend').hidden=!six;
- clips.forEach(v=>{
-  const src=six?v.dataset.six:v.dataset.front;
-  if(v.getAttribute('src')===src)return;
-  v.closest('article').querySelector('a').href=src;
-  if(six)v.removeAttribute('poster');else v.poster=v.dataset.poster;
-  v.src=src;v.muted=true;play(v)
- });
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.filter===group));
+ let total=0;
+ for(const v of clips){
+  const card=v.closest('article');
+  card.hidden=group!=='all' && card.dataset.group!==group;
+  if(card.hidden){v.pause();continue}
+  total++;
+  const src=six?v.dataset.six:v.dataset.focus;
+  card.querySelector('a').href=src;
+  if(v.getAttribute('src')!==src){
+   if(six)v.removeAttribute('poster');else v.poster=v.dataset.poster;
+   v.src=src;
+  }
+  show(v)
+ }
+ byId('count').textContent=total+' 条视频';
+ const params=new URLSearchParams();
+ if(group!=='all')params.set('group',group);
+ if(six)params.set('view','six');
+ if(location.protocol.startsWith('http'))history.replaceState(null,'',location.pathname+(params.toString()?'?'+params:''));
 }
-byId('front').onclick=()=>mode(false);
-byId('six').onclick=()=>mode(true);
-byId('stop').onclick=()=>clips.forEach(v=>v.pause());
-byId('replay').onclick=()=>clips.forEach(v=>{v.currentTime=0;play(v)});
-if(new URLSearchParams(location.search).get('view')==='six')mode(true);
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(entries=>{
+  for(const e of entries){
+   if(e.isIntersecting)onScreen.add(e.target);else onScreen.delete(e.target);
+   show(e.target)
+  }
+ },{threshold:0.01});
+ for(const v of clips)io.observe(v)
+}else{for(const v of clips)onScreen.add(v)}
+for(const b of buttons)b.onclick=()=>{group=b.dataset.filter;render()};
+byId('focus').onclick=()=>{six=false;render()};
+byId('six').onclick=()=>{six=true;render()};
+byId('stop').onclick=()=>{
+ paused=!paused;
+ byId('stop').textContent=paused?'继续播放':'暂停';
+ clips.forEach(show)
+};
+byId('replay').onclick=()=>{
+ paused=false;
+ byId('stop').textContent='暂停';
+ for(const v of clips){
+  if(v.closest('article').hidden || !onScreen.has(v))continue;
+  v.currentTime=0;play(v)
+ }
+};
+render();
 </script></body></html>
