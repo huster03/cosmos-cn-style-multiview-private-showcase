@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><title>近距离行人 · 44,000 步 | nuPlan V3</title>
+<style>
+:root{--bg:#0b1119;--fg:#f0f4f9;--dim:#a6b5c5;--a:#78e3c2;--line:#2b3745}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1360px);margin:auto;padding:24px 0 42px}
+header,nav,.bar,footer,.tools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header{font-size:13px;letter-spacing:.08em;color:var(--a);border-bottom:1px solid var(--line);padding-bottom:13px}
+a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}
+h1{font-size:clamp(26px,3.2vw,38px);margin:17px 0 4px;letter-spacing:.02em}
+h1 span{color:var(--a);font-weight:500;font-size:.68em;white-space:nowrap}
+p{color:var(--dim);margin:0;font-size:14px}
+nav{margin:20px 0 13px}.tools{gap:6px}button{font:inherit;font-size:14px;cursor:pointer;padding:7px 14px;border-radius:7px;background:#17222f;color:var(--fg);border:1px solid #344256}
+button:hover{border-color:var(--a)}button[aria-pressed=true]{background:#87e3c7;color:#071d19;border-color:transparent;font-weight:600}
+:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+section{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#121d29}
+.bar{padding:11px 14px}.bar a{font-size:13px}
+h2{font-size:16px;font-weight:600;margin:0}h2 b{font:500 14px ui-monospace,monospace;color:var(--a);margin-right:12px}
+small{color:var(--dim);margin-left:12px;font-size:13px;font-weight:400}
+video{width:100%;aspect-ratio:26 / 15;display:block;background:#030609;object-fit:contain}
+.six video{aspect-ratio:13 / 5}
+footer{margin-top:16px;color:var(--dim);font-size:13px}
+#legend{margin:0 0 12px;color:var(--a)}
+@media(max-width:850px){main{width:94%;padding-top:15px}section{grid-template-columns:1fr}header{font-size:12px}.bar{padding:9px 11px}h2{font-size:15px}small{margin-left:8px}button{padding:7px 10px}nav{margin:14px 0 10px}.bar a{font-size:12px}.tools{gap:5px}}
+</style></head>
+<body><main>
+<header><strong>NUPLAN　/　V3　/　EMA</strong><span>行人控制实验　·　2026.12.15</span></header>
+<h1>斑马线上的近距离行人　<span>44,000 步</span></h1>
+<p>首批 4 例模型生成视频。使用文本、地图和行人框控制，无首帧图像。距离取第 15 帧行人框中心到正前相机的水平距离。</p>
+<nav aria-label="视频播放">
+<div class="tools"><button id="front" aria-pressed="true">正前视角</button><button id="six" aria-pressed="false">六视角</button></div>
+<div class="tools"><button id="replay">全部重播</button><button id="stop">全部暂停</button></div>
+</nav>
+<p id="legend" hidden>上排　左前 · 正前 · 右前　　 下排　左后 · 正后 · 右后</p>
+<section aria-label="推理视频">
+<article><div class="bar"><h2><b>01</b>浅色上衣横穿<small>5.13 m</small></h2><a href="media/01-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="浅色上衣横穿" poster="media/01-44000.jpg" data-poster="media/01-44000.jpg" src="media/01-44000.mp4" data-front="media/01-44000.mp4" data-six="media/01-six.mp4"></video></article>
+<article><div class="bar"><h2><b>02</b>红衣行人过街<small>5.56 m</small></h2><a href="media/02-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="红衣行人过街" poster="media/02-44000.jpg" data-poster="media/02-44000.jpg" src="media/02-44000.mp4" data-front="media/02-44000.mp4" data-six="media/02-six.mp4"></video></article>
+<article><div class="bar"><h2><b>03</b>路口向右步行<small>5.94 m</small></h2><a href="media/03-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="路口向右步行" poster="media/03-44000.jpg" data-poster="media/03-44000.jpg" src="media/03-44000.mp4" data-front="media/03-44000.mp4" data-six="media/03-six.mp4"></video></article>
+<article><div class="bar"><h2><b>04</b>背包客过街<small>5.75 m</small></h2><a href="media/04-44000.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="背包客过街" poster="media/04-44000.jpg" data-poster="media/04-44000.jpg" src="media/04-44000.mp4" data-front="media/04-44000.mp4" data-six="media/04-six.mp4"></video></article>
+</section>
+<footer><span>每视角 832 × 480　·　29 帧　·　10 fps　·　2.9 秒</span><span>采样 50 步　·　CFG 3　·　种子 1</span></footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const clips=Array.from(document.querySelectorAll('video'));
+function play(v){v.play().catch(()=>{})}
+function mode(six){
+ document.querySelector('section').classList.toggle('six',six);
+ byId('front').setAttribute('aria-pressed',String(!six));
+ byId('six').setAttribute('aria-pressed',String(six));
+ byId('legend').hidden=!six;
+ clips.forEach(v=>{
+  const src=six?v.dataset.six:v.dataset.front;
+  if(v.getAttribute('src')===src)return;
+  v.closest('article').querySelector('a').href=src;
+  if(six)v.removeAttribute('poster');else v.poster=v.dataset.poster;
+  v.src=src;v.muted=true;play(v)
+ });
+}
+byId('front').onclick=()=>mode(false);
+byId('six').onclick=()=>mode(true);
+byId('stop').onclick=()=>clips.forEach(v=>v.pause());
+byId('replay').onclick=()=>clips.forEach(v=>{v.currentTime=0;play(v)});
+if(new URLSearchParams(location.search).get('view')==='six')mode(true);
+</script></body></html>
