@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>VAE 压缩与重建对照 · 下载公开版</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1a3633;background:#f7f7f2;font:16px/1.65 system-ui,sans-serif}
+main{max-width:1032px;margin:auto;padding:24px clamp(16px,4vw,42px) 54px}nav,.actions,footer,.links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px}
+a{color:#075e52;text-underline-offset:4px}nav{padding-bottom:16px;border-bottom:1px solid #c5cfc8}nav a:last-child{margin-left:auto}
+header{padding:clamp(24px,5vw,50px) 0 24px}h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.25;letter-spacing:-.025em;margin:9px 0 12px}
+.label{color:#346b5f;font-weight:650;font-size:14px;letter-spacing:.08em}h2{font-size:21px;margin-bottom:8px}.btn{display:inline-block;padding:12px 21px;background:#075e52;color:#fff;text-decoration:none;border-radius:8px;font-weight:650}
+.btn:hover{background:#064239}a:focus-visible{outline:3px solid #d28435;outline-offset:3px}.actions{margin:22px 0 12px}details{font-size:14px;color:#405c55}summary{cursor:pointer}code{display:block;overflow-wrap:anywhere;padding:6px 0}
+section{display:grid;gap:16px;grid-template-columns:1fr 1fr}article{background:white;border:1px solid #ccd8d1;border-radius:12px;padding:22px;display:flex;flex-direction:column}
+article p{margin-bottom:16px}.links{margin-top:auto;font-size:15px}.use{padding:26px 0}footer{font-size:14px;color:#4b655e;border-top:1px solid #c5cfc8;padding-top:16px}
+@media(max-width:660px){section{grid-template-columns:1fr}nav a:last-child{margin-left:0}nav{font-size:14px;gap:8px 14px}article{padding:17px}}
+</style></head><body><main>
+<nav><a href="index.html#s01_07">← Waymo 对照</a><a href="nuplan.html">nuPlan 对照</a><a href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/tag/vae-comparison-20261216">GitHub Release ↗</a></nav>
+<header><p class="label">离线公开版　/　19 段视频 · 127 张 PNG · 3 份 CSV</p>
+<h1>VAE 压缩与重建对照</h1>
+<p>同一段行人视频，逐帧对比原始输入、Cosmos 和 Wan 5B 的重建效果。</p>
+<div class="actions"><a class="btn" href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/download/vae-comparison-20261216/vae-comparison-public.zip" download>↓ 下载公开版 ZIP · 53.5 MiB</a><a href="index.html#protocol">查看压缩倍率与评测方法</a></div>
+<details><summary>核对文件大小与 SHA-256</summary><code>vae-comparison-public.zip · 56,126,691 字节<br>476042287e161c3ea729ef4906878658906f590f00be0bf33c8b7d9b2cd40d30</code></details>
+</header>
+<section aria-label="离线包内容"><article><h2>Waymo · 72 例指标</h2><p>按行人像素高度比较重建误差。附 10 段示例视频，展示同一条轨迹的原街景和九档缩放。其余 62 例提供指标。</p>
+<div class="links"><a href="vae_per_clip.csv" download>逐例指标 CSV</a><a href="vae_summary.csv" download>分档汇总 CSV</a></div></article>
+<article><h2>nuPlan · 9 例视频</h2><p>每例含连续 9 帧无损对照图，可放大查看步态、手脚和轮廓。另附行人位置标注和整帧重建图。</p>
+<div class="links"><a href="nuplan-media/summary.csv" download>nuPlan 指标 CSV</a></div></article></section>
+<div class="use"><h2>离线查看</h2><p>将整个 ZIP 解压到同一文件夹，保留子目录。用 Chrome 或 Edge 打开 <strong>index.html</strong> 即可断网查看，无需安装依赖。公开版与在线比较页的 VAE 样本范围相同。</p></div>
+<footer><p>仅供非商业研究。数据来源与使用条款见 <a href="https://waymo.com/open/terms/">Waymo Open Dataset</a> 和 <a href="nuplan-terms.txt">nuPlan</a>。</p></footer>
+</main></body></html>
