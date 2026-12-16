@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>nuPlan · 筛选后的行人训练样本</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#203533;background:#f7f7f2;font:16px/1.55 system-ui,sans-serif}main{max-width:1290px;margin:auto;padding:22px clamp(14px,3vw,40px) 48px}
+nav,.bar,.tools,.switch,footer{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}nav{border-bottom:1px solid #c5cfc8;padding-bottom:13px}a{color:#075e52;text-underline-offset:4px}nav a[aria-current]{font-weight:700}nav .dl{margin-left:auto}
+h1{font-size:clamp(25px,3.3vw,35px);line-height:1.3;margin:23px 0 7px}p{margin:0}#intro,footer,.dim{color:#4b655e}.bar{justify-content:space-between;margin:18px 0 8px}h2{font-size:clamp(18px,2vw,23px);margin:0}button,.dl{background:#fff;border:1px solid #c5cfc8;color:#175246;font:inherit;cursor:pointer;border-radius:7px;padding:7px 13px;text-decoration:none}
+.switch{gap:6px;font-size:14px}button:hover{border-color:#075e52}button[aria-pressed=true],.dl{color:white;background:#075e52;border-color:#075e52}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d68c23;outline-offset:3px}#legend{font-size:14px;margin:4px 0 8px}#framebox{width:100%;position:relative;border-radius:9px;overflow:hidden;background:#102222;aspect-ratio:1664/480}#framebox.six{aspect-ratio:2496/960}
+video{width:100%;height:100%;display:block}i{position:absolute;pointer-events:none;box-shadow:0 0 0 1px #473a16;border:2px solid #ffdc49;border-radius:2px}#warning{background:#fff2cd;color:#723d00;padding:9px}
+.tools{margin:10px 0 6px;gap:8px 14px;font-size:14px}.tools button{padding:5px 12px}.tools a{margin-left:auto}#slider{flex:1;min-width:100px;accent-color:#075e52;margin:0}output{font-variant-numeric:tabular-nums}input{accent-color:#075e52}
+#stats{font-size:15px}#tiles{margin:18px 0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px}
+#tiles button{min-width:0;border-radius:8px;padding:0;overflow:hidden;text-align:left;font-size:14px}
+#tiles img{display:block;width:100%;height:auto}#tiles b,#tiles span{display:block;padding:7px 9px 0}#tiles span{font-size:13px;padding:1px 9px 8px}#tiles button[aria-pressed=true]{box-shadow:0 0 0 2px #075e52}
+details{margin-top:16px}details p{margin:8px 0;color:#47615a}summary{cursor:pointer;color:#075e52;font-weight:650}
+footer{border-top:1px solid #c5cfc8;margin-top:22px;padding:15px 0;font-size:14px}
+@media(max-width:1050px){#tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:690px){#tiles{grid-template-columns:repeat(2,minmax(0,1fr))}nav{font-size:14px}nav .dl,.tools a{margin-left:0}#slider{order:5;flex-basis:100%}.switch button{padding:6px 8px;font-size:13px}#stats,#intro{font-size:14px}#framebox{border-radius:4px}.tools{gap:8px}i{border-width:1px}}
+</style></head><body><main>
+<nav><a href="index.html#s01_07">Waymo 行人重建</a><a href="nuplan.html">nuPlan 行人重建</a><a aria-current="page" href="samples.html">筛选后的训练样本</a><a class="dl" href="download.html">下载离线版 ↓</a></nav>
+<h1>nuPlan 行人训练样本</h1>
+<p id="intro">从筛选后的 27,125 段训练数据中选出 6 例。每段 29 帧，黄框标出满足筛选条件的行人。这里展示实拍画面和训练控制信号。</p>
+<section id="view">
+<div class="bar"><h2 id="title" aria-live="polite"></h2>
+<div class="switch" aria-label="画面类型"><button data-mode="train">实拍与控制</button><button data-mode="train6">六视角实拍</button><button data-mode="trctrl6">六视角控制</button></div></div>
+<div id="legend"></div>
+<div id="framebox"><video id="player" preload="metadata" muted loop playsinline aria-label="所选训练片段"></video><i hidden id="a"></i><i hidden id="b"></i></div>
+<p hidden id="warning">此浏览器无法播放 H.264。可下载当前 MP4，或打开定位图查看目标。</p>
+<div class="tools">
+<button id="run">播放</button><button id="back" aria-label="上一帧">−1 帧</button><button id="next" aria-label="下一帧">+1 帧</button>
+<output id="current">01 / 29</output><input id="slider" aria-label="跳到指定帧" type="range" step="1" min="1" max="29" value="1">
+<label><input type="checkbox" id="overlay" checked> 黄框</label><a id="still" target="_blank" rel="noopener">定位图</a><a download id="save">下载当前 MP4</a>
+</div>
+<p id="stats" class="dim"></p></section>
+<div id="tiles" aria-label="选择样本"><button aria-label="第1例 斑马线上多人横穿"><img width="832" height="480" src="filtered/22-train.jpg" alt="正前相机行人定位"><b>斑马线上多人横穿</b><span>01 · 正前 · 5.5 m</span></button><button aria-label="第2例 路口车流与路边行人"><img width="832" height="480" src="filtered/01-train.jpg" alt="正前相机行人定位"><b>路口车流与路边行人</b><span>02 · 正前 · 12.0 m</span></button><button aria-label="第3例 逆光路口的人群"><img width="832" height="480" src="filtered/03-train.jpg" alt="左前相机行人定位"><b>逆光路口的人群</b><span>03 · 左前 · 6.0 m</span></button><button aria-label="第4例 建筑入口的近处行人"><img width="832" height="480" src="filtered/08-train.jpg" alt="右前相机行人定位"><b>建筑入口的近处行人</b><span>04 · 右前 · 4.2 m</span></button><button aria-label="第5例 护栏后的行人"><img width="832" height="480" src="filtered/12-train.jpg" alt="右后相机行人定位"><b>护栏后的行人</b><span>05 · 右后 · 6.8 m</span></button><button aria-label="第6例 绿篱遮挡下半身"><img width="832" height="480" src="filtered/13-train.jpg" alt="左后相机行人定位"><b>绿篱遮挡下半身</b><span>06 · 左后 · 8.7 m</span></button></div>
+<details open><summary>筛选条件与读图方法</summary>
+<p>单相机输入为 832 × 480 像素。同一行人在同一相机连续至少 9 帧的画面内投影框宽 ≥ 65 像素、高 ≥ 96 像素。黄框只在达标区间显示。投影框满足尺寸要求时，实拍中的人仍可能被遮挡。</p>
+<p>距离为达标区间中间帧的相机到行人框中心的水平距离。定位图及框宽高也取这一帧。每段有 6 个同步视角，黄框仅在所选相机显示。切换画面类型会保留当前帧。</p>
+<p>这 6 例从已有的随机抽样和近距离匹配样本中挑选，用于查看路口人群、近处行人和遮挡情况。它们不参与本页导航中两套 VAE 的 9 帧重建指标统计。</p></details>
+<footer><p>街景数据由 Motional AD Inc. 提供。示例经过缩放、拼接和投影标注，含地图与目标框控制可视化。相关画面和改编素材采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可，适用 <a href="nuplan-terms.txt">nuPlan 数据集条款</a>。<a href="https://nuplan.org/">数据来源</a></p></footer>
+</main>
+<script>
+const rows=[{"first":1,"last":29,"mark":15,"w":117,"h":224,"rects":[[559,240,684,472],[546,241,669,472],[533,242,654,471],[519,242,637,471],[503,243,621,472],[488,243,605,472],[473,244,591,472],[458,244,575,471],[442,245,558,471],[425,245,541,471],[409,245,525,471],[394,246,509,471],[380,246,495,471],[364,247,479,471],[348,247,465,471],[333,247,451,471],[318,248,438,470],[305,248,426,470],[291,248,413,470],[275,248,398,470],[259,249,383,469],[245,249,370,469],[234,249,360,469],[220,249,347,469],[206,249,334,468],[190,250,320,468],[177,250,308,468],[164,250,297,468],[151,250,285,467]],"cam_name":"CAM_F0","id":"22","name":"斑马线上多人横穿","camera":"正前","distance":"5.5"},{"first":1,"last":24,"mark":13,"w":97,"h":130,"rects":[[638,215,717,329],[642,215,722,330],[646,215,727,331],[650,214,733,332],[655,214,739,333],[659,214,745,334],[664,213,751,335],[669,213,757,336],[674,212,764,337],[679,212,770,338],[684,212,777,339],[689,211,784,340],[694,211,791,341],[699,210,797,342],[705,209,804,343],[710,209,811,344],[716,209,818,345],[723,208,825,347],[731,208,832,348],[739,208,832,349],[747,208,832,350],[753,208,832,350],[760,208,832,350],[767,208,832,350]],"cam_name":"CAM_F0","id":"01","name":"路口车流与路边行人","camera":"正前","distance":"12.0"},{"first":1,"last":29,"mark":15,"w":130,"h":221,"rects":[[426,241,532,415],[433,242,540,417],[441,242,550,420],[449,244,559,425],[458,245,570,429],[466,246,580,433],[475,248,590,438],[483,251,599,444],[490,254,609,451],[496,255,618,456],[502,256,627,461],[508,256,635,465],[514,255,641,467],[518,253,647,469],[522,250,652,471],[526,247,658,472],[529,244,664,474],[533,241,672,477],[536,239,678,480],[539,237,685,480],[543,236,692,480],[547,236,701,480],[551,236,709,480],[556,237,718,480],[561,238,727,480],[570,243,738,480],[576,246,749,480],[583,247,759,480],[590,247,769,480]],"cam_name":"CAM_L0","id":"03","name":"逆光路口的人群","camera":"左前","distance":"6.0"},{"first":1,"last":29,"mark":15,"w":181,"h":253,"rects":[[294,237,426,480],[303,235,437,480],[308,233,448,480],[312,232,457,480],[317,230,464,480],[321,229,470,480],[322,228,476,480],[322,228,482,480],[322,228,486,480],[321,228,489,480],[323,228,492,480],[326,227,496,480],[328,227,501,480],[329,227,507,480],[332,227,513,480],[334,226,518,480],[335,226,521,480],[335,225,524,480],[337,223,527,480],[338,222,531,480],[340,220,534,480],[343,219,537,480],[348,217,542,480],[353,215,547,480],[361,214,550,480],[369,212,558,480],[380,211,575,480],[393,209,594,480],[409,207,616,480]],"cam_name":"CAM_R0","id":"08","name":"建筑入口的近处行人","camera":"右前","distance":"4.2"},{"first":10,"last":29,"mark":20,"w":144,"h":225,"rects":[[0,214,66,464],[0,214,82,465],[0,214,97,465],[0,214,111,465],[0,215,124,464],[0,215,137,461],[0,216,151,457],[13,217,165,453],[28,217,177,449],[42,218,189,446],[56,218,200,443],[70,218,212,439],[84,218,223,436],[96,218,233,432],[107,218,242,429],[118,218,251,426],[130,219,260,423],[141,219,269,420],[152,219,278,417],[162,219,285,414]],"cam_name":"CAM_R2","id":"12","name":"护栏后的行人","camera":"右后","distance":"6.8"},{"first":1,"last":29,"mark":15,"w":86,"h":154,"rects":[[580,221,665,375],[580,221,664,375],[583,221,663,374],[585,221,662,374],[586,221,661,374],[587,221,660,374],[587,221,660,374],[585,221,661,374],[583,221,662,374],[582,221,663,374],[580,221,665,375],[578,220,666,375],[578,220,666,374],[578,219,666,374],[579,219,665,373],[579,219,665,374],[578,220,665,375],[578,222,666,377],[578,222,666,378],[581,223,663,377],[585,222,657,378],[584,222,659,378],[587,222,660,378],[592,222,665,377],[595,222,672,377],[598,222,680,376],[601,223,688,377],[605,223,695,376],[610,223,702,376]],"cam_name":"CAM_L2","id":"13","name":"绿篱遮挡下半身","camera":"左后","distance":"8.7"}],get=id=>document.getElementById(id),v=get('player'),tiles=Array.from(document.querySelectorAll('#tiles button')),buttons=Array.from(document.querySelectorAll('[data-mode]'));
+const pos={CAM_F0:[1,0],CAM_L0:[0,0],CAM_R0:[2,0],CAM_L2:[0,1],CAM_R2:[2,1],CAM_B0:[1,1]};
+let index=0,mode='train',f=1,resume=false,waiting=false;
+function box(el,rect,x,y,w,h){
+ el.hidden=!rect||!get('overlay').checked;
+ if(el.hidden)return;
+ const [l,t,r,b]=rect;
+ Object.assign(el.style,{left:(x+l/832)*100/w+'%',top:(y+t/480)*100/h+'%',width:(r-l)*100/832/w+'%',height:(b-t)*100/480/h+'%'});
+}
+function display(frame){
+ f=Math.max(1,Math.min(29,frame));
+ get('current').textContent=String(f).padStart(2,'0')+' / 29';
+ get('slider').value=f;
+ const r=rows[index],rect=r.rects[f-r.first],both=mode==='train';
+ box(get('a'),rect,...(both?[0,0,2,1]:[...pos[r.cam_name],3,2]));
+ box(get('b'),both&&rect,1,0,2,1);
+}
+function tick(t){if(!waiting)display(Math.floor(t*10+.001)+1)}
+function redraw(){
+ if(v.requestVideoFrameCallback)v.requestVideoFrameCallback((_,md)=>{if(!v.paused)tick(md.mediaTime);redraw()});
+ else requestAnimationFrame(()=>{if(!v.paused)tick(v.currentTime);redraw()});
+}
+function play(){v.play().catch(()=>{get('run').textContent='播放'})}
+function seek(n){resume=false;v.pause();display(n);if(!waiting&&v.readyState)v.currentTime=(f-1)/10+.002}
+function load(i,m,keep,auto){
+ const r=rows[i];waiting=true;resume=auto;v.pause();index=i;mode=m;
+ const src='filtered/'+r.id+'-'+m+'.mp4',both=m==='train';
+ get('title').textContent=String(i+1).padStart(2,'0')+' / 06　'+r.name;
+ get('legend').textContent=both?'左侧为'+r.camera+'相机实拍，右侧为同帧 HD Map 与目标框控制。':'上排从左到右为左前、正前、右前。下排从左到右为左后、正后、右后。';
+ get('framebox').classList.toggle('six',!both);
+ get('stats').textContent=r.camera+' · '+r.cam_name+'　距离 '+r.distance+' m　达标帧 '+r.first+'–'+r.last+'（共 '+(r.last-r.first+1)+' 帧）　定位帧 '+r.mark+'　框宽高 '+r.w+' × '+r.h+' px';
+ tiles.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(m===b.dataset.mode)));
+ get('warning').hidden=true;get('save').href=src;get('still').href='filtered/'+r.id+'-train.jpg';
+ display(keep?f:r.mark);
+ v.src=src;v.load();
+ try{history.replaceState(null,'','#sample-'+(i+1))}catch(e){}
+}
+v.onloadedmetadata=()=>{waiting=false;v.currentTime=(f-1)/10+.002;if(resume)play()};
+v.onerror=()=>{get('warning').hidden=false;get('a').hidden=get('b').hidden=true};
+v.onplay=()=>get('run').textContent='暂停';
+v.onpause=()=>get('run').textContent='播放';
+get('run').onclick=()=>{if(v.paused)play();else v.pause()};
+get('back').onclick=()=>seek(f-1);get('next').onclick=()=>seek(f+1);
+get('slider').oninput=e=>seek(Number(e.target.value));
+get('overlay').onchange=()=>display(f);
+tiles.forEach((b,i)=>b.onclick=()=>{load(i,mode,false,false);get('view').scrollIntoView({block:'nearest'})});
+buttons.forEach(b=>b.onclick=()=>load(index,b.dataset.mode,true,!v.paused));
+function start(){const n=Number(location.hash.split('sample-')[1]);load(n>=1&&n<=rows.length&&Number.isInteger(n)?n-1:0,mode,false,false)}
+window.addEventListener('hashchange',start);start();redraw();
+</script></body></html>

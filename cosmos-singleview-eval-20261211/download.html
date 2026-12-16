@@ -11,17 +11,17 @@ section{display:grid;gap:16px;grid-template-columns:1fr 1fr}article{background:w
 article p{margin-bottom:16px}.links{margin-top:auto;font-size:15px}.use{padding:26px 0}footer{font-size:14px;color:#4b655e;border-top:1px solid #c5cfc8;padding-top:16px}
 @media(max-width:660px){section{grid-template-columns:1fr}nav a:last-child{margin-left:0}nav{font-size:14px;gap:8px 14px}article{padding:17px}}
 </style></head><body><main>
-<nav><a href="index.html#s01_07">← Waymo 对照</a><a href="nuplan.html">nuPlan 对照</a><a href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/tag/vae-comparison-20261216">GitHub Release ↗</a></nav>
-<header><p class="label">离线公开版　/　19 段视频 · 127 张 PNG · 3 份 CSV</p>
+<nav><a href="samples.html">训练样本 · 6 例</a><a href="index.html#s01_07">← Waymo 对照</a><a href="nuplan.html">nuPlan 对照</a><a href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/tag/vae-comparison-20261216">GitHub Release ↗</a></nav>
+<header><p class="label">离线公开版　/　37 段视频 · 127 张 PNG · 6 张定位图 · 3 份 CSV</p>
 <h1>VAE 压缩与重建对照</h1>
-<p>同一段行人视频，逐帧对比原始输入、Cosmos 和 Wan 5B 的重建效果。</p>
-<div class="actions"><a class="btn" href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/download/vae-comparison-20261216/vae-comparison-public.zip" download>↓ 下载公开版 ZIP · 53.5 MiB</a><a href="index.html#protocol">查看压缩倍率与评测方法</a></div>
-<details><summary>核对文件大小与 SHA-256</summary><code>vae-comparison-public.zip · 56,126,691 字节<br>476042287e161c3ea729ef4906878658906f590f00be0bf33c8b7d9b2cd40d30</code></details>
+<p>逐帧对比原始输入、Cosmos 和 Wan 5B 的重建效果。离线包另含 6 例 nuPlan 训练样本。</p>
+<div class="actions"><a class="btn" href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/download/vae-comparison-20261216/vae-comparison-with-samples.zip" download>↓ 下载公开版 ZIP · 88.3 MiB</a><a href="https://github.com/huster03/cosmos-cn-style-multiview-private-showcase/releases/download/vae-comparison-20261216/vae-comparison-public.zip">仅下载 VAE 对照 · 53.5 MiB</a><a href="index.html#protocol">查看压缩倍率与评测方法</a></div>
+<details><summary>核对文件大小与 SHA-256</summary><code>vae-comparison-with-samples.zip · 92,572,938 字节<br>e166deed10412471fe5882f5a521ab08526821c17c4899fd741d9a595ee67b9f</code></details>
 </header>
 <section aria-label="离线包内容"><article><h2>Waymo · 72 例指标</h2><p>按行人像素高度比较重建误差。附 10 段示例视频，展示同一条轨迹的原街景和九档缩放。其余 62 例提供指标。</p>
 <div class="links"><a href="vae_per_clip.csv" download>逐例指标 CSV</a><a href="vae_summary.csv" download>分档汇总 CSV</a></div></article>
 <article><h2>nuPlan · 9 例视频</h2><p>每例含连续 9 帧无损对照图，可放大查看步态、手脚和轮廓。另附行人位置标注和整帧重建图。</p>
-<div class="links"><a href="nuplan-media/summary.csv" download>nuPlan 指标 CSV</a></div></article></section>
+<div class="links"><a href="nuplan-media/summary.csv" download>nuPlan 指标 CSV</a></div></article><article style="grid-column:1/-1"><h2>筛选后的训练样本 · 6 例</h2><p>每例 29 帧，可切换实拍与控制对照、六视角实拍和六视角控制。可逐帧查看投影框及遮挡情况。</p><div class="links"><a href="samples.html">查看 6 例训练样本 →</a></div></article></section>
 <div class="use"><h2>离线查看</h2><p>将整个 ZIP 解压到同一文件夹，保留子目录。用 Chrome 或 Edge 打开 <strong>index.html</strong> 即可断网查看，无需安装依赖。公开版与在线比较页的 VAE 样本范围相同。</p></div>
 <footer><p>仅供非商业研究。数据来源与使用条款见 <a href="https://waymo.com/open/terms/">Waymo Open Dataset</a> 和 <a href="nuplan-terms.txt">nuPlan</a>。</p></footer>
 </main></body></html>

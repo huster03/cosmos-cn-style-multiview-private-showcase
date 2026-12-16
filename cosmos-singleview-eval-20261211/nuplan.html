@@ -6,7 +6,7 @@ a.dl:hover{background:#064239}nav a.dl:focus{outline:3px solid #ef991b}.buttons{
 footer{margin-top:30px;padding:12px 0;border-top:1px solid #c5cfc8;color:#516760;font-size:14px}
 #protocol table{display:block;overflow-x:auto}#protocol table tr>*{white-space:nowrap}.id{overflow-wrap:anywhere}select{max-width:100%}
 @media(max-width:720px){nav a.dl{margin-left:0}nav{font-size:14px;gap:9px 15px}main{max-width:100vw}.grid>*{min-width:0}aside{overflow-x:auto}}
-</style></head><body><main><nav><a href="index.html">Waymo 行人尺寸实验</a><a aria-current="page" href="nuplan.html">nuPlan 行人重建</a><a href="generation.html">单视角与七视角生成</a><a class="dl" href="download.html">下载离线版 ↓</a></nav>
+</style></head><body><main><nav><a href="index.html">Waymo 行人尺寸实验</a><a aria-current="page" href="nuplan.html">nuPlan 行人重建</a><a href="generation.html">单视角与七视角生成</a><a href="samples.html">训练样本 · 6 例</a><a class="dl" href="download.html">下载离线版 ↓</a></nav>
 <h1>nuPlan 行人的 VAE 重建</h1><p>两套 VAE 均已完成 9 例对照。</p>
 <p>9 个独立验证片段，每档 3 名行人。两套 VAE 使用相同的连续 9 帧。按训练流程，将相机原图双线性抗锯齿缩放至 832×480，整帧编码后再解码。使用相同的本机 CPU BF16 混合精度。行人尺寸来自 3D 标注框在训练画面上的投影，可能包含衣物周围的背景。</p>
 <p>每条从左到右是原始输入、Cosmos 使用的 Wan2.1 VAE、Wan 5B 使用的 Wan2.2 VAE。三列从各自整帧取同一位置的 160×196 px 局部，以最近邻统一放大 2 倍，保留真实大小差异。标题是 9 帧框宽、框高的中位数。可播放短片看步态，也可点帧号查看无损 PNG。</p>
