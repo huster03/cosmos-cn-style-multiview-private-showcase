@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>慢行场景 · 前视转六视角 | Reference80</title>
+<style>
+:root{color-scheme:dark;--bg:#101519;--ink:#ecf2f0;--dim:#a4b2b9;--accent:#90e3c7;--line:#2e3b40;--paper:#192227;--mono:ui-monospace,Consolas,monospace}*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+button,a{font:inherit;text-decoration:none;cursor:pointer;color:inherit}button{background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:8px 13px}button:hover,a:hover{color:var(--accent);border-color:var(--accent)}button[aria-pressed=true]{background:#183831;color:var(--accent);border-color:#417464}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}[hidden]{display:none!important}
+main{max-width:1800px;padding:28px clamp(16px,3vw,54px) 36px;margin:auto}header,.line,.tools,.tabs,.note,.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:18px;align-items:end}h1,h2,p{margin:0}h1{font-size:clamp(24px,2.36vw,36px);letter-spacing:.02em;font-weight:630;margin:3px 0 0}h2{font-size:clamp(19px,1.6vw,25px);font-weight:550}small,.sub{font-size:13px;color:var(--dim)}.eyebrow,.part,.index{color:var(--accent);font:13px var(--mono);letter-spacing:.08em}.part{border:1px solid var(--line);border-radius:5px;padding:6px 9px;color:var(--dim)}.tools{justify-content:start;gap:8px}
+section{display:grid;grid-template-columns:236px minmax(0,1fr);gap:clamp(16px,2vw,38px);padding-top:20px}aside .line{margin:2px 0 12px;padding:0 9px}#scenes{display:flex;flex-direction:column;gap:4px}#scenes button{background:transparent;text-align:left;display:flex;gap:12px;align-items:center;border-color:transparent;padding:10px 9px;font-size:14px}#scenes button:hover{background:#172128}#scenes button[aria-pressed=true]{background:#1a332e;border-color:#386a5d}#scenes .index{color:#94a5ad;letter-spacing:0}#scenes button[aria-pressed=true] .index{color:var(--accent)}.tabs{gap:5px;justify-content:flex-start;font-size:14px;margin:14px 0 12px}.tabs button{padding:7px 14px}.tabs button:first-child{margin-right:7px}.tabs button:last-child{margin-left:auto}
+#stage{position:relative;display:flex;align-items:center;justify-content:center;background:#06090a;border:1px solid var(--line);border-radius:9px;min-height:140px;overflow:auto}
+#stage video,#stage img{display:block;width:100%;max-width:832px;height:auto;flex:none}#stage.grid video{max-width:2496px}#stage.native{justify-content:flex-start}#stage.native video,#stage.native img{width:832px;margin:auto}#stage.grid.native video{width:2496px}
+.note{font-size:13px;color:var(--dim);margin:10px 0 18px}.note a,.line a{color:var(--accent);white-space:nowrap}.line a{font-size:14px}
+#compare,.description{border-top:1px solid var(--line);padding:16px 0}.description{font-size:14px;color:var(--dim)}.description strong{color:#d4dfdd;font-weight:500}#compare p{margin-top:7px}#compare button{font-size:14px}.switch{justify-content:flex-start;gap:6px}.switch strong{font-size:14px;margin-right:8px;font-weight:500}.mark{color:var(--accent);font-weight:500}#error{padding:12px 5px;color:#ffca93}#mediaLink{font-family:var(--mono);font-size:13px}
+@media(max-width:1000px){aside,article{min-width:0}section{grid-template-columns:minmax(0,1fr);padding-top:10px;gap:12px}aside .line{display:none}#scenes{flex-direction:row;overflow-x:auto;padding-bottom:7px}#scenes button{flex:none;background:var(--paper);padding:8px 10px}.tabs button{padding:6px 12px}.tabs button:last-child{margin-left:0}main{padding-top:18px}.line{gap:5px}header{padding-bottom:12px}}
+@media(max-width:560px){.tools{gap:5px}.part{font-size:11px;padding:4px 5px}.tabs{gap:5px}.tabs button{padding:6px 8px;font-size:13px}.tabs button:first-child{margin:0}#stage{min-height:0}.switch strong{width:100%}#compare button{padding:6px 8px}.note{gap:5px}#scenes button{font-size:13px}h2{font-size:17px}.description{font-size:13px}}
+</style></head>
+<body><main><header><div><div class="eyebrow">COSMOS　/　REFERENCE80　·　EMA 8000</div><h1>慢行场景 · 前视转六视角</h1></div>
+<div class="tools"><span class="part">10 个场景</span><span class="part">832 × 480 每路</span><span class="part">57 帧　8 fps</span></div></header>
+<section><aside><div class="line"><small>选择场景</small><span class="index" id="counter"></span></div><nav id="scenes" aria-label="选择场景"></nav></aside>
+<article><div class="line"><h2 id="title"></h2><a id="download" download>下载视频 ↓</a></div>
+<div class="tabs" id="cameras" role="group" aria-label="选择视角"></div>
+<div id="stage" class="grid"><video id="video" controls playsinline muted loop preload="metadata"></video><img id="raw" hidden alt="第一段最后一帧，取自模型解码输出，尚未进行视频编码"></div>
+<div id="error" role="alert" hidden>加载未完成。可点右上角的下载链接查看原文件。</div>
+<div class="note"><span id="hint"></span><span id="mediaLink"></span></div>
+<div id="compare" hidden><div class="switch"><strong>第 29 帧对照</strong><button id="pre">编码前 PNG</button><button id="post">视频同帧</button><button id="resume">继续播放</button></div>
+<p class="sub">PNG 取自第一段的模型解码结果，是第二段的起始画面。切换两张同帧图，检查视频编码带来的差异。</p></div>
+<div class="description"><p id="help"></p><p style="margin-top:7px">前视为 TWR 生成的输入，其他五路由 Reference80 生成。每段采样 50 步，CFG 3。第二段沿用第一段末帧，去掉重叠帧后共 57 帧。场景名描述输入设定。</p></div>
+</article></section></main>
+<script>
+'use strict';
+const count=10;
+const scenes=[["工人招手示停", "橙衣道路工人招手示停"], ["斑马线交警", "斑马线前交警挥手示停"], ["暮色封道导行", "暮色中右道封闭，琥珀色左箭头导行"], ["白天道路养护", "日间道路养护，左侧设置警示和隔离"], ["橙色压路机", "低速接近右侧橙色压路机"], ["黄色清扫车", "沿右侧路缘缓慢作业的黄色清扫车"], ["越野车备胎脱落", "慢行侧街 · 红色越野车尾门备胎脱落"], ["车顶床垫滑落", "林荫大道 · 银色两厢车顶床垫滑落"], ["黄衣行人走出", "黄衣行人从白色厢车前方走出"], ["红衣行人走出", "红衣路人从蓝色高顶车前方走出"]];
+const cams=['grid','L0','F0','R0','L2','B0','R2'],names=['六路合成','左前','前视输入','右前','左后','正后','右后'];
+const $=s=>document.getElementById(s),video=$('video'),still=$('raw'),stage=$('stage');
+let scene=0,view=0,mode='video',native=false,seq=0;
+function label(i){return String(i+1).padStart(2,'0')}
+function button(el,text,action){const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;$(el).append(b);return b}
+function active(b,on){b.setAttribute('aria-pressed',String(on))}
+function dir(){return 'media/'+label(scene)+'/'}
+function file(){return view?'CAM_'+cams[view]:'sixview_grid'}
+function header(){
+ const png=mode==='png',dim=view?'832 × 480':'2496 × 960';
+ $('title').textContent=label(scene)+'　'+scenes[scene][1];
+ for(let i=0;i<count;i++)active($('scenes').children[i],i===scene);
+ for(let i=0;i<cams.length;i++)active($('cameras').children[i],i===view);
+ $('counter').textContent=label(scene)+' / '+count;
+ active($('native'),native);stage.classList.toggle('native',native);stage.classList.toggle('grid',!view);
+ $('compare').hidden=view===0||view===2;active($('pre'),png);active($('post'),mode==='frame');
+ $('hint').textContent=!view?'上排　左前 / 前视 / 右前　　 下排　左后 / 正后 / 右后':names[view]+(png?'　·　编码前原帧':mode==='frame'?'　·　视频第 29 帧':'　·　57 帧');
+ $('mediaLink').textContent=dim+'  /  '+(png?'PNG':'MP4');
+ $('help').textContent=!view?'六路合成会随窗口缩小。选单个视角查看原始画幅，或开启 1∶1 后横向滚动。':view===2?'前视沿用原始输入视频。选侧视或后视，可以切换编码前原帧。':'单路视频最多按原尺寸显示。在窄屏上点击 1∶1 可滚动查看细节。';
+ const ext=png?'.png':'.mp4';$('download').href=dir()+file()+ext;$('download').download=label(scene)+'-'+file()+ext;$('download').textContent=(png?'下载 PNG':'下载视频')+' ↓';
+}
+function select(i,v,change=true){
+ const t=i===scene&&Number.isFinite(video.currentTime)?video.currentTime:0;
+ scene=i;view=v;mode='video';const key=++seq;
+ $('error').hidden=true;still.hidden=true;video.hidden=false;video.pause();
+ video.onloadedmetadata=()=>{if(seq!==key)return;if(t>0&&t<video.duration)video.currentTime=t;video.play().catch(()=>{})};
+ video.src=dir()+file()+'.mp4';
+ header();stage.scrollLeft=0;
+ if(change)history.replaceState(null,'','#'+label(scene)+'-'+cams[view]);
+ if(innerWidth<=1000)$('scenes').children[scene].scrollIntoView({behavior:'instant',block:'nearest',inline:'nearest'});
+}
+function setMode(m){
+ if(!view||view===2)return;
+ seq++;mode=m;video.pause();$('error').hidden=true;
+ if(m==='png')still.src=dir()+file()+'.png';
+ if(m==='frame'){if(video.readyState===0){const k=seq;video.onloadedmetadata=()=>{if(k===seq)video.currentTime=28.5/8}}else video.currentTime=28.5/8}
+ video.hidden=m==='png';still.hidden=m!=='png';
+ if(m==='video')video.play().catch(()=>{});header()
+}
+function fromLink(){
+ const [s,v]=location.hash.slice(1).split('-');
+ select(Math.min(count-1,Math.max(0,(parseInt(s,10)||1)-1)),Math.max(0,cams.indexOf(v)),false)
+}
+for(let i=0;i<count;i++){let b=button('scenes',scenes[i][0],()=>select(i,view));let n=document.createElement('span');n.className='index';n.textContent=label(i);b.prepend(n)}
+names.forEach((n,i)=>button('cameras',n,()=>select(scene,i)));
+button('cameras','1∶1 原尺寸',()=>{native=!native;header();stage.scrollLeft=0}).id='native';
+$('pre').onclick=()=>setMode('png');$('post').onclick=()=>setMode('frame');$('resume').onclick=()=>setMode('video');
+video.onplay=()=>{if(mode==='frame'){mode='video';header()}};
+video.onerror=()=>{if(!video.hidden)$('error').hidden=false};still.onerror=()=>{if(!still.hidden)$('error').hidden=false};
+addEventListener('hashchange',fromLink);fromLink();
+</script></body></html>
