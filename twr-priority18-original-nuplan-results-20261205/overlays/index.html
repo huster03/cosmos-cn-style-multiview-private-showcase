@@ -1,13 +1,29 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>18 场景 · 六视角地图叠加</title><style>
 :root{color-scheme:dark;font:16px/1.55 system-ui,sans-serif;color:#eef2f5;background:#10151b}*{box-sizing:border-box}body{margin:0}main{max-width:1560px;margin:auto;padding:24px clamp(12px,3vw,44px)}h1{font-size:clamp(22px,3vw,36px);margin:.45em 0 .1em}p{margin:.4em 0 1em;color:#c0cbd2}a{color:#a5d7ef}a:hover{text-decoration-thickness:2px}button,select{font:inherit;color:inherit;background:#25303a;border:1px solid #536473;border-radius:6px;padding:5px 12px;cursor:pointer}button[aria-pressed=true]{background:#b2e4d9;color:#14241f;border-color:#b2e4d9}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #afe7ef;outline-offset:3px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.top{justify-content:space-between;margin:14px 0 10px}.stage{position:relative;overflow:hidden;background:#070b0d;width:100%;aspect-ratio:2496/960}.stage.single{aspect-ratio:832/480}.stage video{position:absolute;display:block;width:100%;height:100%;max-width:none}.stage.single video{width:300%;height:200%;left:var(--x);top:var(--y)}.tags{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);pointer-events:none}.tags span{align-self:start;justify-self:start;margin:5px;padding:0 6px;background:#0c151dc9;border-radius:3px;font-size:clamp(9px,1.3vw,15px)}[hidden]{display:none!important}#player{background:#10151b}#player:fullscreen{padding:12px;overflow:auto}#player:fullscreen .stage{max-height:78vh}#player:fullscreen .stage.single{width:min(100%,calc(78vh * 832 / 480));margin:auto}#player:fullscreen .stage:not(.single){width:min(100%,calc(78vh * 2496 / 960));margin:auto}.transport{margin:10px 0}input[type=range]{flex:1 1 180px;min-width:100px;accent-color:#a7ddd2}output{font-variant-numeric:tabular-nums}.foot{margin-top:18px}.foot a{margin-right:14px}
 
-#selectors{margin:16px 0 12px}#selectors label{display:inline-flex;gap:6px;align-items:center}#selectors select{max-width:100%}#note{color:#ffcd99}button:disabled{opacity:.55}#player select{max-width:100%}</style></head><body><main>
+#selectors{margin:16px 0 12px}#selectors label{display:inline-flex;gap:6px;align-items:center}#selectors select{max-width:100%}#note{color:#ffcd99}button:disabled{opacity:.55}#player select{max-width:100%}#controlPair{display:block}
+#controlPair.paired{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:center}
+#controlPair>div{min-width:0}
+#inputBar{padding:11px 13px;margin:10px 0 15px;border:1px solid #35545b;background:#14242b;border-radius:8px}
+#inputBar .row{gap:12px}#inputBar strong{color:#c3efe4}#inputBar small{color:#b4c9ce;display:block;margin-top:5px}
+#inputBar a{display:inline-block;padding:5px 9px;border-radius:5px;background:#25444c;color:#e4fcff;font-size:14px;text-decoration:none}
+#inputBar a:hover{background:#335e68;text-decoration:underline}
+#onlyControl{pointer-events:none}
+#pureTag{position:absolute;top:6px;left:6px;padding:1px 6px;border-radius:4px;color:#b4f6e0;background:#0a1722bc;font-size:13px}
+@media(max-width:880px){#controlPair.paired{grid-template-columns:minmax(0,1fr)}#inputBar .row{gap:7px}}
+</style></head><body><main>
 <a id="back" href="../index.html">原 18 例对比页</a><h1>六视角地图叠加</h1>
 <div id="selectors" class="row"><label>场景 <select id="scene"><option value="1">01 · 黄色出租车：完整侧身驶过路口</option><option value="2">02 · 救护车：侧面条纹完整可见</option><option value="3">03 · 警车：路边前侧三分之四视角</option><option value="4">04 · 厢式车：侧身缓行通过街角</option><option value="5">05 · 近景消防员：正面全身挥手</option><option value="6">06 · 大象：近景侧身过街</option><option value="7">07 · 斑马：近景完整侧面</option><option value="8">08 · 道路清扫车：侧面刷盘与车体</option><option value="9">09 · 施工区域参考</option><option value="10">10 · 黄雨衣行人：完整侧身过街</option><option value="11">11 · 白色六轮平地机：缓行接近路边作业</option><option value="12">12 · 红色伸缩臂叉装车：举臂停靠路边</option><option value="13">13 · 黄色铰接式自卸车：大道同向行驶</option><option value="14">14 · 黄色沥青摊铺机：路边作业区</option><option value="15">15 · 橙色双钢轮压路机：低速横向通过</option><option value="16">16 · 黄色金属网围栏：移动自车观察</option><option value="17">17 · 挖掘机、土堆与锥桶作业区：移动自车观察</option><option value="18">18 · 床垫掉落：路口斜向驶离</option></select></label><label>Seed <select id="seed"></select></label></div>
 <p id="meta"></p><section id="player" aria-label="地图叠加播放器">
 <div class="row top"><div class="row" aria-label="图层"><button data-mode="hdmap" aria-pressed="true">HDMap 叠加</button><button data-mode="control" aria-pressed="false">HDMap＋目标框叠加</button><button data-mode="rgb" aria-pressed="false">原画</button></div>
 <label>视角 <select id="camera"><option value="-1">六视角总览</option><option value="0">左前</option><option value="1">前视（参考）</option><option value="2">右前</option><option value="3">左后</option><option value="4">后视</option><option value="5">右后</option></select></label></div>
-<div class="stage" id="stage"><video id="movie" playsinline muted preload="auto"></video><div class="tags" id="tags"><span>左前</span><span>前视 · 参考</span><span>右前</span><span>左后</span><span>后视</span><span>右后</span></div></div>
+<div id="inputBar" hidden><div class="row"><strong>六视角拼接控制视频</strong>
+<a href="media/s12-controls-sixview.mp4" download="12-telehandler-HDMap-3DBox-sixview.mp4">↓ 12 · 红色伸缩臂叉装车</a>
+<a href="media/s13-controls-sixview.mp4" download="13-dumper-HDMap-3DBox-sixview.mp4">↓ 13 · 黄色铰接式自卸车</a>
+<button id="pairToggle" type="button" aria-pressed="true">隐藏对照</button></div>
+<small>HDMap 与三维框 · 2496 × 960 · 57 帧 · 8 fps。两组种子共用同一套控制条件。下载始终保留完整六视角。</small></div>
+<div id="controlPair"><div class="stage" id="stage"><video id="movie" playsinline muted preload="auto"></video><div class="tags" id="tags"><span>左前</span><span>前视 · 参考</span><span>右前</span><span>左后</span><span>后视</span><span>右后</span></div></div>
+<div id="pureStage" class="stage" hidden><video id="onlyControl" muted playsinline preload="auto" aria-label="六视角拼接纯控制视频"></video><span id="pureTag">HDMap + 3D 框</span></div></div>
 <div class="row transport"><button id="toggle">播放</button><button id="prev">上一帧</button><button id="next">下一帧</button><input id="seek" type="range" min="0" max="56" step="1" value="0" aria-label="选择帧"><output id="position">第 1 / 57 帧</output><button id="full">全屏</button></div>
 </section><p id="note" role="status" hidden></p>
 <p>前视为 TWR 参考视频，其余五路为模型生成。HDMap 按同相机、同一时刻以 72% 不透明度叠加；带框图层使用该场景推理时的完整控制。</p>
@@ -49,6 +65,41 @@ function source(targetFrame, play) {
   movie.load();
   update();
 }
+
+const pure=$('onlyControl'),pureStage=$('pureStage'),inputBar=$('inputBar'),pairToggle=$('pairToggle');
+let showPair=true;
+function hasControl(){return row && (row.scene===12||row.scene===13)}
+function alignControl(force){
+  if(!hasControl()||!showPair||!pure.readyState)return;
+  const t=pending===null ? movie.currentTime : pending/8;
+  if(Number.isFinite(t)&&Math.abs(pure.currentTime-t)>(force?0.008:0.060))pure.currentTime=t;
+  if(pure.playbackRate!==movie.playbackRate)pure.playbackRate=movie.playbackRate;
+}
+function playControl(){
+  if(!hasControl()||!showPair||movie.paused||movie.seeking||pending!==null||!pure.readyState)return;
+  alignControl(true);if(pure.paused)pure.play().catch(()=>{});
+}
+function pairState(){
+  const enabled=hasControl()&&showPair;
+  inputBar.hidden=!hasControl();
+  pureStage.hidden=!enabled;$('controlPair').classList.toggle('paired',enabled);
+  pairToggle.textContent=enabled?'隐藏对照':'显示对照';
+  pairToggle.setAttribute('aria-pressed',String(enabled));
+  if(!enabled){pure.pause();return}
+  const uri='media/s'+row.scene+'-controls-sixview.mp4';
+  if(pure.getAttribute('src')!==uri){pure.pause();pure.src=uri;pure.load()}
+  alignControl(true);playControl();
+}
+pure.addEventListener('loadedmetadata',()=>alignControl(true));
+pure.addEventListener('canplay',playControl);
+movie.addEventListener('playing',playControl);
+movie.addEventListener('pause',()=>{pure.pause();alignControl(true)});
+movie.addEventListener('waiting',()=>pure.pause());
+movie.addEventListener('seeking',()=>{pure.pause();alignControl(true)});
+movie.addEventListener('seeked',()=>{alignControl(true);playControl()});
+movie.addEventListener('timeupdate',()=>alignControl(false));
+movie.addEventListener('ratechange',()=>alignControl(true));
+pairToggle.onclick=()=>{showPair=!showPair;pairState()};
 function setRow(key) {
   const next = rows.find(r => r.key === key) || rows[0];
   if (row === next) return;
@@ -64,6 +115,7 @@ function setRow(key) {
   $('downloadMap').href = row.hdmap;
   $('downloadControl').href = row.control;
   source(n, resume);
+  pairState();
 }
 function go(key) { location.hash = key; setRow(key); }
 window.addEventListener('hashchange', () => setRow(location.hash.slice(1)));
@@ -101,6 +153,8 @@ $('prev').onclick = () => seek(frame()-1);
 $('next').onclick = () => seek(frame()+1);
 $('camera').onchange = e => {
   const n = Number(e.target.value);
+  pureStage.classList.toggle('single', n>=0);
+  pureStage.style.setProperty('--x',(-100*(n%3))+'%');pureStage.style.setProperty('--y',(-100*Math.floor(n/3))+'%');
   stage.classList.toggle('single', n >= 0); $('tags').hidden = n >= 0;
   stage.style.setProperty('--x', (-100*(n%3))+'%'); stage.style.setProperty('--y',(-100*Math.floor(n/3))+'%');
 };
