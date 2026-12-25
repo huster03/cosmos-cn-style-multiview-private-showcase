@@ -223,15 +223,34 @@ applyKind('',fromLink(),false)
     const controller = new AbortController(), files = [];
     let next = 0, done = 0;
     const progress = () => { button.textContent = '打包中 ' + done + '/' + paths.length; };
+    const manifest = {"plan.json":{"sha256":"c7ab4e8d6db3c4ebc3f63781fd34ae2951f761a5f0bdd4ebfafdabf5931c651c","size":31921},"scenes.csv":{"sha256":"cc779744b9de119dedf8e6c565c0513318729f228c5ca3ed79f090b65eea7da8","size":23265},"review.csv":{"sha256":"04bba9229925377eec29b030cbc2ee2faf11a58a22ad1716fbdcc3a79b90f258","size":4168},"thumbs.jpg":{"sha256":"a1d5115d268ec3b4212e5b71c354c298e0f874d35a6535d1eb5f5b593d4f0f97","size":373661},"video/d01.mp4":{"sha256":"e934548ffe6ae6048748590ee546463b95c8d4d3bd4116a57b24cfbc9681b715","size":1442631},"video/d02.mp4":{"sha256":"730787a21137dea8194d62381ddfa9d179c2a489c31d042486445645e44f230f","size":1068330},"video/d03.mp4":{"sha256":"b7678de61f10352e14fbc241e5b42379f2be47c141612ec9867d3f5bb5f1bb18","size":626023},"video/d04.mp4":{"sha256":"541c576671da9e1e14b032fbc20bfeb62902d4928178e9bcccaedd53cc479e67","size":828051},"video/d05.mp4":{"sha256":"8ac311b4ca5f0bb43dcb5c804b6429d2202232742b0f09fd89ea7289f3bffcbb","size":490697},"video/d06.mp4":{"sha256":"917953923cf0fc03c56657ee23386194e23309fd62d67ae1f2f1d23bf220ed27","size":979917},"video/d07.mp4":{"sha256":"cbbecfee37551a44948db6a3436ef643652bb001dc2afd9d8787693cda3c08a6","size":812199},"video/d08.mp4":{"sha256":"de1c7cd63dad57caacbe467407a5ca18319105f3359073ac30596b886a602f4f","size":1143566},"video/d09.mp4":{"sha256":"b66a700f2008e9614378a0677c1a59ba98feb283846ed44fdc5a05697aef9435","size":964794},"video/d10.mp4":{"sha256":"96656355b7cf0e81c3d7125310e582a16e7117a03c501a568c5a355f42356ed0","size":923389},"video/d11.mp4":{"sha256":"94e3578010c6aad2c89df77ba6bad209755dc1c444f03a27fea9824e875f8d28","size":771496},"video/d12.mp4":{"sha256":"da7543190683b4a8819fb93cae6d8e855def2f938d93d9ddc69b9546a0cc28b9","size":991519},"video/d13.mp4":{"sha256":"f08a0cd574f9f2edf6f2a202ef2a4471435fb1bef74ac322045a2b371cfb38ca","size":1057329},"video/d14.mp4":{"sha256":"3e3dece3ac5debc426461cb5cae5dd6e1d3e4538b8b12697a8f90150f30f6f7c","size":552370},"video/d15.mp4":{"sha256":"74ea3d920f82368360a07432b1ae8a64bad8ef401a8ebae37393c2fd9c0e40b2","size":764797},"video/d16.mp4":{"sha256":"c6d9fde812cdd4e7a94d471ba2b0f45fef792091e9aec9e84bedd660bd5a3b1b","size":1661426},"video/d17.mp4":{"sha256":"cccc2c839b96997853d8775eac559eed0af22e976d6d651a9d80fcf34aacf732","size":898853},"video/d18.mp4":{"sha256":"f84220cb7b11a2a1477610e3c8340996027aed6bd4e93747538b1f2d7262c485","size":383609},"video/d19.mp4":{"sha256":"d542207a008d84aa88fb6c084c0eac5b19e76904ade0d58cac846a2846c7b307","size":585484},"video/d20.mp4":{"sha256":"934a2b29d3f4e7076cf982d69e3d39c3a1b72e2a7683b8d6495d5fbb7204e955","size":1060382},"video/d21.mp4":{"sha256":"c3c8053007467a7e1cea2c559a2dd632328f6448f486c95aa9a54dd55648db9d","size":764468},"video/d22.mp4":{"sha256":"9c027d59a9e3c69e21d1329d221e9dacd54a727ac00d4ea1158d1c0cb07077ff","size":940944},"video/d23.mp4":{"sha256":"c780f2ffbd11ddf80968089389d06f4a63a341da9fae5a630eb049751af795e6","size":716814},"video/d24.mp4":{"sha256":"0ce962c7c6e1fdac3411c1b497faa70923a0aacb8dcd17c141f7eb24d60ee092","size":635665},"video/d25.mp4":{"sha256":"098f23e2f1560a93e818963af802320157ac5c541879bab28f77407610ebd28f","size":1185575},"video/d26.mp4":{"sha256":"7ba76cf3688e14a880d9966d494b7cabfd082d656a8a51136824ff3d06c4a2aa","size":741412},"video/d27.mp4":{"sha256":"69968ec4fc886440a75ac991247dc6f636f0d623bf3cca55eb1a9b8f878ed901","size":612949},"video/d28.mp4":{"sha256":"a9ca7f258b4dc26bbc907efc38c427b430ff470edae5cf18730dd841bf9635bc","size":868111},"video/d29.mp4":{"sha256":"42ec746164c4ac9aee0330122758cfe425ea5574030754cf152420782ea6728d","size":778730},"video/d30.mp4":{"sha256":"6b8e7518fe35fa8bc613273d11196ae66584235bd26bbc6a3716398e7d7d746f","size":378201},"video/d31.mp4":{"sha256":"b89f03bfdd97bac0fff3394da960c44631f1f61b74e7aa1064ac6b67da9bff76","size":889610},"video/d32.mp4":{"sha256":"2aa8dbc53d4307ceba2793cc23e99fd5aa27388bfd07217322e441d16dfd969d","size":974017},"video/d33.mp4":{"sha256":"628aedb28066546983a2bc280201e1aba1d198df533b582779cc5c078d804b77","size":1220046},"video/d34.mp4":{"sha256":"cf055a82ea1e05d8e4b13e227bdad0b9e2cc53411777dcca25f3b5f805be2781","size":1680640},"video/d35.mp4":{"sha256":"0b98cc2570292a4cf818e9971921f305e963860b0cccf691042cac5313c7b431","size":896782},"video/d36.mp4":{"sha256":"9c528f45b9504a6e1a584a88480b5fa8fb7c07c3d96fe4dca2110b7132ffe76a","size":1167859},"video/d37.mp4":{"sha256":"e9c851d513f956e7203103181dc85bf8977a221053561bcc875c04e246e4a266","size":512477},"video/d38.mp4":{"sha256":"bfe2867204dfda208ccc03e87a9b640be4e8dd0210978698ca4015a8b2d975c2","size":1295213},"video/d39.mp4":{"sha256":"1bd1146710920750765e3f2407b0b82f02fbee39c8f79b0f029bb8315d7e3413","size":867951},"video/d40.mp4":{"sha256":"0b7a6bbf1807059522c870f5aa38c707f306964d32c442a1f25230aa7962873b","size":779137},"video/d41.mp4":{"sha256":"0bde4f9fb56c4ffd464fb74892f9bb6be47a54088f7ae10b17fe322b4c233bcc","size":864018},"video/d42.mp4":{"sha256":"087a637f23f6e4ced21531a902cc468ed09e9359912e045fddd86dfd06477d25","size":959428},"video/d43.mp4":{"sha256":"db45f7fef959a8ef6c2f9b18cbaa0b564a49ddd92109f4832b748b3ec8e2d82b","size":904424},"video/d44.mp4":{"sha256":"6fb0de5f3faa1d6aa8e234cb24540a35a90624b81628bbe83cec76e52a3d603e","size":585203},"video/d45.mp4":{"sha256":"cb063d19f549b55c8dc65a7cdea9ba84f60a4db8fa9a063143786bf272420968","size":1058329},"video/d46.mp4":{"sha256":"ec1d7b1a39088a85fd9a1acb7247899e8047112fd929e936740fd76b7f969315","size":1067490},"video/d47.mp4":{"sha256":"f0424c8fc8e41c73f5afc00bb632e43022ce1bad041818b57ad0d9143b8cad0e","size":1159157},"video/d48.mp4":{"sha256":"eddace705c5439ad628c12f28525fa87b42462b72695378573831b862c30081c","size":772340},"video/d49.mp4":{"sha256":"6e88d3aaa51f934d38c6ee9a0f5b358566003e810918a6fe28a13d48fb94150e","size":1649407},"video/d50.mp4":{"sha256":"f302530c0fdce5b75205bc93b16a26cf96031ed45cdf9990813992321c6639e2","size":1743021}};
+    async function retrieve(path) {
+      const meta = manifest[path];
+      for (let attempt=0; attempt<3; ++attempt) {
+        try {
+          const query = meta ? '?bundle='+meta.sha256.slice(0,12)+(attempt?'&retry='+attempt:'') : location.search;
+          const response = await fetch(path + query, {signal:controller.signal,cache:attempt?'reload':'default'});
+          if (!response.ok) throw Error(path+' HTTP '+response.status);
+          const data = new Uint8Array(await response.arrayBuffer());
+          if (response.status === 206 && response.headers.get('content-range') !== 'bytes 0-'+(data.length-1)+'/'+data.length) throw Error(path+' incomplete range');
+          if (!valid(path,data) || (meta && data.byteLength !== meta.size)) throw Error(path+' incomplete');
+          if (meta && window.crypto?.subtle) {
+            const digest = await crypto.subtle.digest('SHA-256', data);
+            const hex = Array.from(new Uint8Array(digest), x=>x.toString(16).padStart(2,'0')).join('');
+            if (hex !== meta.sha256) throw Error(path+' checksum mismatch');
+          }
+          return data;
+        } catch(e) {
+          if(controller.signal.aborted || attempt===2) throw e;
+          await new Promise(r=>setTimeout(r,500*(attempt+1)));
+        }
+      }
+    }
     async function worker() {
       while (next < paths.length && !controller.signal.aborted) {
-        const index = next++, path = paths[index];
-        const response = await fetch(path, {signal: controller.signal});
-        if (response.status !== 200) throw new Error(path);
-        const data = new Uint8Array(await response.arrayBuffer());
+        const index=next++, path=paths[index], data=await retrieve(path);
         if (controller.signal.aborted) return;
-        if (!valid(path, data)) throw new Error(path);
-        files[index] = {path, data, crc: crc32(data)};
+        files[index]={path, data, crc:crc32(data)};
         ++done;
         progress();
       }
