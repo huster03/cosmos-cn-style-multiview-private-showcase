@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunstop 32 · 前视素材与六视角控制</title>
+<style>
+:root{color-scheme:dark;--bg:#101419;--paper:#171d23;--line:#303840;--text:#edf0f3;--low:#b0bdc9;--mint:#80e6c0;--yellow:#f2c17a;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei",sans-serif}
+header,.layout{width:min(1800px,96%);margin:auto}header,.row,.left,.tools,.filters,.actions,.heading,.top,.modes,.group{display:flex;align-items:center;gap:10px}
+header{min-height:78px;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:20px}
+header h1{font-weight:620;margin:0;font-size:19px;letter-spacing:.02em}.logo{display:flex;align-items:center;gap:9px;font:700 15px var(--mono);color:var(--mint);letter-spacing:.055em;padding-right:18px;border-right:1px solid var(--line);margin-right:8px}
+.meta,.number,#num,#stamp{font:13px var(--mono);font-variant-numeric:tabular-nums}.meta,small,.help,.label{color:var(--low)}
+.layout{display:grid;grid-template-columns:clamp(235px,19vw,308px) minmax(0,1fr);gap:24px;align-items:start}
+aside,main,.panel{min-width:0}aside{display:grid;gap:12px}.filters{justify-content:space-between}
+button,a,select{color:inherit;text-decoration:none;background:#222a31;border:1px solid #343e46;border-radius:7px;font:inherit;font-size:13px;padding:7px 11px;cursor:pointer;transition:.12s}
+button:hover,a:hover,select:hover{background:#303b42;color:white}button.on,button[aria-pressed=true]{color:var(--mint);background:#193832;border-color:#2a6050}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.36;cursor:default}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}
+#tabs button{font-size:13px;padding:6px 0;background:transparent;border-color:transparent;color:var(--low)}
+#tabs .on{background:#263a38;color:var(--mint)}
+.filters strong{font-size:15px}#filter{font-size:12px;padding:5px}
+#list{max-height:calc(100vh - 220px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#46545d transparent}
+#list button{display:grid;width:100%;grid-template-columns:31px 1fr 8px;align-items:center;gap:6px;text-align:left;color:#d1dae2;background:none;border-color:transparent;border-bottom:1px solid #252c34;border-radius:2px;padding:11px 8px;line-height:1.55;font-size:14px}
+.number{font-size:12px;color:#93a4b4}
+#list button.on{color:var(--mint);background:#1b3330;border-left:3px solid var(--mint);padding-left:6px}#list button:hover{background:#232d34}#list button.on .number{color:var(--mint)}
+i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#53616c}i.b{background:var(--yellow)}
+.heading{justify-content:space-between;margin:0 0 14px;min-height:42px}
+h2{font-size:clamp(18px,1.5vw,26px);line-height:1.34;margin:0}
+#num{font-size:15px;color:var(--mint);background:#1c3933;border:1px solid #2b4b42;padding:5px 8px;border-radius:6px}
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panel,.player{background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.top,.row{justify-content:space-between}.top{padding:10px 12px;min-height:52px}.top b{font-size:14px;font-weight:600}.top small{margin-left:10px;font:12px var(--mono)}
+.top a{padding:5px 8px;color:#d5e2eb;font-size:12px}
+.screen{width:100%;aspect-ratio:832/480;position:relative;display:grid;place-items:center;background:#05080c;overflow:hidden;cursor:pointer}
+video,canvas{width:100%;max-height:100%;display:block;object-fit:contain}
+canvas{position:absolute;inset:0;background:#06090d}
+#grid{aspect-ratio:2496/960}
+[hidden]{display:none!important}
+.info,.modes{min-height:50px;padding:8px 12px;color:var(--low);font-size:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.modes{gap:4px;justify-content:center}.modes button{font-size:12px;padding:5px 0;flex:1;background:none;border-color:transparent;color:var(--low);white-space:nowrap}
+.modes .on{color:var(--mint);background:#263936}.modes button:hover{background:#28353f}
+.player{padding:14px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+#play{background:var(--mint);color:#0c3227;border-color:transparent;min-width:95px;font-weight:650}
+#play:hover{background:#aaf3d6}
+#seek{margin:0;flex:1;min-width:80px;accent-color:var(--mint);cursor:pointer}
+#stamp{white-space:nowrap}.tools{gap:6px}.tools button{font-size:15px;line-height:1.4}
+.actions{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding:17px 0;margin-top:18px}
+#zip{color:var(--mint);border-color:#36514a;display:inline-block;white-space:nowrap}
+.actions strong{font-weight:550}.actions small{display:block;font-size:13px;margin-top:4px}
+#changes{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--low)}
+#changes button{font-size:12px;background:#2b2822;border-color:#554432;color:var(--yellow);padding:5px 8px}
+.help{font-size:12px;margin:4px 0 16px;line-height:1.85}
+#hint{color:var(--yellow);margin:5px 0}
+@media(max-width:1160px){.layout{gap:14px}.top small{display:none}header h1{font-size:16px}.top{padding:9px}.modes{padding:4px}#list button{font-size:13px}.player{gap:8px}.info{font-size:11px}}
+@media(max-width:940px){.layout{display:flex;flex-direction:column;align-items:stretch}main{order:-1}#list{max-height:340px;display:grid;grid-template-columns:1fr 1fr}header{min-height:62px;margin-bottom:14px}header .meta{display:none}aside{border-top:1px solid var(--line);padding:14px 0}.help{margin-bottom:0}.filters{flex-wrap:wrap}}
+@media(max-width:650px){header,.layout{width:94%}header h1{font-size:15px}.logo{font-size:12px;gap:5px;padding-right:9px;margin:0}.logo svg{width:20px}.panels{grid-template-columns:1fr;gap:9px}.top{min-height:40px;padding:6px 9px}.info{min-height:31px;padding:4px 8px}.top small{display:inline;font-size:10px}.modes{min-height:40px}.heading{margin-bottom:9px;gap:5px}.heading .tools button{padding:6px 9px}#num{font-size:12px}.player{margin-top:10px;padding:10px;gap:8px;justify-content:space-between}#seek{order:-1;flex-basis:100%}.tools{gap:4px}.tools button{padding:5px 8px}#play{min-width:83px;font-size:12px}#rate{padding:5px;font-size:12px}#stamp{font-size:12px}#list{grid-template-columns:1fr}.actions{padding:12px 0;margin-top:14px}.actions small{font-size:12px}.help{font-size:11px}}
+</style></head>
+<body>
+<header><div class="left"><div class="logo"><svg width="27" height="23" viewBox="0 0 27 23" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 21 9 2h9l8 19H1ZM13.5 5v3m0 3v6"/></svg>SUNSTOP 32</div><h1>前视素材与六视角控制</h1></div>
+<div class="meta">32 CASES　/　57 FRAMES　/　8 FPS</div></header>
+<div class="layout">
+<aside><div class="filters"><strong id="count">样本 32</strong><select id="filter" aria-label="按控制变化筛选"><option value="all">全部变化范围</option><option value="side">含侧视变化</option><option value="front">仅前视变化</option></select></div>
+<div id="tabs"></div><div id="list"></div><small><i class="b"></i>　黄色标记表示同步修改了侧视控制</small></aside>
+<main>
+<div class="heading"><div class="left"><b id="num"></b><h2 id="title"></h2></div><div class="tools"><button id="prev" aria-label="上一例" title="上一例">↑</button><button id="next" aria-label="下一例" title="下一例">↓</button></div></div>
+<div class="panels">
+<section class="panel"><div class="top"><b>编辑后前视<small>832 × 480</small></b><a id="frontlink" download>↓ 前视 MP4</a></div>
+<div class="screen" id="viewA"><video id="front" playsinline muted preload="auto" aria-label="编辑后的前视成片"></video></div>
+<div class="info">TWR 单视角生成　·　同一路口，晴天减速停车</div></section>
+<section class="panel"><div class="top"><b>HDMap + 3D 框<small>6 路控制</small></b><a id="gridlink" download>↓ 六拼 MP4</a></div>
+<div class="screen" id="viewB"><video id="grid" playsinline muted preload="auto" aria-label="六视角控制预览"></video><canvas id="focus" width="832" height="480" hidden aria-label="单路控制预览"></canvas></div>
+<div class="modes" id="cameras"></div></section></div>
+<div class="player">
+<button id="play">▶ 同步播放</button>
+<div class="tools"><button id="back" aria-label="上一帧" title="上一帧">‹</button><button id="forward" aria-label="下一帧" title="下一帧">›</button></div>
+<input type="range" id="seek" min="0" max="56" value="0" aria-label="两路同步定位">
+<span id="stamp">01 / 57</span>
+<select id="rate" aria-label="速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div>
+<div id="hint" role="status" hidden></div><div id="changes"></div>
+<div class="actions"><div><strong>原始控制图 · 6 路 × 57 帧</strong><small>推理使用的无损 PNG，每帧 832 × 480，按相机分目录保存。</small></div><a id="zip" download>↓ 下载控制包 ZIP</a></div>
+<p class="help">六拼上排从左到右为左前、前视、右前，下排为左后、后视、右后。点击机位可放大单路控制。<br>空格播放或暂停，← → 逐帧，↑ ↓ 切换样本。页面帧号从 1 开始，文件从 000000.png 开始。</p>
+</main></div>
+<script>
+const items=[{"title":"黑马向左横穿","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[54,55,56]},"id":"s01","mb":4.2},{"title":"浅金色犬向右穿行","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s02","mb":4.2},{"title":"斑马向左横穿","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[54,55,56]},"id":"s03","mb":4.2},{"title":"雄鹿向右过路","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s04","mb":4.3},{"title":"棕熊向左穿行","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[55,56]},"id":"s05","mb":4.2},{"title":"双峰驼向右缓行","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s06","mb":4.3},{"title":"大象向左横穿","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[52,53,54,55,56]},"id":"s07","mb":4.2},{"title":"长颈鹿向右横穿","kind":"animal","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s08","mb":4.4},{"title":"光纤敷设 · 围栏内的橙色管线盘","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s09","mb":4.2},{"title":"临时导改 · 工人架设右转绕行路障","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s10","mb":4.0},{"title":"路面养护 · 拖挂式灌缝作业","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s11","mb":4.1},{"title":"沟槽开挖 · 小挖机与警示围挡","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s12","mb":4.1},{"title":"施工预告 · 沿边线摆放锥桶","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s13","mb":4.1},{"title":"沥青摊铺 · 翻斗车与摊铺机对接","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s14","mb":4.1},{"title":"管网维修 · 反光横杆围护检修口","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s15","mb":4.1},{"title":"压实度检查 · 手持仪器与施工机械","kind":"site","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s16","mb":4.1},{"title":"单钢轮压路机缓行","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s17","mb":4.1},{"title":"吸扫车沿路侧清扫","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s18","mb":4.2},{"title":"吊臂收拢的汽车起重机","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s19","mb":4.1},{"title":"带三角反光牌的平地机","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s20","mb":4.1},{"title":"伸缩臂叉装机斜停","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s21","mb":4.1},{"title":"轮式装载机低位收斗","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s22","mb":4.1},{"title":"蓝色自行式剪叉升降平台","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s23","mb":4.1},{"title":"履带式滑移装载机","kind":"machine","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[]},"id":"s24","mb":4.1},{"title":"亮黄背心交警举掌拦停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s25","mb":4.2},{"title":"白背心行人举掌拦车","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s26","mb":4.2},{"title":"橙色安全帽工人挥手示停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s27","mb":4.2},{"title":"深蓝上衣白裤行人挥手示停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s28","mb":4.2},{"title":"深蓝制服警员挥手示停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s29","mb":4.2},{"title":"反光制服交警挥白手套示停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s30","mb":4.2},{"title":"橘黄头盔消防员举掌示停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s31","mb":4.2},{"title":"浅色短袖行人举手拦停","kind":"person","changed_frames":{"CAM_F0":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],"CAM_R0":[],"CAM_R2":[],"CAM_B0":[],"CAM_L2":[],"CAM_L0":[33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56]},"id":"s32","mb":4.2}];
+'use strict';
+const $=id=>document.getElementById(id);
+const views=['CAM_L0','CAM_F0','CAM_R0','CAM_L2','CAM_B0','CAM_R2'];
+const names={all:'六拼',CAM_L0:'左前',CAM_F0:'前视',CAM_R0:'右前',CAM_L2:'左后',CAM_B0:'后视',CAM_R2:'右后'};
+const groups={all:'全部',animal:'动物',site:'施工',machine:'机械',person:'人物'};
+const pair=[$('front'),$('grid')], ctx=$('focus').getContext('2d');
+const side=i=>views.some(c=>c!=='CAM_F0'&&i.changed_frames[c].length);
+let selected,group='all',cam='all',visible=[],frame=0,playing=false,generation=0,raf=0;
+function button(text,fn,active){
+ const b=document.createElement('button');b.textContent=text;b.onclick=fn;
+ if(active!==undefined){b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)}
+ return b;
+}
+function note(message=''){$('hint').textContent=message;$('hint').hidden=!message;}
+function setFrame(n){
+ frame=Math.min(56,Math.max(0,Math.floor(n)));$('seek').value=frame;
+ $('stamp').textContent=String(frame+1).padStart(2,'0')+' / 57';
+}
+function paint(){
+ if(cam==='all'||pair[1].readyState<2)return;
+ const j=views.indexOf(cam);
+ ctx.drawImage(pair[1],(j%3)*832,Math.floor(j/3)*480,832,480,0,0,832,480);
+}
+function camera(c){
+ cam=c;
+ $('focus').hidden=c==='all';
+ for(const b of $('cameras').children){const active=b.dataset.cam===c;b.classList.toggle('on',active);b.setAttribute('aria-pressed',active)}
+ paint();
+}
+for(const [id,label] of Object.entries(names)){
+ const b=button(label,()=>camera(id),id==='all');b.dataset.cam=id;b.title=id==='all'?'完整六视角':id;
+ $('cameras').append(b)
+}
+function stop(){
+ generation++;playing=false;cancelAnimationFrame(raf);for(const v of pair)v.pause();$('play').textContent='▶ 同步播放'
+}
+function jump(n){
+ stop();setFrame(n);
+ for(const v of pair)if(v.readyState>=1)v.currentTime=(frame+.15)/8;
+}
+function tick(t){
+ if(!playing||t!==generation)return;
+ const [a,b]=pair;
+ if(a.ended){jump(0);start();return}
+ if(!a.seeking&&!b.seeking&&a.readyState>=2&&b.readyState>=2){
+  const delta=a.currentTime-b.currentTime;
+  if(Math.abs(delta)>.085)b.currentTime=Math.min(a.currentTime,7.09);
+  if(b.ended&&a.currentTime<6.95)b.play().catch(()=>{});
+  setFrame(a.currentTime*8+.001);paint();
+ }
+ raf=requestAnimationFrame(()=>tick(t));
+}
+function start(){
+ if(frame===56)jump(0);
+ note();const t=++generation;playing=true;$('play').textContent='Ⅱ 暂停';
+ for(const v of pair)v.playbackRate=Number($('rate').value);
+ Promise.all(pair.map(v=>v.play())).then(()=>tick(t)).catch(()=>{
+  if(t===generation){stop();note('视频尚未就绪，可稍候重试或通过下载按钮查看。')}
+ });
+}
+function toggle(){if(playing)jump(Math.floor(pair[0].currentTime*8+.001));else start()}
+for(const v of pair){
+ v.addEventListener('loadedmetadata',()=>{if(frame&&!playing)v.currentTime=(frame+.15)/8});
+ v.addEventListener('error',()=>{stop();note('素材加载失败，请点击下载，或稍候刷新页面。')})
+ v.addEventListener('loadeddata',paint);v.addEventListener('seeked',paint)
+}
+$('play').onclick=$('viewA').onclick=$('viewB').onclick=toggle;
+$('seek').oninput=e=>jump(Number(e.target.value));$('back').onclick=()=>jump(frame-1);$('forward').onclick=()=>jump(frame+1);
+$('rate').onchange=()=>pair.forEach(v=>v.playbackRate=Number($('rate').value));
+function within(i){return $('filter').value==='all'||side(i)===($('filter').value==='side')}
+function rows(){return items.filter(i=>(group==='all'||i.kind===group)&&within(i))}
+function nav(){
+ visible=rows();$('count').textContent='样本 '+visible.length+' / 32';
+ $('tabs').replaceChildren(...Object.entries(groups).map(([g,label])=>{
+  const b=button(label,()=>{group=g;choose(rows()[0])},g===group);b.dataset.group=g;
+  b.disabled=!items.some(i=>(g==='all'||i.kind===g)&&within(i));return b;
+ }));
+ const line=$('list'),scroll=line.scrollTop;
+ line.replaceChildren(...visible.map(i=>{
+  const b=button('',()=>choose(i,true),i===selected);b.dataset.id=i.id;
+  const number=document.createElement('span');number.className='number';number.textContent=i.id.toUpperCase();
+  const title=document.createElement('span');title.textContent=i.title;
+  const flag=document.createElement('i');if(side(i))flag.className='b';
+  b.title=side(i)?'含侧视变化':'仅前视变化';b.append(number,title,flag);return b
+ }));
+ const pos=visible.indexOf(selected);$('prev').disabled=pos<=0;$('next').disabled=pos===visible.length-1;
+ line.scrollTop=scroll;
+ const mark=line.querySelector('.on').getBoundingClientRect(),box=line.getBoundingClientRect();
+ if(mark.top<box.top)line.scrollTop+=mark.top-box.top;
+ if(mark.bottom>box.bottom)line.scrollTop+=mark.bottom-box.bottom;
+}
+function showChanges(){
+ const root=$('changes');root.replaceChildren(side(selected)?'定位侧视框变化':'仅前视框有变化，其余五路沿用原始控制');
+ for(const c of views.filter(v=>v!=='CAM_F0')){
+  const spans=[];
+  for(const n of selected.changed_frames[c]){
+   const last=spans[spans.length-1];
+   if(last&&last[1]+1===n)last[1]=n;else spans.push([n,n]);
+  }
+  for(const [a,b] of spans){
+   root.append(button(names[c]+' · 第 '+(a+1)+(a===b?'':'–'+(b+1))+' 帧',()=>{jump(a);camera(c)}))
+  }
+ }
+}
+function choose(item,scroll=false){
+ if(!item)return;
+ if(item!==selected){
+  stop();note();setFrame(0);selected=item;camera('all');
+  $('num').textContent=item.id.toUpperCase();$('title').textContent=item.title;
+  document.title=item.id.toUpperCase()+' · '+item.title+' | Sunstop 32';
+  for(const [id,file,video] of [['frontlink','input.mp4',pair[0]],['gridlink','control.mp4',pair[1]],['zip','controls.zip',null]]){
+   const link=$(id);link.href=item.id+'/'+file;link.download='sunstop32-'+item.id+'-'+file;
+   if(video){video.src=link.href;video.load()}
+  }
+  $('zip').textContent='↓ 下载控制包 ZIP · '+item.mb+' MB';
+  showChanges();
+  if(location.hash!=='#'+item.id){try{history.replaceState(null,'','#'+item.id)}catch{location.hash=item.id}}
+ }
+ nav();
+ if(scroll&&innerWidth<=940)window.scrollTo({top:0,behavior:'smooth'});
+}
+function move(n){const k=visible.indexOf(selected);if(visible[k+n])choose(visible[k+n])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('filter').onchange=()=>{if(!rows().length)group='all';choose(rows().includes(selected)?selected:rows()[0])};
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==='SELECT')return;
+ const action={'ArrowLeft':()=>jump(frame-1),'ArrowRight':()=>jump(frame+1),'ArrowUp':()=>move(-1),'ArrowDown':()=>move(1),' ':toggle}[e.key];
+ if(action){e.preventDefault();action()}
+});
+function deepLink(){
+ const i=items.find(x=>x.id===location.hash.slice(1))||items[0];
+ if(i!==selected){group='all';$('filter').value='all';choose(i)}
+}
+window.addEventListener('hashchange',deepLink);deepLink();
+
+</script></body></html>
