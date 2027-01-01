@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>DriveForge · 五视角回放</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="player.css">
+</head>
+<body>
+<main>
+<header>
+ <h1><svg class="mark" viewBox="0 0 38 24" aria-hidden="true"><path d="M0 1h11v10H0zM13.5 1h11v10h-11zM27 1h11v10H27zM6.75 13h11v10h-11zM20.25 13h11v10h-11z"/></svg>DriveForge <span>五视角回放</span></h1>
+ <small>nuScenes Bi　·　50 步　·　10 FPS</small>
+ <a id="download" href="T01.mp4" download="DriveForge-T01.mp4"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>下载<span> 3840 × 1408</span></a>
+</header>
+<nav aria-label="切换场景">
+ <a href="#T01" aria-current="true"><i style="background-image:url(T01.jpg)"></i><span><b>T01</b>大象横穿</span></a>
+ <a href="#T02"><i style="background-image:url(T02.jpg)"></i><span><b>T02</b>斑马横穿</span></a>
+ <a href="#T03"><i style="background-image:url(T03.jpg)"></i><span><b>T03</b>鹿横穿</span></a>
+ <a href="#T04"><i style="background-image:url(T04.jpg)"></i><span><b>T04</b>路边挖掘机</span></a>
+</nav>
+<section id="player" aria-label="五路同步视频">
+ <div id="stage">
+  <div class="screen">
+   <video id="video" playsinline muted controls preload="metadata" poster="T01.jpg" aria-label="五视角拼接视频"></video>
+   <div id="labels" aria-hidden="true"><span>左前</span><span>正前</span><span>右前</span><span>左后</span><span>右后</span></div>
+   <button type="button" id="cover" title="播放" aria-label="播放视频"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+   <div id="status" hidden></div>
+  </div>
+  <div class="hud left"><span>自车速度</span><div><strong id="speed">45.0</strong> km/h</div><span id="sceneName">T01 · 大象横穿</span></div>
+  <div class="hud right"><span>预设轨迹跳转</span><div id="jumps"></div></div>
+ </div>
+ <div class="bar">
+  <button id="play" aria-label="播放" title="播放 / 暂停（空格）"><svg viewBox="0 0 24 24"><path id="playIcon" d="M6 3v18l15-9Z" fill="currentColor"/></svg></button>
+  <button id="prev" title="上一帧（←）" aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M5 5v14m14-14-10 7 10 7z"/></svg></button>
+  <button id="next" title="下一帧（→）" aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7z"/></svg></button>
+  <output id="count">001 / 101</output>
+  <input id="seek" type="range" min="0" max="100" value="0" aria-label="视频帧">
+  <span id="time">0.0 s</span>
+  <select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+  <button id="loop" title="切换单例循环或四例连播">单例循环</button>
+  <button id="full" title="全屏" aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+ </div>
+</section>
+<footer><span>上排为左前、正前、右前，下排为左后、右后。跳转时间来自控制轨迹，实际生成中目标可能提前消失。</span><button id="toggle" aria-pressed="true">隐藏视角标记</button></footer>
+<noscript><a href="T01.mp4">T01 大象</a> · <a href="T02.mp4">T02 斑马</a> · <a href="T03.mp4">T03 鹿</a> · <a href="T04.mp4">T04 挖掘机</a></noscript>
+</main>
+<script src="player.js"></script>
+</body></html>
