@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>高速侧视 · 三组 VAE 重建对比</title>
+<style>
+@font-face{font-family:LocalSC;src:url('zh.ttf') format('truetype');font-weight:100 900;font-display:block;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+#timeline td{text-align:center;padding:7px 12px}
+#timeline td:first-child{text-align:left}
+#timeline th{text-align:center}
+#timeline th:first-child{text-align:left}
+#timeline th button{padding:3px 9px;font:inherit}
+#timeline td.line{box-shadow:inset 0 0 0 2px #207565}
+
+:root{--paper:#f1f3ef;--ink:#182f30;--line:#dbe3de;--green:#007764;--sub:#5c7070;--amber:#d9832e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 LocalSC,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1480px;width:95%;margin:auto}
+header{background:#0e3334;color:#fff;padding:20px 0;background-image:linear-gradient(95deg,#0e3032 30%,#104849)}header>div,.flex,.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header>div,.bar{justify-content:space-between}header small{letter-spacing:.14em;color:#9ae3d1;text-transform:uppercase;font-size:11px;font-weight:bold}header a{color:#bcece3}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,2.25vw,31px);letter-spacing:.015em}h2{font-size:19px}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+section{margin:16px auto;background:white;border:1px solid var(--line);border-radius:14px;padding:18px 20px}small,.muted,details{color:var(--sub);font-size:13px}
+button,select{font:inherit;font-weight:520;border:1px solid #cad7d2;background:#fff;color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}.active,button.active:hover,#play{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}
+label{font-size:14px}input{accent-color:var(--green)}.tools{margin:12px 0;gap:7px}.tools button,.tools select{font-size:14px}.gap{flex:1}
+#facts{margin:10px 0 12px;font-size:14px;color:var(--sub);gap:8px 24px}#facts b{color:var(--ink)}
+#viewer{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:10px;overflow:hidden;background:#1a2929}
+.pane{position:relative;min-width:0}.pane canvas{width:100%;display:block;background:#142424;cursor:crosshair;aspect-ratio:16/9}
+.tag{position:absolute;left:9px;top:9px;padding:3px 9px;font-size:clamp(11px,1.15vw,15px);border-radius:5px;background:#081a1be0;color:white;pointer-events:none;border-left:3px solid #bdc8c7}
+.tag i{font-style:normal;color:#d4ddde;font-size:.85em;margin-left:8px}.pane:nth-child(2) .tag{border-color:#48ecbd}.pane:nth-child(3) .tag{border-color:#8bbffa}.pane:nth-child(4) .tag{border-color:#ffbd74}
+#status{color:var(--green);font-size:13px}.seek{flex:1;min-width:140px;display:flex;flex-direction:column;gap:1px}#seek{width:100%;margin:0}#segment{height:4px;border-radius:10px;background:#ecab54}
+#clock{min-width:132px;font:14px monospace}
+#clip{position:absolute;top:0;left:-2px;width:1px;height:1px;opacity:0;pointer-events:none}
+table{border-collapse:collapse;min-width:100%;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e5eeea}th{color:var(--sub);font-weight:500;font-size:13px;background:#f6f8f7}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.best{font-weight:700;color:var(--green);background:#e9f8f2}.scroller{overflow:auto;margin:12px 0}
+#matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:14px}#matrix canvas{display:block;width:100%}#matrix strong{font-size:14px;text-align:center}#matrix .pane{background:#ecf2ef;border-radius:6px;overflow:hidden}#matrix .pane div{font-size:12px;padding:3px 9px;display:flex;justify-content:space-between}
+summary{cursor:pointer;font-size:16px;color:var(--ink);font-weight:600}details p{margin:9px 0}#src{word-break:break-all}#insight{margin:12px 0;padding:12px 16px;background:#f0f8f5;border-radius:7px}.tools a{font-size:13px}
+footer{padding:0 0 30px}
+@media(min-width:1100px){#viewer{max-width:min(100%,130vh);margin:auto}}
+@media(max-width:800px){section{padding:10px;margin:10px auto}header{padding:13px 0}.tag{left:4px;top:4px;padding:2px 5px}.tag i,#matrix .pane div span{display:none}button,select{padding:5px 8px;font-size:13px}.tools{gap:5px}.tools .gap{display:none}#facts{font-size:12px;gap:2px 13px}#matrix .pane div{font-size:10px;padding:2px}.seek{min-width:95%}#viewer.closeup{grid-template-columns:1fr}#clock{min-width:auto}}
+</style></head><body>
+<header><div><div><small>nuPlan　/　VAE reconstruction　 ·　 10 Hz</small><h1>高速侧视 · 三组 VAE 重建对比</h1></div><nav class="flex"><a href="vae.html">VAE 本体对比 ↗</a>　<a href="#compare">跨分辨率</a>　<a href="#scoreboard">汇总指标</a>　<a href="#method">评测方法</a></nav></div></header>
+<main>
+<section id="top"><div class="bar"><select id="scene" aria-label="实拍场景"></select><div id="res" class="flex"></div></div>
+<div id="facts" class="flex"></div>
+<div class="tools">
+<button id="wide">全画面</button><button id="follow">跟随车辆</button><button id="zoom">局部 5×</button>
+<label><input type="checkbox" id="error"> 显示误差 ×6</label><label><input type="checkbox" id="rect"> 标框</label><span class="gap"></span><span id="status">正在载入…</span>
+</div>
+<div id="viewer"></div>
+<video id="clip" playsinline loop muted preload="metadata"></video>
+<div class="tools"><button id="play">播放</button><select id="rate" aria-label="播放速率"><option value=".25">0.25×</option><option value=".5" selected>0.5×</option><option value="1">1×</option></select>
+<button id="prev" aria-label="上一帧">◀</button><button id="next" aria-label="下一帧">▶</button>
+<div class="seek"><input id="seek" type="range" min="0" max="28" value="15" aria-label="帧号"><div id="segment"></div></div>
+<span id="clock"></span><button id="focus">聚焦目标帧</button><a id="png" target="_blank">无损四格</a><a id="mp4" download>视频</a></div>
+<p class="muted">橙色区段标出车框评分帧。点击画面可放大任意位置，方向键逐帧查看，空格播放或暂停。误差视图显示当前画布上的 RGB 绝对差。播放使用同一条四格视频，暂停时切换到未经过视频编码的 PNG。</p>
+<div id="current" class="scroller"></div><p id="src" class="muted"></p>
+<details open style="margin-top:15px"><summary>车辆经过时的逐帧 PSNR</summary>
+<p>点击帧号定位到无损图。每列为同一车框，绿色越深表示该帧重建误差越小。可勾选标框检查范围。</p>
+<div class="scroller" id="timeline"></div></details></section>
+<section id="compare"><div class="bar"><h2>同一帧，不同分辨率</h2><button id="loadMatrix">展开无损局部对比</button></div><p class="muted" id="matrixNote">以车辆为中心裁出相同视野。每列第一行是当前尺寸的 GT，分数按整条片段的目标框计算。</p><div id="matrix"></div></section>
+<section id="scoreboard"><div class="bar"><h2>重建质量汇总</h2><select id="group" aria-label="汇总范围"><option value="对向">对向高速</option><option value="同向">同向近车</option><option value="all">全部场景</option></select></div>
+<div id="insight"></div><p id="breakdown" class="muted"></p><div id="agg" class="scroller"></div>
+<p class="muted">绿色为同分辨率下表现最好的数值。PSNR 越高越好，SSIM 越接近 1 越好，帧差误差越低越好。跨分辨率请看「原图车框」，同档模型请看「车框 PSNR」。</p></section>
+<section id="method"><details open><summary>评测方法与限制</summary>
+<p>实拍来源为 nuPlan 的 CAM_L1 与 CAM_R1。每段取 29 张连续的 1920×1080 原始 JPEG，检查无重复，按约 10 Hz 原顺序处理。自车和目标速度由 nuPlan 位姿及车辆三维框中心在交会附近 0.5 秒内的世界坐标位移估算，相对速度是两个速度向量之差的模。像素位移为该分辨率下相邻标框的水平中心位移最大值，受截断与框选影响。六条对向均为左侧摄像头，同向近车两侧各一条。按运动和可见性筛选，场景并非随机抽样。</p>
+<p>输入以相同的面积插值缩至各档，全片编码后用确定性的潜变量均值解码，使用 BF16 混合精度。只运行 VAE，不调用 DiT 或生成控制。每格都是同一帧，视频之外的静帧与指标直接来自四舍五入到 8 位的 RGB 输出。</p>
+<p>F0 表示首帧。跟随模式只在标框区间内移动，区间外固定在最近的标框位置。车框由实拍图逐帧人工框定，包含少量背景或遮挡物。PSNR 按 RGB 像素合并计算，SSIM 在灰度上使用 11×11 高斯窗。帧差误差取当前车框内重建帧差与 GT 帧差的绝对误差均值，单位为 8 位灰度级，按 RGB 三通道平均。它会同时受到位置、纹理和颜色误差影响。原图车框 PSNR 将重建结果双线性放回 1080p 再对照原始 GT，包含缩放损失。汇总对各片段等权平均。</p>
+<p>压缩倍率依次为时间、高、宽。29 帧输入经因果时间压缩后保留 29 或 8 个时间位置。潜变量元素数同时计入通道数，不等同文件压缩率或 DiT 计算量。耗时是本机单卡 ZW810E（batch 1）对 29 帧的编码与解码用时之和，包含可能的首次运行开销，不含读写、加载和 DiT。三套模型的训练、结构和通道数不同，本实验不能单独归因于时间压缩。</p>
+<p>HorizonDrive 使用作者发布的 <a href="https://huggingface.co/zcliangyue/HorizonDrive/tree/4deaa25d5d756fab6f7c629f544f9cab98b68843" target="_blank" rel="noreferrer">horizondrive-vae.pkl</a> 与 <a href="https://github.com/zcliangyue/HorizonDrive/blob/6a8ab2bb6daf5e1179e125ee1531c3ba5219142d/config/horizondrive_nuscenes_eval.yaml" target="_blank" rel="noreferrer">官方配置</a>。Cosmos 使用项目的 Wan2.1 tokenizer.pth，Wan5B 使用 Wan2.2-TI2V-5B 目录的 Wan2.2_VAE.pth。</p></details></section>
+<footer class="flex"><a href="#top">返回视频</a>　<a download href="metrics.csv">下载逐片指标 CSV</a>　<a download href="per-frame.csv">逐帧车框 CSV</a>　<a download href="results.json">原始指标与时间戳</a>　<a href="weights.txt">权重校验值</a>　<a href="OFL.txt">字体许可</a></footer>
+</main><script src="app.js"></script></body></html>

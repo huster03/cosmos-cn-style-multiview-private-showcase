@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三套 VAE 本体对比</title>
+<style>
+@font-face{font-family:LocalSC;src:url('zh.ttf') format('truetype');font-weight:100 900;font-display:block;unicode-range:U+3000-303F,U+3400-9FFF,U+FF00-FFEF}
+#timeline td{text-align:center;padding:7px 12px}
+#timeline td:first-child{text-align:left}
+#timeline th{text-align:center}
+#timeline th:first-child{text-align:left}
+#timeline th button{padding:3px 9px;font:inherit}
+#timeline td.line{box-shadow:inset 0 0 0 2px #207565}
+
+:root{--paper:#f1f3ef;--ink:#182f30;--line:#dbe3de;--green:#007764;--sub:#5c7070;--amber:#d9832e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 LocalSC,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1480px;width:95%;margin:auto}
+header{background:#0e3334;color:#fff;padding:20px 0;background-image:linear-gradient(95deg,#0e3032 30%,#104849)}header>div,.flex,.bar,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header>div,.bar{justify-content:space-between}header small{letter-spacing:.14em;color:#9ae3d1;text-transform:uppercase;font-size:11px;font-weight:bold}header a{color:#bcece3}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(22px,2.25vw,31px);letter-spacing:.015em}h2{font-size:19px}a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+section{margin:16px auto;background:white;border:1px solid var(--line);border-radius:14px;padding:18px 20px}small,.muted,details{color:var(--sub);font-size:13px}
+button,select{font:inherit;font-weight:520;border:1px solid #cad7d2;background:#fff;color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer;max-width:100%}
+button:hover,select:hover{border-color:var(--green)}.active,button.active:hover,#play{background:var(--green);color:white;border-color:var(--green)}button:disabled{opacity:.45;cursor:default}
+label{font-size:14px}input{accent-color:var(--green)}.tools{margin:12px 0;gap:7px}.tools button,.tools select{font-size:14px}.gap{flex:1}
+#facts{margin:10px 0 12px;font-size:14px;color:var(--sub);gap:8px 24px}#facts b{color:var(--ink)}
+#viewer{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-radius:10px;overflow:hidden;background:#1a2929}
+.pane{position:relative;min-width:0}.pane canvas{width:100%;display:block;background:#142424;cursor:crosshair;aspect-ratio:16/9}
+.tag{position:absolute;left:9px;top:9px;padding:3px 9px;font-size:clamp(11px,1.15vw,15px);border-radius:5px;background:#081a1be0;color:white;pointer-events:none;border-left:3px solid #bdc8c7}
+.tag i{font-style:normal;color:#d4ddde;font-size:.85em;margin-left:8px}.pane:nth-child(2) .tag{border-color:#48ecbd}.pane:nth-child(3) .tag{border-color:#8bbffa}.pane:nth-child(4) .tag{border-color:#ffbd74}
+#status{color:var(--green);font-size:13px}.seek{flex:1;min-width:140px;display:flex;flex-direction:column;gap:1px}#seek{width:100%;margin:0}#segment{height:4px;border-radius:10px;background:#ecab54}
+#clock{min-width:132px;font:14px monospace}
+#clip{position:absolute;top:0;left:-2px;width:1px;height:1px;opacity:0;pointer-events:none}
+table{border-collapse:collapse;min-width:100%;font-size:14px;text-align:right;white-space:nowrap}th,td{padding:10px 12px;border-bottom:1px solid #e5eeea}th{color:var(--sub);font-weight:500;font-size:13px;background:#f6f8f7}th:first-child,td:first-child{text-align:left}tr:last-child td{border:0}.best{font-weight:700;color:var(--green);background:#e9f8f2}.scroller{overflow:auto;margin:12px 0}
+#matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:14px}#matrix canvas{display:block;width:100%}#matrix strong{font-size:14px;text-align:center}#matrix .pane{background:#ecf2ef;border-radius:6px;overflow:hidden}#matrix .pane div{font-size:12px;padding:3px 9px;display:flex;justify-content:space-between}
+summary{cursor:pointer;font-size:16px;color:var(--ink);font-weight:600}details p{margin:9px 0}#src{word-break:break-all}#insight{margin:12px 0;padding:12px 16px;background:#f0f8f5;border-radius:7px}.tools a{font-size:13px}
+footer{padding:0 0 30px}
+@media(min-width:1100px){#viewer{max-width:min(100%,130vh);margin:auto}}
+@media(max-width:800px){section{padding:10px;margin:10px auto}header{padding:13px 0}.tag{left:4px;top:4px;padding:2px 5px}.tag i,#matrix .pane div span{display:none}button,select{padding:5px 8px;font-size:13px}.tools{gap:5px}.tools .gap{display:none}#facts{font-size:12px;gap:2px 13px}#matrix .pane div{font-size:10px;padding:2px}.seek{min-width:95%}#viewer.closeup{grid-template-columns:1fr}#clock{min-width:auto}}
+
+main,header>div{max-width:1220px}h2{margin-bottom:9px}p+p{margin-top:.55em}th,td{font-variant-numeric:tabular-nums}td:first-child{color:var(--sub)}th:not(:first-child){min-width:140px;color:#076859;font-weight:bold}td{padding-block:8px}table{width:100%}
+.notice{background:#e8f6f0;border-left:3px solid #12806b;padding:12px 16px;margin:10px 0;border-radius:4px}#patches,#abpics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+figure{margin:0;min-width:0;background:#f0f4f3;border-radius:7px;overflow:hidden}figcaption{padding:5px 8px;font-size:13px;font-weight:580}
+img{width:100%;display:block}summary{cursor:pointer}
+@media(max-width:760px){#patches,#abpics{grid-template-columns:repeat(2,minmax(0,1fr))}figcaption{font-size:12px}th,td{padding:7px}}
+</style></head>
+<body><header><div><div><small>Encoder　/　Latent　/　Decoder</small><h1>三套视频 VAE 本体对比</h1></div>
+<nav class="flex"><a href="#timing">显存与耗时</a>　<a href="#paired">单帧与整段</a>　<a href="#control">解码器对照</a>　<a href="index.html">视频页 ↗</a></nav></div></header>
+<main>
+<section><h2>结构和参数</h2>
+<p class="notice">HorizonDrive 和 Cosmos 使用相同宽度的 Wan2.1 架构。前者保留每一帧的潜变量，后者每 4 帧压缩一次。Wan2.2 的 VAE 更宽，空间格点减为前两者的四分之一，每个格点有 48 个通道。</p>
+<div class="scroller"><table><thead><tr><th>对照项</th><th>HorizonDrive</th><th>Cosmos · Wan2.1</th><th>Wan2.2 · 5B</th></tr></thead><tbody><tr><td>压缩倍率 T × H × W</td><td>1 × 8 × 8</td><td>4 × 8 × 8</td><td>4 × 16 × 16</td></tr><tr><td>潜变量通道 C</td><td>16</td><td>16</td><td>48</td></tr><tr><td>参数总数</td><td>124,567,987</td><td>126,892,531</td><td>704,688,668</td></tr><tr><td>编码器参数</td><td>53,042,336</td><td>53,595,872</td><td>149,627,776</td></tr><tr><td>解码器参数</td><td>71,524,323</td><td>73,295,331</td><td>555,049,228</td></tr><tr><td>潜变量投影参数</td><td>1,328</td><td>1,328</td><td>11,664</td></tr><tr><td>编码 / 解码基础宽度</td><td>96 / 96</td><td>96 / 96</td><td>160 / 256</td></tr><tr><td>编码 / 解码残差块</td><td>10 / 14</td><td>10 / 14</td><td>10 / 14</td></tr><tr><td>输入端</td><td>RGB 直入</td><td>RGB 直入</td><td>2 × 2 重排为 12 通道</td></tr><tr><td>时间下采样层数</td><td>0</td><td>2</td><td>2</td></tr><tr><td>权重体积 · FP32</td><td>475.2 MiB</td><td>484.1 MiB</td><td>2688.2 MiB</td></tr><tr><td>480p 潜变量 C × T × H × W</td><td>16 × 29 × 60 × 104</td><td>16 × 8 × 60 × 104</td><td>48 × 8 × 30 × 52</td></tr><tr><td>480p 潜变量元素数</td><td>2,895,360</td><td>798,720</td><td>599,040</td></tr><tr><td>480p 每段潜变量 · 按 2 字节估算</td><td>5.52 MiB</td><td>1.52 MiB</td><td>1.14 MiB</td></tr></tbody></table></div>
+<p class="muted">潜变量按 832 × 480、29 帧、单视角计算。三者均有因果 3D 卷积和瓶颈空间注意力。HorizonDrive 仍使用历史帧特征。Wan2.2 先将每个 2 × 2 的 RGB 像素块重排到通道维，再经过三次空间降采样。它还在采样块使用平均降采样与复制上采样的残差路径。</p>
+<p class="muted">参数量由实际加载的编码器、解码器和潜变量投影层逐项统计。FP32 体积只计模型参数。HorizonDrive 的检查点另有判别器及优化器状态，未计入推理体积。</p></section>
+<section><h2>HorizonDrive 相对 Cosmos 改了哪里</h2>
+<p>按权重名、形状和数值逐个比对，本地 HorizonDrive 与 Cosmos 分别有 186 和 194 个参数张量。HorizonDrive 省去了两层时间下采样卷积和两层时间上采样卷积对应的 8 个权重及偏置张量，参数减少 2,324,544 个。</p>
+<div class="scroller"><table><thead><tr><th>共有部分</th><th>同名同形张量</th><th>完全相同</th><th>数值不同</th><th>相对 L2 差异</th></tr></thead>
+<tbody><tr><td>编码器</td><td>80</td><td>80</td><td>0</td><td>0%</td></tr>
+<tr><td>潜变量投影</td><td>4</td><td>4</td><td>0</td><td>0%</td></tr>
+<tr><td>解码器</td><td>102</td><td>0</td><td>102</td><td>12.34%</td></tr></tbody></table></div>
+<p class="muted">相对 L2 差异以 Cosmos 的共有参数范数为分母。共有编码权重完全相同，但移除时间采样后视频的计算路径和潜变量长度有变化。权重对比无法证明训练时具体冻结了哪些层。</p></section>
+<section id="timing"><h2>独立运行的显存和耗时</h2>
+<p>本机单张 ZW810E，每次只加载一套 VAE。使用同一段 29 帧实拍 RGB，batch 1，BF16 混合精度，采用确定性编码。480p 先预热一轮，再取三次中位数。240p 和 720p 各运行一次，供参考。</p>
+<div class="scroller"><table><thead><tr><th>对照项</th><th>HorizonDrive</th><th>Cosmos · Wan2.1</th><th>Wan2.2 · 5B</th></tr></thead><tbody><tr><td>480p 编码</td><td>1.833 s</td><td>1.556 s</td><td>0.883 s</td></tr><tr><td>480p 解码</td><td>3.494 s</td><td>2.550 s</td><td>3.145 s</td></tr><tr><td>480p 合计</td><td>5.327 s</td><td>4.106 s</td><td>4.028 s</td></tr><tr><td>480p 峰值显存</td><td>6.131 GiB</td><td>7.592 GiB</td><td>10.266 GiB</td></tr><tr><td>240p 编码</td><td>0.463 s</td><td>0.394 s</td><td>0.239 s</td></tr><tr><td>240p 解码</td><td>0.905 s</td><td>0.647 s</td><td>0.843 s</td></tr><tr><td>240p 合计</td><td>1.369 s</td><td>1.041 s</td><td>1.082 s</td></tr><tr><td>240p 峰值显存</td><td>1.901 GiB</td><td>2.257 GiB</td><td>4.561 GiB</td></tr><tr><td>720p 编码</td><td>4.343 s</td><td>3.597 s</td><td>1.988 s</td></tr><tr><td>720p 解码</td><td>8.103 s</td><td>5.880 s</td><td>7.085 s</td></tr><tr><td>720p 合计</td><td>12.446 s</td><td>9.477 s</td><td>9.073 s</td></tr><tr><td>720p 峰值显存</td><td>13.497 GiB</td><td>16.884 GiB</td><td>20.198 GiB</td></tr></tbody></table></div>
+<p class="muted">计时使用设备同步，排除模型加载、文件读写和主机传输。峰值记录 PyTorch 分配的显存，包含模型、输入和编解码中间量。未加载文本编码器或视频生成主干。每套输出与之前的实拍视频重建逐像素校验。</p></section>
+<section id="paired"><h2>同一帧单独编码和放进视频编码</h2>
+<p class="notice">480p 的单帧输入，三者全画面 PSNR 只差 0.35 dB。对照整段中的同一帧，HorizonDrive 比 Cosmos 高 5.31 dB。优势主要出现在视频重建上。</p><p>每条实拍选一张有车的目标帧。分别把这张图单独送入 VAE，或输入 29 帧后取对应位置的重建帧。表中为 8 张图的全画面 RGB PSNR 均值，越高越好。图像展示相同的车身局部。</p>
+<div class="scroller"><table><thead><tr><th>对照项</th><th>HorizonDrive</th><th>Cosmos · Wan2.1</th><th>Wan2.2 · 5B</th></tr></thead><tbody><tr><td>240p · 单帧输入</td><td>34.48 dB</td><td>34.84 dB</td><td>34.94 dB</td></tr><tr><td>240p · 整段中的同一帧</td><td>33.86 dB</td><td>29.03 dB</td><td>28.48 dB</td></tr><tr><td>480p · 单帧输入</td><td>38.98 dB</td><td>39.33 dB</td><td>39.29 dB</td></tr><tr><td>480p · 整段中的同一帧</td><td>37.76 dB</td><td>32.45 dB</td><td>31.69 dB</td></tr><tr><td>720p · 单帧输入</td><td>42.00 dB</td><td>42.26 dB</td><td>42.16 dB</td></tr><tr><td>720p · 整段中的同一帧</td><td>40.16 dB</td><td>35.17 dB</td><td>34.22 dB</td></tr></tbody></table></div>
+<div class="tools"><select id="sid" aria-label="样本"></select><select id="size" aria-label="分辨率"><option>240</option><option selected>480</option><option>720</option></select><span id="marker" class="muted"></span></div>
+<div id="patches"></div><p class="muted">单帧使用首帧编码路径，整段中同一帧会带有时序上下文。差异同时包含上下文和时间压缩的影响。点击图像可查看原尺寸 PNG。</p></section>
+<section id="control"><h2>只改时间倍率够吗</h2>
+<p>在 480p 下补测一组。使用 HorizonDrive 的 1 × 8 × 8 结构与编码器，将解码器的 102 个共有张量替换为 Cosmos 对应权重。没有恢复时间上采样卷积，也没有进行训练。后两行采用相同的编码路径与潜变量，解码器权重是唯一改动。</p>
+<div class="scroller"><table><thead><tr><th>模型或对照设置</th><th>时间倍率</th><th>全帧 PSNR ↑</th><th>车框 PSNR ↑</th><th>车框帧差误差 ↓</th></tr></thead>
+<tbody><tr><td>Cosmos 原版</td><td>4</td><td>32.02</td><td>26.00</td><td>12.02</td></tr><tr><td>取消时间采样，保留 Cosmos 共有权重</td><td>1</td><td>21.22</td><td>21.80</td><td>15.58</td></tr><tr><td>HorizonDrive 发布版</td><td>1</td><td>37.32</td><td>32.57</td><td>5.70</td></tr></tbody></table></div>
+<p class="notice">六条对向高速样本中，使用 HorizonDrive 发布版解码器后，车框 PSNR 相对仅取消时间采样的对照提高了 <b>10.77 dB</b>。这个差值依赖当前模型和样本。</p>
+<div class="tools"><select id="abcase" aria-label="对向样本"></select><span class="muted">同一实拍时刻 · 832 × 480</span></div><div id="abpics"></div>
+<p class="muted">诊断对照只在内存替换权重，原始检查点未修改。两组 1 × 8 × 8 都保留因果 3D 卷积。单独移除采样层会改变预训练解码器接收的特征分布。</p>
+</section>
+<footer><div class="flex"><a href="index.html">返回同步视频</a>　<a href="vae-stats.json" download>下载统计与逐次测量</a>　<a href="weights.txt">权重校验</a>　<a href="https://arxiv.org/html/2605.11596v2" rel="noreferrer">HorizonDrive 论文</a>　<a href="https://github.com/zcliangyue/HorizonDrive/blob/6a8ab2bb6daf5e1179e125ee1531c3ba5219142d/videox_fun/models/wan_vae.py" rel="noreferrer">作者代码</a></div></footer>
+</main>
+<script>
+const scenes=[{"name": "白色工程皮卡 · 车身字样与梯架", "key": "A", "j": 15}, {"name": "深色轿车 · 车窗与轮毂", "key": "B", "j": 15}, {"name": "红色皮卡 · 货厢与车门", "key": "C", "j": 16}, {"name": "黑色 SUV · 逆光与路桩遮挡", "key": "D", "j": 16}, {"name": "白色轿车 · 斑马线与交错车流", "key": "E", "j": 17}, {"name": "银白轿车 · 快速出画", "key": "F", "j": 15}, {"name": "同向银色轿车 · 近处车窗", "key": "G", "j": 10}, {"name": "同向银色商务车 · 近处反光", "key": "H", "j": 10}], $=k=>document.getElementById(k)
+for(const s of scenes){
+ for(const key of s.key<'G'?['sid','abcase']:['sid'])$(key).add(new Option(s.key+' · '+s.name,s.key))
+}
+function figure(url,title){return '<figure><figcaption>'+title+'</figcaption><a target="_blank" href="'+url+'"><img src="'+url+'" alt="'+title+'"></a></figure>'}
+function paired(){
+ const id=$('sid').value,h=$('size').value
+ $('marker').textContent='F'+scenes.find(x=>x.key===id).j+' · '+h+'p'
+ $('patches').innerHTML=['GT · 单帧','HorizonDrive · 单帧','Cosmos · 单帧','Wan5B · 单帧','GT · 整段对应帧','HorizonDrive · 整段','Cosmos · 整段','Wan5B · 整段'].map((label,i)=>figure('anatomy/'+id+'_'+h+'_'+[0,1,2,3,0,4,5,6][i]+'.png',label)).join('')
+}
+function control(){
+ const id=$('abcase').value
+ $('abpics').innerHTML=['实拍 GT','Cosmos · 时间 4×','只改时间为 1×','HorizonDrive · 时间 1×'].map((label,i)=>figure('anatomy/'+id+'_480_'+[0,5,7,4][i]+'.png',label)).join('')
+}
+$('sid').onchange=$('size').onchange=paired;$('abcase').onchange=control
+paired();control()
+</script></body></html>
